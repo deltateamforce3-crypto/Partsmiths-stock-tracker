@@ -1,80 +1,81 @@
 {
-  "snapshot": "2026-12-08T14:05:12-05:00",
+  "snapshot": "2026-12-08T15:05:13-05:00",
   "session": "Tue 8 Dec 2026",
-  "picksFor": "Tue 8 Dec 2026",
+  "picksFor": "Wed 9 Dec 2026",
   "nextRefresh": "GitHub Actions · hourly 10 AM–5 PM ET · full update 3 PM ET · stories daily",
-  "headline": "S&P 500 (SPY) +0.42% · Dow +0.41% · Nasdaq-100 +0.78%",
-  "summary": "45 of 73 watchlist stocks are higher. Best: RBLX +7.15%. Worst: CD −5.41%. Biggest lift: MSFT (+$106.4B in value); biggest drag: TSM (−$198.8B). CNN's Fear & Greed Index reads 30 (Fear).",
+  "headline": "S&P 500 (SPY) +0.51% · Dow +0.62% · Nasdaq-100 +0.86%",
+  "summary": "43 of 74 watchlist stocks are higher. Best: SENS +24.84%. Worst: LYFT −8.10%. Most-discussed on Reddit: NVDA (885 mentions). Biggest lift: MSFT (+$135.1B in value); biggest drag: TSM (−$282.7B). CNN's Fear & Greed Index reads 30 (Fear).",
   "summarySrc": [
     "finnhub",
+    "apewisdom",
     "cnn-fg"
   ],
   "indices": [
     {
       "sym": "SPY",
       "name": "S&P 500 (SPY)",
-      "last": 724.16,
-      "chg": 3.02,
-      "pct": 0.42,
+      "last": 724.85,
+      "chg": 3.71,
+      "pct": 0.51,
       "src": "finnhub"
     },
     {
       "sym": "DIA",
       "name": "Dow (DIA)",
-      "last": 506.5,
-      "chg": 2.08,
-      "pct": 0.41,
+      "last": 507.54,
+      "chg": 3.12,
+      "pct": 0.62,
       "src": "finnhub"
     },
     {
       "sym": "QQQ",
       "name": "Nasdaq-100 (QQQ)",
-      "last": 649.18,
-      "chg": 5.02,
-      "pct": 0.78,
+      "last": 649.67,
+      "chg": 5.51,
+      "pct": 0.86,
       "src": "finnhub"
     },
     {
       "sym": "IWM",
       "name": "Russell 2000 (IWM)",
-      "last": 270.65,
-      "chg": -0.79,
-      "pct": -0.29,
+      "last": 270.61,
+      "chg": -0.83,
+      "pct": -0.31,
       "src": "finnhub"
     }
   ],
   "macro": [
     {
       "k": "Long Treasuries (TLT)",
-      "v": "$80.82",
-      "d": "+$0.19 · +0.24%",
-      "dir": 1,
+      "v": "$80.57",
+      "d": "−$0.06 · −0.07%",
+      "dir": -1,
       "src": "finnhub",
-      "asof": "2:05 PM"
+      "asof": "3:05 PM"
     },
     {
       "k": "US dollar (UUP)",
-      "v": "$29.96",
-      "d": "+$0.03 · +0.10%",
+      "v": "$29.95",
+      "d": "+$0.02 · +0.07%",
       "dir": 1,
       "src": "finnhub",
-      "asof": "2:05 PM"
+      "asof": "3:05 PM"
     },
     {
       "k": "Oil (USO)",
-      "v": "$136.81",
-      "d": "+$1.34 · +0.99%",
+      "v": "$136.84",
+      "d": "+$1.37 · +1.01%",
       "dir": 1,
       "src": "finnhub",
-      "asof": "2:05 PM"
+      "asof": "3:05 PM"
     },
     {
       "k": "Gold (GLD)",
-      "v": "$345.22",
-      "d": "−$1.16 · −0.33%",
+      "v": "$344.80",
+      "d": "−$1.58 · −0.46%",
       "dir": -1,
       "src": "finnhub",
-      "asof": "2:05 PM"
+      "asof": "3:05 PM"
     },
     {
       "k": "Bitcoin (IBIT)",
@@ -82,7 +83,7 @@
       "d": "+$0.01 · +0.04%",
       "dir": 1,
       "src": "finnhub",
-      "asof": "2:05 PM"
+      "asof": "3:05 PM"
     }
   ],
   "history": {
@@ -123,7 +124,7 @@
           739.18,
           728.08,
           721.14,
-          724.16
+          724.85
         ]
       },
       {
@@ -144,7 +145,7 @@
           511.73,
           507.56,
           504.42,
-          506.5
+          507.54
         ]
       },
       {
@@ -165,7 +166,7 @@
           672.16,
           654.41,
           644.16,
-          649.18
+          649.67
         ]
       }
     ],
@@ -177,17 +178,18 @@
     {
       "sym": "NVDA",
       "name": "NVIDIA Corporation",
-      "px": 131.12,
-      "pct": 0.19,
-      "chg": 0.25,
+      "px": 130.43,
+      "pct": -0.34,
+      "chg": -0.44,
       "tags": [
         "ai",
-        "mega"
+        "mega",
+        "social"
       ],
       "src": "finnhub",
-      "note": "Jensen Huang's odds of exiting Nvidia again are nearly a coin flip as a key Nvidia filing deadline looms",
+      "note": "Nvidia Stocks Fall 5.72% as Delayed 10-Q Flags Material Weaknesses in Controls",
       "noteSrc": [
-        "news-NVDA-144403707"
+        "news-NVDA-144421734"
       ],
       "facts": [
         [
@@ -203,61 +205,39 @@
           "$130.87"
         ],
         [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
-          "Mkt cap",
-          "$3.35T"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$3.35T"
+          "$3.15T"
+        ],
+        [
+          "Reddit 24h",
+          "#1 · 885 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 3345321
+      "mcap": 3153967
     },
     {
       "sym": "AVGO",
       "name": "Broadcom Inc",
-      "px": 308.38,
-      "pct": -0.59,
-      "chg": -1.84,
+      "px": 309.42,
+      "pct": -0.26,
+      "chg": -0.8,
       "tags": [
         "ai",
-        "mega"
+        "mega",
+        "social"
       ],
       "src": "finnhub",
-      "note": "Broadcom Stocks Fall 3.75% Two Days Before a $21.7 Billion AI Test",
+      "note": "The AI Boom Has a Billion-Dollar Backbone: Taiwan Semiconductor",
       "noteSrc": [
-        "news-AVGO-144403714"
+        "news-AVGO-144421747"
       ],
       "facts": [
         [
@@ -273,60 +253,38 @@
           "$310.22"
         ],
         [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
-          "Mkt cap",
-          "$1.51T"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$1.51T"
+          "$1.48T"
+        ],
+        [
+          "Reddit 24h",
+          "#14 · 29 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 1514100
+      "mcap": 1480875
     },
     {
       "sym": "AMD",
       "name": "Advanced Micro Devices, Inc.",
-      "px": 420.52,
-      "pct": -1.91,
-      "chg": -8.17,
+      "px": 417.5,
+      "pct": -2.61,
+      "chg": -11.19,
       "tags": [
-        "ai"
+        "ai",
+        "social"
       ],
       "src": "finnhub",
-      "note": "AMD Stocks Fall 6.01% as Overbought Warning Meets AI Spending Doubts",
+      "note": "Two AI Semiconductor Giants, One Explosive Growth Story: Is SK Hynix or TSMC the Smarter Buy for 2027?",
       "noteSrc": [
-        "news-AMD-144403720"
+        "news-AMD-144421748"
       ],
       "facts": [
         [
@@ -342,61 +300,39 @@
           "$428.69"
         ],
         [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
-          "Mkt cap",
-          "$739.9B"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$739.9B"
+          "$703.1B"
+        ],
+        [
+          "Reddit 24h",
+          "#5 · 73 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 739909
+      "mcap": 703089
     },
     {
       "sym": "MSFT",
       "name": "Microsoft Corporation",
-      "px": 473.65,
-      "pct": 3.29,
-      "chg": 15.08,
+      "px": 477.5,
+      "pct": 4.13,
+      "chg": 18.93,
       "tags": [
         "ai",
-        "mega"
+        "mega",
+        "social"
       ],
       "src": "finnhub",
-      "note": "$1,000 in Nvidia Stock vs. $1,000 in AMD: Which Could Be Worth More by 2030?",
+      "note": "Billionaire Richard Chilton’s Chilton Investment Has 32% of Its $3.9 Billion Portfolio in Just 5 Stocks, Led by Microsoft, Costco and Republic Services",
       "noteSrc": [
-        "news-MSFT-144403710"
+        "news-MSFT-144421758"
       ],
       "facts": [
         [
@@ -405,39 +341,11 @@
         ],
         [
           "Day range",
-          "$460.69 – $475.08"
+          "$460.69 – $477.70"
         ],
         [
           "Prev. close",
           "$458.57"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
-        ],
-        [
-          "Mkt cap",
-          "$3.34T"
         ],
         [
           "Industry",
@@ -445,27 +353,32 @@
         ],
         [
           "Mkt cap",
-          "$3.34T"
+          "$3.41T"
+        ],
+        [
+          "Reddit 24h",
+          "#8 · 55 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 3341787
+      "mcap": 3405430
     },
     {
       "sym": "AAPL",
       "name": "Apple Inc.",
-      "px": 352.64,
-      "pct": 0.91,
-      "chg": 3.18,
+      "px": 352.6,
+      "pct": 0.9,
+      "chg": 3.14,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "She’ll Inherit $300,000 of Apple Stock From Her Father in March and Sell It in April. Everyone Says a Sale Within a Year Is Taxed at Short-Term Rates. Inherited Stock Is Always Long-Term, and With the Step-Up She’ll Owe Tax Only on What It Gained Since the Day He Died",
+      "note": "Apple Stock Holds Tight In Buy Zone During Holiday Shopping Season",
       "noteSrc": [
-        "news-AAPL-144403700"
+        "news-AAPL-144421724"
       ],
       "facts": [
         [
@@ -481,60 +394,37 @@
           "$349.46"
         ],
         [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
-          "Mkt cap",
-          "$5.03T"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$5.03T"
+          "$5.08T"
+        ],
+        [
+          "Reddit 24h",
+          "#27 · 22 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 5026246
+      "mcap": 5078416
     },
     {
       "sym": "AMZN",
       "name": "Amazon.com Inc",
-      "px": 259.9,
-      "pct": 1.82,
-      "chg": 4.64,
+      "px": 260.7,
+      "pct": 2.13,
+      "chg": 5.44,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Blue Origin Takes $10 Billion From Outsiders to Chase SpaceX",
+      "note": "Blue Origin raises over $10B in first external funding round",
       "noteSrc": [
-        "news-AMZN-144403712"
+        "news-AMZN-144421746"
       ],
       "facts": [
         [
@@ -550,61 +440,39 @@
           "$255.26"
         ],
         [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
-          "Mkt cap",
-          "$2.75T"
-        ],
-        [
           "Industry",
           "Retail"
         ],
         [
           "Mkt cap",
-          "$2.75T"
+          "$2.76T"
+        ],
+        [
+          "Reddit 24h",
+          "#43 · 9 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 2752160
+      "mcap": 2760162
     },
     {
       "sym": "GOOG",
       "name": "Alphabet Inc.",
-      "px": 283.05,
-      "pct": -0.33,
-      "chg": -0.93,
+      "px": 281.95,
+      "pct": -0.71,
+      "chg": -2.03,
       "tags": [
         "ai",
-        "mega"
+        "mega",
+        "social"
       ],
       "src": "finnhub",
-      "note": "Taiwan Semiconductor vs. Broadcom: One Bottleneck Separates Foundry Scale From Custom AI Chips",
+      "note": "Musk Says Starlink Will Give Cybercab Riders “Super High Bandwidth WiFi.” The Merger Is Dead, but the Tie-Up Isn’t",
       "noteSrc": [
-        "news-GOOG-144403748"
+        "news-GOOG-144421783"
       ],
       "facts": [
         [
@@ -620,61 +488,38 @@
           "$283.98"
         ],
         [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
-          "Mkt cap",
-          "$3.51T"
-        ],
-        [
           "Industry",
           "Media"
         ],
         [
           "Mkt cap",
-          "$3.51T"
+          "$3.54T"
+        ],
+        [
+          "Reddit 24h",
+          "#17 · 28 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 3508585
+      "mcap": 3537598
     },
     {
       "sym": "META",
       "name": "Meta Platforms, Inc.",
-      "px": 665.22,
-      "pct": 2.25,
-      "chg": 14.62,
+      "px": 662.79,
+      "pct": 1.87,
+      "chg": 12.19,
       "tags": [
         "ai",
         "mega"
       ],
       "src": "finnhub",
-      "note": "Taiwan Semiconductor vs. Broadcom: One Bottleneck Separates Foundry Scale From Custom AI Chips",
+      "note": "Cantor Eyes $600 for Broadcom—Here’s the Hidden Catalyst Behind That Bold Target",
       "noteSrc": [
-        "news-META-144403748"
+        "news-META-144421810"
       ],
       "facts": [
         [
@@ -690,60 +535,38 @@
           "$650.60"
         ],
         [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
-          "Mkt cap",
-          "$1.60T"
-        ],
-        [
           "Industry",
           "Media"
         ],
         [
           "Mkt cap",
-          "$1.60T"
+          "$1.66T"
+        ],
+        [
+          "Reddit 24h",
+          "#31 · 19 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 1599440
+      "mcap": 1663090
     },
     {
       "sym": "TSLA",
       "name": "Tesla Inc",
-      "px": 360.43,
-      "pct": -2.09,
-      "chg": -7.69,
+      "px": 362.99,
+      "pct": -1.39,
+      "chg": -5.13,
       "tags": [
-        "mega"
+        "mega",
+        "social"
       ],
       "src": "finnhub",
-      "note": "Tesla, GM Supplier LG Energy Hits Reset After Cyberattack Halts Production",
+      "note": "Tesla Stocks Tumble 10.36% as SpaceX Merger Talks Collapse Over Valuation",
       "noteSrc": [
-        "news-TSLA-144403783"
+        "news-TSLA-144421823"
       ],
       "facts": [
         [
@@ -759,58 +582,35 @@
           "$368.12"
         ],
         [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
-          "Mkt cap",
-          "$1.62T"
-        ],
-        [
           "Industry",
           "Automobiles"
         ],
         [
           "Mkt cap",
-          "$1.62T"
+          "$1.46T"
+        ],
+        [
+          "Reddit 24h",
+          "#6 · 72 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 1623200
+      "mcap": 1455089
     },
     {
       "sym": "DIS",
       "name": "The Walt Disney Company",
-      "px": 133.18,
-      "pct": 0.18,
-      "chg": 0.24,
+      "px": 133.35,
+      "pct": 0.31,
+      "chg": 0.41,
       "tags": [],
       "src": "finnhub",
-      "note": "Walt Disney (DIS) Is Up 2.19% in One Week: What You Should Know",
+      "note": "What Is Walt Disney Stock's Biggest Opportunity?",
       "noteSrc": [
-        "news-DIS-144403884"
+        "news-DIS-144420498"
       ],
       "facts": [
         [
@@ -826,60 +626,32 @@
           "$132.94"
         ],
         [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
-          "Mkt cap",
-          "$222.1B"
-        ],
-        [
           "Industry",
           "Media"
         ],
         [
           "Mkt cap",
-          "$222.1B"
+          "$227.1B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 222095
+      "mcap": 227065
     },
     {
       "sym": "PLTR",
       "name": "Palantir Technologies Inc.",
-      "px": 183.57,
-      "pct": 3.38,
-      "chg": 6.01,
+      "px": 184.82,
+      "pct": 4.09,
+      "chg": 7.26,
       "tags": [
         "ai"
       ],
       "src": "finnhub",
-      "note": "Cathie Wood Exits BYD Entirely After Selling Nearly 500,000 Shares in November",
+      "note": "What's Going On With Palantir Stock Tuesday",
       "noteSrc": [
-        "news-PLTR-144402274"
+        "news-PLTR-144421877"
       ],
       "facts": [
         [
@@ -895,60 +667,37 @@
           "$177.56"
         ],
         [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
-          "Mkt cap",
-          "$428.7B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$428.7B"
+          "$427.8B"
+        ],
+        [
+          "Reddit 24h",
+          "#64 · 6 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 428698
+      "mcap": 427830
     },
     {
       "sym": "INTC",
       "name": "Intel Corp",
-      "px": 55.1,
-      "pct": -0.97,
-      "chg": -0.54,
+      "px": 55.0,
+      "pct": -1.15,
+      "chg": -0.64,
       "tags": [
         "ai"
       ],
       "src": "finnhub",
-      "note": "Intel Stocks Fall 5.32% as AI Selloff Outweighs 78% Data Center Growth",
+      "note": "A Trump Admin Stake in Nvidia Would Cost Far More Than Intel’s. But There Is a Cheaper Route",
       "noteSrc": [
-        "news-INTC-144403717"
+        "news-INTC-144421894"
       ],
       "facts": [
         [
@@ -964,60 +713,37 @@
           "$55.64"
         ],
         [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
-          "Mkt cap",
-          "$311.0B"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$311.0B"
+          "$295.7B"
+        ],
+        [
+          "Reddit 24h",
+          "#88 · 4 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 310981
+      "mcap": 295727
     },
     {
       "sym": "JPM",
       "name": "JPMorgan Chase & Co.",
-      "px": 310.0,
-      "pct": -1.52,
-      "chg": -4.78,
+      "px": 311.45,
+      "pct": -1.06,
+      "chg": -3.33,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Market Chatter: JPMorgan in Talks With AI Firms on Direct Card Payment Integrations",
+      "note": "JPMorgan denies dark web data leak claims after stock declines",
       "noteSrc": [
-        "news-JPM-144403807"
+        "news-JPM-144421839"
       ],
       "facts": [
         [
@@ -1033,60 +759,37 @@
           "$314.78"
         ],
         [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
-          "Mkt cap",
-          "$844.1B"
-        ],
-        [
           "Industry",
           "Banking"
         ],
         [
           "Mkt cap",
-          "$844.1B"
+          "$835.9B"
+        ],
+        [
+          "Reddit 24h",
+          "#74 · 5 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 844086
+      "mcap": 835933
     },
     {
       "sym": "WMT",
       "name": "Walmart Inc.",
-      "px": 125.91,
-      "pct": 0.15,
-      "chg": 0.19,
+      "px": 126.13,
+      "pct": 0.33,
+      "chg": 0.41,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "AI Trade Unwind Crowns One Winning Sector Just Like the 2000 Dot-Com Bust Did",
+      "note": "Fiserv speeds up Walmart payments",
       "noteSrc": [
-        "news-WMT-144403830"
+        "news-WMT-144421862"
       ],
       "facts": [
         [
@@ -1102,61 +805,39 @@
           "$125.72"
         ],
         [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
-          "Mkt cap",
-          "$979.9B"
-        ],
-        [
           "Industry",
           "Retail"
         ],
         [
           "Mkt cap",
           "$979.9B"
+        ],
+        [
+          "Reddit 24h",
+          "#51 · 7 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
       "mcap": 979897
     },
     {
       "sym": "SPCX",
       "name": "Space Exploration Technologies Corp",
-      "px": 134.14,
-      "pct": 4.63,
-      "chg": 5.94,
+      "px": 135.29,
+      "pct": 5.53,
+      "chg": 7.09,
       "tags": [
         "mega",
-        "space"
+        "space",
+        "social"
       ],
       "src": "finnhub",
-      "note": "The Next Global Fight Isn't Over Oil or Land. It's Over the Airwaves in Space, and Musk Has a Head Start.",
+      "note": "Musk Says People Don’t Understand “Just How Sentient Teslas Are Becoming.” Without SpaceX, FSD Has to Carry the Stock",
       "noteSrc": [
-        "news-SPCX-144404131"
+        "news-SPCX-144422179"
       ],
       "facts": [
         [
@@ -1165,39 +846,11 @@
         ],
         [
           "Day range",
-          "$127.98 – $134.49"
+          "$127.98 – $135.38"
         ],
         [
           "Prev. close",
           "$128.20"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
-        ],
-        [
-          "Mkt cap",
-          "$1.79T"
         ],
         [
           "Industry",
@@ -1205,27 +858,32 @@
         ],
         [
           "Mkt cap",
-          "$1.79T"
+          "$1.74T"
+        ],
+        [
+          "Reddit 24h",
+          "#11 · 41 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 1792836
+      "mcap": 1741092
     },
     {
       "sym": "BRK.B",
       "name": "Berkshire Hathaway Inc",
-      "px": 576.57,
-      "pct": 0.05,
-      "chg": 0.29,
+      "px": 577.15,
+      "pct": 0.15,
+      "chg": 0.87,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Why Smaller Non-AI Stocks Could Be the Sleeper IPOs of 2027",
+      "note": "5 Important Lessons From Legendary Investor Warren Buffett",
       "noteSrc": [
-        "news-BRK.B-144398351"
+        "news-BRK.B-144416338"
       ],
       "facts": [
         [
@@ -1241,60 +899,32 @@
           "$576.28"
         ],
         [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
-          "Mkt cap",
-          "$1.24T"
-        ],
-        [
           "Industry",
           "Financial Services"
         ],
         [
           "Mkt cap",
-          "$1.24T"
+          "$1.23T"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 1235702
+      "mcap": 1225685
     },
     {
       "sym": "LLY",
       "name": "Eli Lilly and Company",
-      "px": 1431.88,
-      "pct": 0.23,
-      "chg": 3.34,
+      "px": 1431.32,
+      "pct": 0.19,
+      "chg": 2.78,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Lilly’s retatrutide beats Zepbound in head-to-head trial",
+      "note": "Lilly’s Next Weight-Loss Drug Beat Zepbound, and Eli Lilly Is Buying Back $30 Billion of Stock",
       "noteSrc": [
-        "news-LLY-144403796"
+        "news-LLY-144420332"
       ],
       "facts": [
         [
@@ -1303,39 +933,11 @@
         ],
         [
           "Day range",
-          "$1,427.06 – $1,451.26"
+          "$1,426.75 – $1,451.26"
         ],
         [
           "Prev. close",
           "$1,428.54"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
-        ],
-        [
-          "Mkt cap",
-          "$1.34T"
         ],
         [
           "Industry",
@@ -1349,21 +951,21 @@
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 1339687
+      "mcap": 1343892
     },
     {
       "sym": "V",
       "name": "Visa Inc.",
-      "px": 436.37,
-      "pct": 0.65,
-      "chg": 2.81,
+      "px": 437.27,
+      "pct": 0.86,
+      "chg": 3.71,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "MULTIMEDIA UPDATE – Introducing Fortune’s Ultimate Slots: A Bold New Look and Brand-New Game Experience",
+      "note": "This ETF Keeps About 100 of the S&P 500’s Highest-Quality Companies. Mastercard and Visa, Not Nvidia, Are Its Biggest Holdings",
       "noteSrc": [
-        "news-V-144403827"
+        "news-V-144420209"
       ],
       "facts": [
         [
@@ -1372,39 +974,11 @@
         ],
         [
           "Day range",
-          "$432.24 – $436.48"
+          "$432.24 – $437.30"
         ],
         [
           "Prev. close",
           "$433.56"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
-        ],
-        [
-          "Mkt cap",
-          "$768.7B"
         ],
         [
           "Industry",
@@ -1423,16 +997,16 @@
     {
       "sym": "MA",
       "name": "Mastercard Incorporated",
-      "px": 676.47,
-      "pct": 0.28,
-      "chg": 1.92,
+      "px": 677.12,
+      "pct": 0.38,
+      "chg": 2.57,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Mastercard clutches Cap One cards",
+      "note": "TD Cowen names its best financial services idea for 2027",
       "noteSrc": [
-        "news-MA-144403834"
+        "news-MA-144421865"
       ],
       "facts": [
         [
@@ -1441,39 +1015,11 @@
         ],
         [
           "Day range",
-          "$672.00 – $676.69"
+          "$672.00 – $677.43"
         ],
         [
           "Prev. close",
           "$674.55"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
-        ],
-        [
-          "Mkt cap",
-          "$582.0B"
         ],
         [
           "Industry",
@@ -1481,27 +1027,27 @@
         ],
         [
           "Mkt cap",
-          "$582.0B"
+          "$587.7B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 581998
+      "mcap": 587652
     },
     {
       "sym": "XOM",
       "name": "Exxonmobil Holdings Corp",
-      "px": 162.78,
-      "pct": 0.39,
-      "chg": 0.63,
+      "px": 163.09,
+      "pct": 0.58,
+      "chg": 0.94,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "A 70-Year-Old Living on Social Security and $900 a Month From His IRA Will Sell $130,000 of Exxon Stock He’s Held Since 1994 and Trigger a Tax Torpedo",
+      "note": "3 Dividend Stocks For Reliable Passive Income In 2026",
       "noteSrc": [
-        "news-XOM-144403828"
+        "news-XOM-144421856"
       ],
       "facts": [
         [
@@ -1515,34 +1061,6 @@
         [
           "Prev. close",
           "$162.15"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
-        ],
-        [
-          "Mkt cap",
-          "$763.8B"
         ],
         [
           "Industry",
@@ -1561,16 +1079,16 @@
     {
       "sym": "UNH",
       "name": "UnitedHealth Group Incorporated",
-      "px": 363.22,
-      "pct": 1.29,
-      "chg": 4.62,
+      "px": 362.71,
+      "pct": 1.15,
+      "chg": 4.11,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "6 Big Funds Bought Cencora Last Quarter, While 5 Sold. Who’s Right?",
+      "note": "UNH's Valuation Shrinks as Earnings Estimates Rise: Right Time to Buy?",
       "noteSrc": [
-        "news-UNH-144402292"
+        "news-UNH-144421888"
       ],
       "facts": [
         [
@@ -1586,61 +1104,38 @@
           "$358.60"
         ],
         [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
-          "Mkt cap",
-          "$365.3B"
-        ],
-        [
           "Industry",
           "Health Care"
         ],
         [
           "Mkt cap",
           "$365.3B"
+        ],
+        [
+          "Reddit 24h",
+          "#93 · 4 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
       "mcap": 365294
     },
     {
       "sym": "ORCL",
       "name": "Oracle Corporation",
-      "px": 96.71,
-      "pct": 2.01,
-      "chg": 1.91,
+      "px": 96.7,
+      "pct": 2.0,
+      "chg": 1.9,
       "tags": [
         "ai",
         "mega"
       ],
       "src": "finnhub",
-      "note": "Oracle Stocks Fall 3.69% as Record CDS Spreads Shadow December 14 Results",
+      "note": "Bloom Energy Sinks 7% as Some Oracle Lenders Look to Sell Slices of $18 Billion Data Center Loans",
       "noteSrc": [
-        "news-ORCL-144403895"
+        "news-ORCL-144421932"
       ],
       "facts": [
         [
@@ -1656,60 +1151,37 @@
           "$94.80"
         ],
         [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
-          "Mkt cap",
-          "$303.3B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$303.3B"
+          "$294.8B"
+        ],
+        [
+          "Reddit 24h",
+          "#30 · 20 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 303281
+      "mcap": 294822
     },
     {
       "sym": "COST",
       "name": "Costco Wholesale Corp",
-      "px": 1084.98,
-      "pct": -1.07,
-      "chg": -11.75,
+      "px": 1084.84,
+      "pct": -1.08,
+      "chg": -11.89,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "S&P 500 Third-Quarter Earnings Growth Holds Above Forecasts, Oppenheimer Says",
+      "note": "Billionaire Richard Chilton’s Chilton Investment Has 32% of Its $3.9 Billion Portfolio in Just 5 Stocks, Led by Microsoft, Costco and Republic Services",
       "noteSrc": [
-        "news-COST-144403765"
+        "news-COST-144421758"
       ],
       "facts": [
         [
@@ -1725,60 +1197,32 @@
           "$1,096.73"
         ],
         [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
-          "Mkt cap",
-          "$489.7B"
-        ],
-        [
           "Industry",
           "Retail"
         ],
         [
           "Mkt cap",
-          "$489.7B"
+          "$486.0B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 489676
+      "mcap": 485993
     },
     {
       "sym": "NFLX",
       "name": "Netflix, Inc.",
-      "px": 59.48,
-      "pct": 0.85,
-      "chg": 0.5,
+      "px": 59.68,
+      "pct": 1.19,
+      "chg": 0.7,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Netflix Is Down 36% This Year and Looks Cheap. Is a $2.8 Billion One-Time Fee Hiding the Real Picture?",
+      "note": "Netflix’s Forward P/E Is 16x, 48% Below Its 5-Year Average of 32x. Is the Discount Earned?",
       "noteSrc": [
-        "news-NFLX-144393441"
+        "news-NFLX-144421789"
       ],
       "facts": [
         [
@@ -1794,60 +1238,37 @@
           "$58.98"
         ],
         [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
-          "Mkt cap",
-          "$238.1B"
-        ],
-        [
           "Industry",
           "Media"
         ],
         [
           "Mkt cap",
-          "$238.1B"
+          "$242.2B"
+        ],
+        [
+          "Reddit 24h",
+          "#52 · 7 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 238085
+      "mcap": 242191
     },
     {
       "sym": "JNJ",
       "name": "Johnson & Johnson",
-      "px": 269.14,
-      "pct": 0.46,
-      "chg": 1.23,
+      "px": 268.98,
+      "pct": 0.4,
+      "chg": 1.07,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Why Is Johnson & Johnson (JNJ) Putting OTTAVA Into Its First U.S. Hospital?",
+      "note": "Transformed J&J Outlines an Ambitious Next Chapter. It Now Needs a Skeptical Wall Street on Board.",
       "noteSrc": [
-        "news-JNJ-144403829"
+        "news-JNJ-144421857"
       ],
       "facts": [
         [
@@ -1863,60 +1284,32 @@
           "$267.91"
         ],
         [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
-          "Mkt cap",
-          "$645.9B"
-        ],
-        [
           "Industry",
           "Pharmaceuticals"
         ],
         [
           "Mkt cap",
-          "$645.9B"
+          "$644.9B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 645857
+      "mcap": 644943
     },
     {
       "sym": "PG",
       "name": "The Procter & Gamble Company",
-      "px": 177.22,
-      "pct": 0.25,
-      "chg": 0.45,
+      "px": 177.04,
+      "pct": 0.15,
+      "chg": 0.27,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "4 Consumer Staples Dividend Stocks That Belong in a Retirement Portfolio",
+      "note": "Kimberly-Clark Eyes Double-Digit EPS Growth in 2028: Can It Deliver?",
       "noteSrc": [
-        "news-PG-144403846"
+        "news-PG-144420435"
       ],
       "facts": [
         [
@@ -1932,60 +1325,32 @@
           "$176.77"
         ],
         [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
-          "Mkt cap",
-          "$407.7B"
-        ],
-        [
           "Industry",
           "Consumer products"
         ],
         [
           "Mkt cap",
-          "$407.7B"
+          "$409.7B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 407652
+      "mcap": 409715
     },
     {
       "sym": "HD",
       "name": "The Home Depot, Inc.",
-      "px": 349.23,
-      "pct": -0.84,
-      "chg": -2.97,
+      "px": 349.64,
+      "pct": -0.73,
+      "chg": -2.56,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "Cautious Guidance Might Change The Case For Investing In Home Depot Stock (HD)",
+      "note": "Renters are outspending homeowners?! What to make of BofA's new data",
       "noteSrc": [
-        "news-HD-144402288"
+        "news-HD-144420447"
       ],
       "facts": [
         [
@@ -2001,60 +1366,32 @@
           "$352.20"
         ],
         [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
-          "Mkt cap",
-          "$356.0B"
-        ],
-        [
           "Industry",
           "Retail"
         ],
         [
           "Mkt cap",
-          "$356.0B"
+          "$351.4B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 356024
+      "mcap": 351444
     },
     {
       "sym": "ABBV",
       "name": "AbbVie Inc.",
-      "px": 291.11,
-      "pct": 0.6,
-      "chg": 1.74,
+      "px": 291.22,
+      "pct": 0.64,
+      "chg": 1.85,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "What Could AbbVie (ABBV) Gain From Its New Subcutaneous Immunology Push?",
+      "note": "How Has AbbVie Stock's Story Changed?",
       "noteSrc": [
-        "news-ABBV-144403835"
+        "news-ABBV-144421866"
       ],
       "facts": [
         [
@@ -2063,39 +1400,11 @@
         ],
         [
           "Day range",
-          "$287.11 – $291.40"
+          "$287.11 – $291.59"
         ],
         [
           "Prev. close",
           "$289.37"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
-        ],
-        [
-          "Mkt cap",
-          "$511.8B"
         ],
         [
           "Industry",
@@ -2103,27 +1412,27 @@
         ],
         [
           "Mkt cap",
-          "$511.8B"
+          "$511.5B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 511813
+      "mcap": 511495
     },
     {
       "sym": "BAC",
       "name": "Bank of America Corporation",
-      "px": 46.35,
-      "pct": -0.41,
-      "chg": -0.19,
+      "px": 46.43,
+      "pct": -0.24,
+      "chg": -0.11,
       "tags": [
         "mega"
       ],
       "src": "finnhub",
-      "note": "IBM Is Up 8% Over the Past Week, and Bank of America Just Raised Its Target to $300 on a Post-Quantum Encryption Push. Can the Stock Get There by 2027?",
+      "note": "Trend-Setters Consulting Appoints Former Bank of America Technology Executive David Cheyne to Strategic Advisory Board",
       "noteSrc": [
-        "news-BAC-144403732"
+        "news-BAC-144421890"
       ],
       "facts": [
         [
@@ -2139,58 +1448,32 @@
           "$46.54"
         ],
         [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
-          "Mkt cap",
-          "$322.9B"
-        ],
-        [
           "Industry",
           "Banking"
         ],
         [
           "Mkt cap",
-          "$322.9B"
+          "$321.1B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 322930
+      "mcap": 321136
     },
     {
       "sym": "KO",
       "name": "Coca-Cola Co",
-      "px": 96.57,
-      "pct": 0.24,
-      "chg": 0.23,
-      "tags": [],
+      "px": 96.71,
+      "pct": 0.38,
+      "chg": 0.37,
+      "tags": [
+        "social"
+      ],
       "src": "finnhub",
-      "note": "$800,000 in Dividend Stocks, REITs or Bond Funds Can Pay the Same Each Month. After Taxes, the Paychecks Look Very Different",
+      "note": "Can BRK.B's Equity Portfolio Deliver Returns Amid Market Volatility?",
       "noteSrc": [
-        "news-KO-144403848"
+        "news-KO-144421727"
       ],
       "facts": [
         [
@@ -2199,39 +1482,11 @@
         ],
         [
           "Day range",
-          "$95.66 – $96.68"
+          "$95.66 – $96.74"
         ],
         [
           "Prev. close",
           "$96.34"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
-        ],
-        [
-          "Mkt cap",
-          "$411.8B"
         ],
         [
           "Industry",
@@ -2239,13 +1494,18 @@
         ],
         [
           "Mkt cap",
-          "$411.8B"
+          "$414.4B"
+        ],
+        [
+          "Reddit 24h",
+          "#59 · 6 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 411778
+      "mcap": 414445
     },
     {
       "sym": "CRM",
@@ -2257,9 +1517,9 @@
         "ai"
       ],
       "src": "finnhub",
-      "note": "Blue Origin raises $10B at valuation north of $140B in first outside funding round",
+      "note": "DocuSign vs. Palantir Technologies: If I Could Only Buy One Stock, It Would Be This.",
       "noteSrc": [
-        "news-CRM-144403738"
+        "news-CRM-144421761"
       ],
       "facts": [
         [
@@ -2275,61 +1535,33 @@
           "$180.21"
         ],
         [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
-          "Mkt cap",
-          "$148.3B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$148.3B"
+          "$143.4B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 148329
+      "mcap": 143447
     },
     {
       "sym": "TSM",
       "name": "Taiwan Semiconductor Manufacturing Co Ltd",
-      "px": 339.69,
-      "pct": -0.33,
-      "chg": -1.11,
+      "px": 339.17,
+      "pct": -0.48,
+      "chg": -1.63,
       "tags": [
         "ai",
         "mega"
       ],
       "src": "finnhub",
-      "note": "23/5 trading's first night: Nvidia's overnight traders won back nearly $80 billion",
+      "note": "InspireSemi Thunderbird Chip in Production at TSMC as SC26 Launch Doubles Customer Pipeline",
       "noteSrc": [
-        "news-TSM-144398956"
+        "news-TSM-144416443"
       ],
       "facts": [
         [
@@ -2338,39 +1570,11 @@
         ],
         [
           "Day range",
-          "$338.51 – $347.65"
+          "$337.71 – $347.65"
         ],
         [
           "Prev. close",
           "$340.80"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
-        ],
-        [
-          "Mkt cap",
-          "$60.03T"
         ],
         [
           "Industry",
@@ -2378,27 +1582,27 @@
         ],
         [
           "Mkt cap",
-          "$60.03T"
+          "$58.61T"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 60033421
+      "mcap": 58607141
     },
     {
       "sym": "IONQ",
       "name": "IonQ, Inc.",
-      "px": 31.47,
-      "pct": 0.83,
-      "chg": 0.26,
+      "px": 31.13,
+      "pct": -0.26,
+      "chg": -0.08,
       "tags": [
         "quantum"
       ],
       "src": "finnhub",
-      "note": "IonQ Secures £12.9 Million UK Government Contract to Develop 256-Qubit Quantum Computer",
+      "note": "If Losses Keep Widening, What Happens To Your IonQ Stock?",
       "noteSrc": [
-        "news-IONQ-144398936"
+        "news-IONQ-144415700"
       ],
       "facts": [
         [
@@ -2414,60 +1618,32 @@
           "$31.21"
         ],
         [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
-          "Mkt cap",
-          "$13.4B"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$13.4B"
+          "$13.5B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 13402
+      "mcap": 13497
     },
     {
       "sym": "RGTI",
       "name": "Rigetti Computing, Inc.",
-      "px": 10.93,
-      "pct": 0.46,
-      "chg": 0.05,
+      "px": 10.98,
+      "pct": 0.92,
+      "chg": 0.1,
       "tags": [
         "quantum"
       ],
       "src": "finnhub",
-      "note": "IonQ, QBTS and RGTI: comparing three quantum computing stocks",
+      "note": "Rigetti Soars 22% in a Week, D-Wave Up 21%, on an Encryption Scare: “No Longer a Drill”",
       "noteSrc": [
-        "news-RGTI-144399604"
+        "news-RGTI-144417220"
       ],
       "facts": [
         [
@@ -2483,34 +1659,6 @@
           "$10.88"
         ],
         [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
-          "Mkt cap",
-          "$3.7B"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
@@ -2522,21 +1670,21 @@
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 3659
+      "mcap": 3729
     },
     {
       "sym": "QBTS",
       "name": "D-Wave Quantum Inc.",
-      "px": 9.69,
-      "pct": -1.72,
-      "chg": -0.17,
+      "px": 9.68,
+      "pct": -1.83,
+      "chg": -0.18,
       "tags": [
         "quantum"
       ],
       "src": "finnhub",
-      "note": "What Could Lift D-Wave Stock From Here?",
+      "note": "D-Wave Announces Agreement to Acquire Davidson Technologies, Inc.",
       "noteSrc": [
-        "news-QBTS-144398679"
+        "news-QBTS-144416656"
       ],
       "facts": [
         [
@@ -2552,53 +1700,25 @@
           "$9.86"
         ],
         [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
-          "Mkt cap",
-          "$3.6B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$3.6B"
+          "$3.7B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 3614
+      "mcap": 3747
     },
     {
       "sym": "QUBT",
       "name": "QUBT",
-      "px": 5.53,
-      "pct": 0.82,
-      "chg": 0.04,
+      "px": 5.49,
+      "pct": 0.09,
+      "chg": 0.01,
       "tags": [
         "quantum"
       ],
@@ -2624,16 +1744,16 @@
     {
       "sym": "RKLB",
       "name": "Rocket Lab Corp",
-      "px": 57.08,
-      "pct": 4.75,
-      "chg": 2.59,
+      "px": 56.86,
+      "pct": 4.35,
+      "chg": 2.37,
       "tags": [
         "space"
       ],
       "src": "finnhub",
-      "note": "Elon Musk’s $3.5 Trillion SpaceX-Tesla Merger Just Fell Apart. SpaceX Investors May Have Dodged a Bullet.",
+      "note": "Why Fools Keep Buying \"Overvalued\" Rocket Lab",
       "noteSrc": [
-        "news-RKLB-144404005"
+        "news-RKLB-144422204"
       ],
       "facts": [
         [
@@ -2649,60 +1769,32 @@
           "$54.49"
         ],
         [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
-          "Mkt cap",
-          "$35.3B"
-        ],
-        [
           "Industry",
           "Aerospace & Defense"
         ],
         [
           "Mkt cap",
-          "$35.3B"
+          "$34.4B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 35349
+      "mcap": 34439
     },
     {
       "sym": "ASTS",
       "name": "AST SpaceMobile, Inc.",
-      "px": 27.15,
-      "pct": 0.97,
-      "chg": 0.26,
+      "px": 27.08,
+      "pct": 0.71,
+      "chg": 0.19,
       "tags": [
         "space"
       ],
       "src": "finnhub",
-      "note": "What Makes Planet Labs (PL) a Compelling Idea for 2027?",
+      "note": "Starlink Offers Tesla Owners a $99 Mini Through December 31. SpaceX Is Already Selling to Tesla’s Base",
       "noteSrc": [
-        "news-ASTS-144394556"
+        "news-ASTS-144415132"
       ],
       "facts": [
         [
@@ -2711,39 +1803,11 @@
         ],
         [
           "Day range",
-          "$25.81 – $27.16"
+          "$25.81 – $27.26"
         ],
         [
           "Prev. close",
           "$26.89"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
-        ],
-        [
-          "Mkt cap",
-          "$10.9B"
         ],
         [
           "Industry",
@@ -2751,24 +1815,33 @@
         ],
         [
           "Mkt cap",
-          "$10.9B"
+          "$10.5B"
+        ],
+        [
+          "Reddit 24h",
+          "#34 · 13 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 10900
+      "mcap": 10490
     },
     {
       "sym": "LUNR",
       "name": "Intuitive Machines Inc",
-      "px": 10.08,
-      "pct": 2.13,
-      "chg": 0.21,
+      "px": 10.01,
+      "pct": 1.42,
+      "chg": 0.14,
       "tags": [
         "space"
       ],
       "src": "finnhub",
+      "note": "Why Nvidia, Amazon, and OpenAI Are Buying Blue Origin Stock",
+      "noteSrc": [
+        "news-LUNR-144402110"
+      ],
       "facts": [
         [
           "Open",
@@ -2783,58 +1856,30 @@
           "$9.87"
         ],
         [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
-          "Mkt cap",
-          "$2.4B"
-        ],
-        [
           "Industry",
           "Aerospace & Defense"
         ],
         [
           "Mkt cap",
-          "$2.4B"
+          "$2.3B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 2434
+      "mcap": 2294
     },
     {
       "sym": "NKE",
       "name": "NIKE, Inc.",
-      "px": 34.06,
-      "pct": -0.38,
-      "chg": -0.13,
+      "px": 34.24,
+      "pct": 0.15,
+      "chg": 0.05,
       "tags": [],
       "src": "finnhub",
-      "note": "Nike Stock Is Down 80% From Its Record. Is It Time to Buy the Dip?",
+      "note": "Nike faces China weakness and slowing sales momentum ahead of results",
       "noteSrc": [
-        "news-NKE-144404010"
+        "news-NKE-144421891"
       ],
       "facts": [
         [
@@ -2850,58 +1895,30 @@
           "$34.19"
         ],
         [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
-          "Mkt cap",
-          "$51.6B"
-        ],
-        [
           "Industry",
           "Textiles, Apparel & Luxury Goods"
         ],
         [
           "Mkt cap",
-          "$51.6B"
+          "$50.8B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 51600
+      "mcap": 50783
     },
     {
       "sym": "SBUX",
       "name": "Starbucks Corp",
-      "px": 108.47,
-      "pct": -0.7,
-      "chg": -0.77,
+      "px": 108.77,
+      "pct": -0.43,
+      "chg": -0.47,
       "tags": [],
       "src": "finnhub",
-      "note": "Can BROS' 74% Loyalty Penetration Translate Into Higher Sales?",
+      "note": "Should You Pick Starbucks Stock Over Its Rivals?",
       "noteSrc": [
-        "news-SBUX-144403889"
+        "news-SBUX-144420609"
       ],
       "facts": [
         [
@@ -2917,58 +1934,30 @@
           "$109.24"
         ],
         [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
-          "Mkt cap",
-          "$124.7B"
-        ],
-        [
           "Industry",
           "Hotels, Restaurants & Leisure"
         ],
         [
           "Mkt cap",
-          "$124.7B"
+          "$124.5B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 124693
+      "mcap": 124545
     },
     {
       "sym": "MCD",
       "name": "McDonald's Corp",
-      "px": 282.64,
-      "pct": -0.5,
-      "chg": -1.43,
+      "px": 282.72,
+      "pct": -0.48,
+      "chg": -1.35,
       "tags": [],
       "src": "finnhub",
-      "note": "Can BROS' 74% Loyalty Penetration Translate Into Higher Sales?",
+      "note": "Is McDonald's Stock a Good Fit For Your Portfolio Risk?",
       "noteSrc": [
-        "news-MCD-144403889"
+        "news-MCD-144420512"
       ],
       "facts": [
         [
@@ -2984,58 +1973,30 @@
           "$284.07"
         ],
         [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
-          "Mkt cap",
-          "$200.9B"
-        ],
-        [
           "Industry",
           "Hotels, Restaurants & Leisure"
         ],
         [
           "Mkt cap",
-          "$200.9B"
+          "$200.5B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 200895
+      "mcap": 200492
     },
     {
       "sym": "PEP",
       "name": "PepsiCo, Inc.",
-      "px": 137.01,
-      "pct": -0.46,
-      "chg": -0.64,
+      "px": 137.04,
+      "pct": -0.44,
+      "chg": -0.61,
       "tags": [],
       "src": "finnhub",
-      "note": "$800,000 in Dividend Stocks, REITs or Bond Funds Can Pay the Same Each Month. After Taxes, the Paychecks Look Very Different",
+      "note": "PepsiCo Is Down 30% From Its High, but It Has Raised Its Dividend for 54 Straight Years. Here's Why I'd Buy in December.",
       "noteSrc": [
-        "news-PEP-144403848"
+        "news-PEP-144420540"
       ],
       "facts": [
         [
@@ -3051,58 +2012,30 @@
           "$137.65"
         ],
         [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
-          "Mkt cap",
-          "$188.3B"
-        ],
-        [
           "Industry",
           "Beverages"
         ],
         [
           "Mkt cap",
-          "$188.3B"
+          "$187.6B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 188290
+      "mcap": 187581
     },
     {
       "sym": "BA",
       "name": "Boeing Co",
-      "px": 163.93,
-      "pct": -0.64,
-      "chg": -1.06,
+      "px": 164.22,
+      "pct": -0.47,
+      "chg": -0.77,
       "tags": [],
       "src": "finnhub",
-      "note": "Archer Aviation owns Boeing’s former entities, cuts over 400 workers",
+      "note": "BAE Systems wins second delivery order under $145 million U.S. Air Force IDIQ contract for low-cost, dual mode APKWS counter-UAS solution",
       "noteSrc": [
-        "news-BA-144403925"
+        "news-BA-144420587"
       ],
       "facts": [
         [
@@ -3118,58 +2051,37 @@
           "$164.99"
         ],
         [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
-          "Mkt cap",
-          "$134.3B"
-        ],
-        [
           "Industry",
           "Aerospace & Defense"
         ],
         [
           "Mkt cap",
-          "$134.3B"
+          "$130.7B"
+        ],
+        [
+          "Reddit 24h",
+          "#89 · 4 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 134312
+      "mcap": 130746
     },
     {
       "sym": "UBER",
       "name": "Uber Technologies, Inc.",
-      "px": 62.09,
-      "pct": -2.77,
-      "chg": -1.77,
-      "tags": [],
+      "px": 62.4,
+      "pct": -2.29,
+      "chg": -1.46,
+      "tags": [
+        "social"
+      ],
       "src": "finnhub",
-      "note": "Linux Foundation Announces Intent to Launch Velox Foundation",
+      "note": "Uber Technologies (UBER) Leans Into Retail On A Valuation Story Still Up For Debate",
       "noteSrc": [
-        "news-UBER-144403737"
+        "news-UBER-144421974"
       ],
       "facts": [
         [
@@ -3185,58 +2097,30 @@
           "$63.86"
         ],
         [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
-          "Mkt cap",
-          "$133.5B"
-        ],
-        [
           "Industry",
           "Road & Rail"
         ],
         [
           "Mkt cap",
-          "$133.5B"
+          "$129.8B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 133489
+      "mcap": 129783
     },
     {
       "sym": "COIN",
       "name": "Coinbase Global, Inc.",
-      "px": 98.87,
-      "pct": 0.32,
-      "chg": 0.32,
+      "px": 99.11,
+      "pct": 0.57,
+      "chg": 0.56,
       "tags": [],
       "src": "finnhub",
-      "note": "BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
+      "note": "Bitcoin treasury companies sell holdings to repay debt and fund data centers",
       "noteSrc": [
-        "news-COIN-144403913"
+        "news-COIN-144422129"
       ],
       "facts": [
         [
@@ -3245,39 +2129,11 @@
         ],
         [
           "Day range",
-          "$94.82 – $99.32"
+          "$94.82 – $99.31"
         ],
         [
           "Prev. close",
           "$98.55"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
-        ],
-        [
-          "Mkt cap",
-          "$24.2B"
         ],
         [
           "Industry",
@@ -3285,25 +2141,25 @@
         ],
         [
           "Mkt cap",
-          "$24.2B"
+          "$26.1B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 24178
+      "mcap": 26092
     },
     {
       "sym": "HOOD",
       "name": "Robinhood Markets, Inc.",
-      "px": 69.66,
-      "pct": 0.82,
-      "chg": 0.57,
+      "px": 69.27,
+      "pct": 0.26,
+      "chg": 0.18,
       "tags": [],
       "src": "finnhub",
-      "note": "Coinbase vs. Robinhood: Which Crypto Stock Has the Edge Ahead of 2027?",
+      "note": "Alternative Asset Managers, Online Brokers Offer More Secular Growth in 2027, BofA Says",
       "noteSrc": [
-        "news-HOOD-144403994"
+        "news-HOOD-144421893"
       ],
       "facts": [
         [
@@ -3319,58 +2175,35 @@
           "$69.09"
         ],
         [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
-          "Mkt cap",
-          "$62.2B"
-        ],
-        [
           "Industry",
           "Financial Services"
         ],
         [
           "Mkt cap",
           "$62.2B"
+        ],
+        [
+          "Reddit 24h",
+          "#69 · 6 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 62188
+      "mcap": 62215
     },
     {
       "sym": "SHOP",
       "name": "Shopify Inc.",
-      "px": 150.62,
-      "pct": 2.45,
-      "chg": 3.6,
+      "px": 151.1,
+      "pct": 2.78,
+      "chg": 4.08,
       "tags": [],
       "src": "finnhub",
-      "note": "Stock Market Today, Dec. 7: Nasdaq Slides as Nvidia's Troubles Deepen and Tesla Plunges 10% on SpaceX Merger Fallout",
+      "note": "DoorDash vs. Shopify: Which Stock Is a Better Buy for 2027?",
       "noteSrc": [
-        "news-SHOP-144403716"
+        "news-SHOP-144422037"
       ],
       "facts": [
         [
@@ -3386,60 +2219,32 @@
           "$147.02"
         ],
         [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
-          "Mkt cap",
-          "$182.3B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$182.3B"
+          "$189.1B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 182262
+      "mcap": 189144
     },
     {
       "sym": "ARM",
       "name": "ARM Holdings PLC",
-      "px": 153.1,
-      "pct": -0.49,
-      "chg": -0.75,
+      "px": 153.17,
+      "pct": -0.44,
+      "chg": -0.68,
       "tags": [
         "ai"
       ],
       "src": "finnhub",
-      "note": "ARM Stock Declines 53% in 6 Months: Is This a Buying Opportunity?",
+      "note": "Arm Dropped 10% in a Week as Hunterbrook Claims SoftBank Is “Propping Up” Arm. Time to Sell, or Load Up?",
       "noteSrc": [
-        "news-ARM-144403733"
+        "news-ARM-144420549"
       ],
       "facts": [
         [
@@ -3455,60 +2260,33 @@
           "$153.85"
         ],
         [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
-          "Mkt cap",
-          "$192.2B"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$192.2B"
+          "$172.7B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 192204
+      "mcap": 172687
     },
     {
       "sym": "MU",
       "name": "Micron Technology, Inc.",
-      "px": 670.2,
-      "pct": -1.17,
-      "chg": -7.92,
+      "px": 667.64,
+      "pct": -1.55,
+      "chg": -10.48,
       "tags": [
-        "ai"
+        "ai",
+        "social"
       ],
       "src": "finnhub",
-      "note": "Why Micron Stock Is Falling in Pre-Market After Bernstein Downgrade, December 7",
+      "note": "Micron Stocks Fall 6.73% After Bernstein Cuts Rating and Slashes Target to $760",
       "noteSrc": [
-        "news-MU-144403811"
+        "news-MU-144421846"
       ],
       "facts": [
         [
@@ -3524,60 +2302,38 @@
           "$678.12"
         ],
         [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
-          "Mkt cap",
-          "$931.3B"
-        ],
-        [
           "Industry",
           "Semiconductors"
         ],
         [
           "Mkt cap",
-          "$931.3B"
+          "$868.6B"
+        ],
+        [
+          "Reddit 24h",
+          "#4 · 87 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 931342
+      "mcap": 868627
     },
     {
       "sym": "SMCI",
       "name": "Super Micro Computer Inc",
-      "px": 22.12,
-      "pct": -4.16,
-      "chg": -0.96,
+      "px": 22.32,
+      "pct": -3.29,
+      "chg": -0.76,
       "tags": [
-        "ai"
+        "ai",
+        "social"
       ],
       "src": "finnhub",
-      "note": "Nvidia shares plunge 6% after disclosing ‘material weaknesses’ in wake of Jensen Huang affairs",
+      "note": "Justice Department indicts Chinese executive in Nvidia chip smuggling case",
       "noteSrc": [
-        "news-SMCI-144404080"
+        "news-SMCI-144421733"
       ],
       "facts": [
         [
@@ -3593,60 +2349,37 @@
           "$23.08"
         ],
         [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
-          "Mkt cap",
-          "$16.2B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$16.2B"
+          "$15.2B"
+        ],
+        [
+          "Reddit 24h",
+          "#15 · 29 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 16171
+      "mcap": 15215
     },
     {
       "sym": "ADBE",
       "name": "Adobe Inc",
-      "px": 219.59,
-      "pct": 2.18,
-      "chg": 4.68,
+      "px": 220.84,
+      "pct": 2.76,
+      "chg": 5.93,
       "tags": [
         "ai"
       ],
       "src": "finnhub",
-      "note": "S&P 500 Third-Quarter Earnings Growth Holds Above Forecasts, Oppenheimer Says",
+      "note": "Cyber Monday Wasn’t Just About Gadgets. Online Personal Hygiene Sales Jumped 320% From October’s Average",
       "noteSrc": [
-        "news-ADBE-144403765"
+        "news-ADBE-144422008"
       ],
       "facts": [
         [
@@ -3662,58 +2395,30 @@
           "$214.91"
         ],
         [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
-          "Mkt cap",
-          "$85.1B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$85.1B"
+          "$83.6B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 85079
+      "mcap": 83643
     },
     {
       "sym": "PYPL",
       "name": "PayPal Holdings, Inc.",
-      "px": 57.21,
-      "pct": -1.09,
-      "chg": -0.63,
+      "px": 57.26,
+      "pct": -1.0,
+      "chg": -0.58,
       "tags": [],
       "src": "finnhub",
-      "note": "Own Nvidia Stock? History Is On Your Side",
+      "note": "SoFi Added 1.2M Members in One Quarter While PayPal Stagnates—Growth Crushes Value Traps",
       "noteSrc": [
-        "news-PYPL-144402073"
+        "news-PYPL-144422065"
       ],
       "facts": [
         [
@@ -3729,58 +2434,30 @@
           "$57.84"
         ],
         [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
           "Industry",
           "Financial Services"
         ],
         [
           "Mkt cap",
-          "$47.8B"
+          "$48.0B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 47771
+      "mcap": 48045
     },
     {
       "sym": "F",
       "name": "Ford Motor Co",
-      "px": 11.81,
-      "pct": -2.48,
-      "chg": -0.3,
+      "px": 11.86,
+      "pct": -2.06,
+      "chg": -0.25,
       "tags": [],
       "src": "finnhub",
-      "note": "Elon Musk’s $3.5 Trillion SpaceX-Tesla Merger Just Fell Apart. SpaceX Investors May Have Dodged a Bullet.",
+      "note": "What Will Decide Ford Stock Over The Next Six Months?",
       "noteSrc": [
-        "news-F-144404005"
+        "news-F-144420775"
       ],
       "facts": [
         [
@@ -3796,58 +2473,30 @@
           "$12.11"
         ],
         [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
-          "Mkt cap",
-          "$47.8B"
-        ],
-        [
           "Industry",
           "Automobiles"
         ],
         [
           "Mkt cap",
-          "$47.8B"
+          "$48.4B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 47839
+      "mcap": 48358
     },
     {
       "sym": "GM",
       "name": "General Motors Co",
-      "px": 83.73,
-      "pct": -0.73,
-      "chg": -0.62,
+      "px": 83.86,
+      "pct": -0.58,
+      "chg": -0.49,
       "tags": [],
       "src": "finnhub",
-      "note": "Tesla, GM Supplier LG Energy Hits Reset After Cyberattack Halts Production",
+      "note": "MP Materials Is Down 4% Today and 14% in Three Days as Rare Earth Stocks Keep Sliding. Here’s What It Means for a 65-Year-Old With $100,000 in MP Materials",
       "noteSrc": [
-        "news-GM-144403783"
+        "news-GM-144422025"
       ],
       "facts": [
         [
@@ -3863,34 +2512,6 @@
           "$84.35"
         ],
         [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
-          "Mkt cap",
-          "$71.2B"
-        ],
-        [
           "Industry",
           "Automobiles"
         ],
@@ -3902,19 +2523,19 @@
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 71187
+      "mcap": 71153
     },
     {
       "sym": "CVX",
       "name": "Chevron Corporation",
-      "px": 212.46,
-      "pct": 0.21,
-      "chg": 0.44,
+      "px": 213.05,
+      "pct": 0.49,
+      "chg": 1.03,
       "tags": [],
       "src": "finnhub",
-      "note": "National Petroleum Council Announces Leadership Transition: Mike Wirth to Chair the Council as Ryan Lance Steps Down",
+      "note": "3 Energy Stocks to Buy Before the Year Ends",
       "noteSrc": [
-        "news-CVX-144403845"
+        "news-CVX-144421874"
       ],
       "facts": [
         [
@@ -3930,58 +2551,30 @@
           "$212.02"
         ],
         [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
-          "Mkt cap",
-          "$417.3B"
-        ],
-        [
           "Industry",
           "Energy"
         ],
         [
           "Mkt cap",
-          "$417.3B"
+          "$416.7B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 417279
+      "mcap": 416709
     },
     {
       "sym": "GS",
       "name": "The Goldman Sachs Group, Inc.",
-      "px": 800.11,
-      "pct": -0.17,
-      "chg": -1.39,
+      "px": 802.0,
+      "pct": 0.06,
+      "chg": 0.5,
       "tags": [],
       "src": "finnhub",
-      "note": "Blue Origin Takes $10 Billion From Outsiders to Chase SpaceX",
+      "note": "Goldman Sachs Raises Alternatives Fundraising Target to $150 Billion, Cites Strong Deal Backlog",
       "noteSrc": [
-        "news-GS-144403712"
+        "news-GS-144421912"
       ],
       "facts": [
         [
@@ -3997,58 +2590,32 @@
           "$801.50"
         ],
         [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
-          "Mkt cap",
-          "$236.4B"
-        ],
-        [
           "Industry",
           "Financial Services"
         ],
         [
           "Mkt cap",
-          "$236.4B"
+          "$231.2B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 236372
+      "mcap": 231180
     },
     {
       "sym": "MSTR",
       "name": "Strategy Inc",
-      "px": 65.42,
-      "pct": 0.54,
-      "chg": 0.35,
-      "tags": [],
+      "px": 64.66,
+      "pct": -0.63,
+      "chg": -0.41,
+      "tags": [
+        "social"
+      ],
       "src": "finnhub",
-      "note": "BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
+      "note": "Strategy Falls 4% as Bitcoin Slides Before Expected Fed Hike: Saylor Says “Buy What Fear Is Putting on Sale”",
       "noteSrc": [
-        "news-MSTR-144403913"
+        "news-MSTR-144422210"
       ],
       "facts": [
         [
@@ -4064,58 +2631,35 @@
           "$65.07"
         ],
         [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
-          "Mkt cap",
-          "$27.2B"
-        ],
-        [
           "Industry",
           "Technology"
         ],
         [
           "Mkt cap",
-          "$27.2B"
+          "$27.5B"
+        ],
+        [
+          "Reddit 24h",
+          "#9 · 53 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 27200
+      "mcap": 27483
     },
     {
       "sym": "SOFI",
       "name": "SoFi Technologies, Inc.",
-      "px": 12.96,
-      "pct": 2.13,
-      "chg": 0.27,
+      "px": 12.99,
+      "pct": 2.36,
+      "chg": 0.3,
       "tags": [],
       "src": "finnhub",
-      "note": "How Much Would Nvidia Need to Rise for You to Recover a 40% Loss?",
+      "note": "Coinbase Has $22B in USDC While Strategy Bleeds Leverage—Balance-Sheet Durability Wins the Cycle",
       "noteSrc": [
-        "news-SOFI-144399157"
+        "news-SOFI-144415428"
       ],
       "facts": [
         [
@@ -4124,39 +2668,11 @@
         ],
         [
           "Day range",
-          "$12.65 – $12.99"
+          "$12.65 – $13.03"
         ],
         [
           "Prev. close",
           "$12.69"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
-        ],
-        [
-          "Mkt cap",
-          "$16.8B"
         ],
         [
           "Industry",
@@ -4164,25 +2680,32 @@
         ],
         [
           "Mkt cap",
-          "$16.8B"
+          "$16.5B"
+        ],
+        [
+          "Reddit 24h",
+          "#81 · 5 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 16794
+      "mcap": 16470
     },
     {
       "sym": "RIVN",
       "name": "Rivian Automotive, Inc.",
-      "px": 11.82,
-      "pct": -0.17,
-      "chg": -0.02,
-      "tags": [],
+      "px": 11.88,
+      "pct": 0.34,
+      "chg": 0.04,
+      "tags": [
+        "social"
+      ],
       "src": "finnhub",
-      "note": "EV Company News For The Month Of November 2026",
+      "note": "Rivian Has 250 Million Reasons to Impress Investors This Week",
       "noteSrc": [
-        "news-RIVN-144398631"
+        "news-RIVN-144408696"
       ],
       "facts": [
         [
@@ -4191,39 +2714,11 @@
         ],
         [
           "Day range",
-          "$11.44 – $11.84"
+          "$11.44 – $11.90"
         ],
         [
           "Prev. close",
           "$11.84"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
-        ],
-        [
-          "Mkt cap",
-          "$18.0B"
         ],
         [
           "Industry",
@@ -4231,89 +2726,61 @@
         ],
         [
           "Mkt cap",
-          "$18.0B"
+          "$17.3B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 18019
+      "mcap": 17331
     },
     {
-      "sym": "GME",
-      "name": "GameStop Corp.",
-      "px": 25.74,
-      "pct": 0.16,
-      "chg": 0.04,
+      "sym": "AVAV",
+      "name": "AeroVironment, Inc.",
+      "px": 103.75,
+      "pct": 4.18,
+      "chg": 4.16,
       "tags": [
         "social"
       ],
       "src": "finnhub",
-      "note": "Ryan Cohen Throws eBay's Own Words Back at It After It Caps GameStop's Vault Auction at $100M",
+      "note": "AeroVironment Reports December 8 as the War Secretary Calls for “drone dominance.” Here’s What It Must Prove",
       "noteSrc": [
-        "news-GME-144399476"
+        "news-AVAV-144421086"
       ],
       "facts": [
         [
           "Open",
-          "$25.49"
+          "$100.72"
         ],
         [
           "Day range",
-          "$25.34 – $26.03"
+          "$98.52 – $103.79"
         ],
         [
           "Prev. close",
-          "$25.70"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
-        ],
-        [
-          "Mkt cap",
-          "$12.7B"
+          "$99.59"
         ],
         [
           "Industry",
-          "Retail"
+          "Aerospace & Defense"
         ],
         [
           "Mkt cap",
-          "$12.7B"
+          "$5.1B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 12713
+      "mcap": 5061
     },
     {
       "sym": "SPY",
       "name": "S&P 500 (SPY)",
-      "px": 724.16,
-      "pct": 0.42,
-      "chg": 3.02,
+      "px": 724.85,
+      "pct": 0.51,
+      "chg": 3.71,
       "tags": [
         "social",
         "etf"
@@ -4335,18 +2802,23 @@
         [
           "Industry",
           "ETF / fund"
+        ],
+        [
+          "Reddit 24h",
+          "#2 · 198 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ]
     },
     {
       "sym": "QQQ",
       "name": "Nasdaq-100 (QQQ)",
-      "px": 649.18,
-      "pct": 0.78,
-      "chg": 5.02,
+      "px": 649.67,
+      "pct": 0.86,
+      "chg": 5.51,
       "tags": [
         "social",
         "etf"
@@ -4368,25 +2840,160 @@
         [
           "Industry",
           "ETF / fund"
+        ],
+        [
+          "Reddit 24h",
+          "#3 · 136 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ]
     },
     {
-      "sym": "NYT",
-      "name": "The New York Times Company",
-      "px": 72.56,
-      "pct": -0.25,
-      "chg": -0.18,
+      "sym": "DTE",
+      "name": "DTE Energy Company",
+      "px": 136.9,
+      "pct": -0.84,
+      "chg": -1.16,
       "tags": [
         "social"
       ],
       "src": "finnhub",
-      "note": "New York Times Makes Major Move Beyond Journalism",
+      "note": "Xcel Energy Has Raised Its Dividend for 23 Straight Years. Here’s How DTE Measures Up",
       "noteSrc": [
-        "news-NYT-144404204"
+        "news-DTE-144403998"
+      ],
+      "facts": [
+        [
+          "Open",
+          "$137.53"
+        ],
+        [
+          "Day range",
+          "$136.47 – $138.02"
+        ],
+        [
+          "Prev. close",
+          "$138.06"
+        ],
+        [
+          "Industry",
+          "Utilities"
+        ],
+        [
+          "Mkt cap",
+          "$28.7B"
+        ],
+        [
+          "Reddit 24h",
+          "#7 · 59 mentions"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub",
+        "apewisdom"
+      ],
+      "mcap": 28739
+    },
+    {
+      "sym": "IP",
+      "name": "International Paper Co",
+      "px": 30.74,
+      "pct": -4.09,
+      "chg": -1.31,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "facts": [
+        [
+          "Open",
+          "$31.66"
+        ],
+        [
+          "Day range",
+          "$29.82 – $32.41"
+        ],
+        [
+          "Prev. close",
+          "$32.05"
+        ],
+        [
+          "Industry",
+          "Packaging"
+        ],
+        [
+          "Mkt cap",
+          "$17.0B"
+        ],
+        [
+          "Reddit 24h",
+          "#28 · 22 mentions"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub",
+        "apewisdom"
+      ],
+      "mcap": 16974
+    },
+    {
+      "sym": "ASML",
+      "name": "ASML Holding NV",
+      "px": 1335.56,
+      "pct": 0.15,
+      "chg": 1.99,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "facts": [
+        [
+          "Open",
+          "$1,352.62"
+        ],
+        [
+          "Day range",
+          "$1,324.06 – $1,353.60"
+        ],
+        [
+          "Prev. close",
+          "$1,333.57"
+        ],
+        [
+          "Industry",
+          "Semiconductors"
+        ],
+        [
+          "Mkt cap",
+          "$471.8B"
+        ],
+        [
+          "Reddit 24h",
+          "#60 · 6 mentions"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub",
+        "apewisdom"
+      ],
+      "mcap": 471751
+    },
+    {
+      "sym": "NYT",
+      "name": "The New York Times Company",
+      "px": 72.77,
+      "pct": 0.04,
+      "chg": 0.03,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "note": "The New York Times Builds Lifestyle Portfolio With Letterboxd Deal",
+      "noteSrc": [
+        "news-NYT-144420897"
       ],
       "facts": [
         [
@@ -4402,53 +3009,30 @@
           "$72.74"
         ],
         [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
-          "Mkt cap",
-          "$11.7B"
-        ],
-        [
           "Industry",
           "Media"
         ],
         [
           "Mkt cap",
-          "$11.7B"
+          "$11.6B"
+        ],
+        [
+          "Reddit 24h",
+          "#12 · 35 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 11665
+      "mcap": 11632
     },
     {
-      "sym": "TDW",
-      "name": "Tidewater Inc.",
-      "px": 79.36,
-      "pct": 4.2,
-      "chg": 3.2,
+      "sym": "AGI",
+      "name": "Alamos Gold Inc",
+      "px": 29.19,
+      "pct": -1.72,
+      "chg": -0.51,
       "tags": [
         "social"
       ],
@@ -4456,470 +3040,48 @@
       "facts": [
         [
           "Open",
-          "$77.21"
+          "$29.80"
         ],
         [
           "Day range",
-          "$76.84 – $79.50"
+          "$29.13 – $29.94"
         ],
         [
           "Prev. close",
-          "$76.16"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
-        ],
-        [
-          "Mkt cap",
-          "$3.8B"
+          "$29.70"
         ],
         [
           "Industry",
-          "Energy"
+          "Metals & Mining"
         ],
         [
           "Mkt cap",
-          "$3.8B"
+          "$18.0B"
+        ],
+        [
+          "Reddit 24h",
+          "#33 · 14 mentions"
         ]
       ],
       "factsSrc": [
-        "finnhub"
+        "finnhub",
+        "apewisdom"
       ],
-      "mcap": 3813
-    },
-    {
-      "sym": "VTI",
-      "name": "Vanguard Total Stock Market ETF",
-      "px": 357.57,
-      "pct": 0.41,
-      "chg": 1.47,
-      "tags": [
-        "social",
-        "etf"
-      ],
-      "src": "finnhub",
-      "facts": [
-        [
-          "Open",
-          "$357.26"
-        ],
-        [
-          "Day range",
-          "$355.17 – $358.25"
-        ],
-        [
-          "Prev. close",
-          "$356.10"
-        ],
-        [
-          "Industry",
-          "ETF / fund"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ]
-    },
-    {
-      "sym": "CD",
-      "name": "Chaince Digital Holdings Inc",
-      "px": 4.72,
-      "pct": -5.41,
-      "chg": -0.27,
-      "tags": [
-        "social"
-      ],
-      "src": "finnhub",
-      "facts": [
-        [
-          "Open",
-          "$4.99"
-        ],
-        [
-          "Day range",
-          "$4.42 – $5.13"
-        ],
-        [
-          "Prev. close",
-          "$4.99"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ],
-        [
-          "Industry",
-          "Financial Services"
-        ],
-        [
-          "Mkt cap",
-          "$0.4B"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ],
-      "mcap": 422
-    },
-    {
-      "sym": "SCHD",
-      "name": "Schwab Strategic Trust - CSIM Schwab US Dividend Equity ETF",
-      "px": 35.61,
-      "pct": 0.39,
-      "chg": 0.14,
-      "tags": [
-        "social",
-        "etf"
-      ],
-      "src": "finnhub",
-      "facts": [
-        [
-          "Open",
-          "$35.52"
-        ],
-        [
-          "Day range",
-          "$35.47 – $35.62"
-        ],
-        [
-          "Prev. close",
-          "$35.47"
-        ],
-        [
-          "Industry",
-          "ETF / fund"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ]
-    },
-    {
-      "sym": "IOVA",
-      "name": "Iovance Biotherapeutics Inc",
-      "px": 6.69,
-      "pct": -2.76,
-      "chg": -0.19,
-      "tags": [
-        "social"
-      ],
-      "src": "finnhub",
-      "note": "Genmab Stock Down on FDA Feedback for AbbVie-Partnered Cancer Drug",
-      "noteSrc": [
-        "news-IOVA-144399881"
-      ],
-      "facts": [
-        [
-          "Open",
-          "$6.88"
-        ],
-        [
-          "Day range",
-          "$6.62 – $6.89"
-        ],
-        [
-          "Prev. close",
-          "$6.88"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ],
-        [
-          "Industry",
-          "Biotechnology"
-        ],
-        [
-          "Mkt cap",
-          "$3.3B"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ],
-      "mcap": 3313
-    },
-    {
-      "sym": "LEU",
-      "name": "Centrus Energy Corp.",
-      "px": 75.74,
-      "pct": 1.54,
-      "chg": 1.15,
-      "tags": [
-        "social"
-      ],
-      "src": "finnhub",
-      "facts": [
-        [
-          "Open",
-          "$75.66"
-        ],
-        [
-          "Day range",
-          "$71.28 – $75.98"
-        ],
-        [
-          "Prev. close",
-          "$74.59"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ],
-        [
-          "Industry",
-          "Energy"
-        ],
-        [
-          "Mkt cap",
-          "$1.7B"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ],
-      "mcap": 1722
-    },
-    {
-      "sym": "RBLX",
-      "name": "Roblox Corporation",
-      "px": 69.11,
-      "pct": 7.15,
-      "chg": 4.61,
-      "tags": [
-        "social"
-      ],
-      "src": "finnhub",
-      "note": "Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target By 67%",
-      "noteSrc": [
-        "news-RBLX-144399926"
-      ],
-      "facts": [
-        [
-          "Open",
-          "$64.76"
-        ],
-        [
-          "Day range",
-          "$64.31 – $69.21"
-        ],
-        [
-          "Prev. close",
-          "$64.50"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ],
-        [
-          "Industry",
-          "Media"
-        ],
-        [
-          "Mkt cap",
-          "$42.8B"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ],
-      "mcap": 42757
-    },
-    {
-      "sym": "CHPT",
-      "name": "ChargePoint Holdings Inc",
-      "px": 7.52,
-      "pct": 0.8,
-      "chg": 0.06,
-      "tags": [
-        "social"
-      ],
-      "src": "finnhub",
-      "facts": [
-        [
-          "Open",
-          "$7.54"
-        ],
-        [
-          "Day range",
-          "$7.21 – $7.72"
-        ],
-        [
-          "Prev. close",
-          "$7.46"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ],
-        [
-          "Industry",
-          "Electrical Equipment"
-        ],
-        [
-          "Mkt cap",
-          "$0.3B"
-        ]
-      ],
-      "factsSrc": [
-        "finnhub"
-      ],
-      "mcap": 252
+      "mcap": 17960
     },
     {
       "sym": "APP",
       "name": "AppLovin Corporation",
-      "px": 416.69,
-      "pct": 7.11,
-      "chg": 27.65,
+      "px": 425.12,
+      "pct": 9.27,
+      "chg": 36.08,
       "tags": [
         "social"
       ],
       "src": "finnhub",
-      "note": "AppLovin to Participate in the Nasdaq 55th Investor Conference Held in Association with Morgan Stanley",
+      "note": "Mission Produce And 2 More Insider Backed Growth Stocks",
       "noteSrc": [
-        "news-APP-144397370"
+        "news-APP-144421993"
       ],
       "facts": [
         [
@@ -4928,39 +3090,11 @@
         ],
         [
           "Day range",
-          "$386.50 – $417.41"
+          "$386.50 – $428.62"
         ],
         [
           "Prev. close",
           "$389.04"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
-        ],
-        [
-          "Mkt cap",
-          "$128.4B"
         ],
         [
           "Industry",
@@ -4968,73 +3102,279 @@
         ],
         [
           "Mkt cap",
-          "$128.4B"
+          "$128.9B"
         ]
       ],
       "factsSrc": [
         "finnhub"
       ],
-      "mcap": 128384
+      "mcap": 128898
+    },
+    {
+      "sym": "LULU",
+      "name": "lululemon athletica inc.",
+      "px": 96.33,
+      "pct": -0.58,
+      "chg": -0.56,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "note": "Lululemon earnings setup: low bar, weak technicals, and key levels to watch",
+      "noteSrc": [
+        "news-LULU-144420891"
+      ],
+      "facts": [
+        [
+          "Open",
+          "$96.56"
+        ],
+        [
+          "Day range",
+          "$95.11 – $98.55"
+        ],
+        [
+          "Prev. close",
+          "$96.89"
+        ],
+        [
+          "Industry",
+          "Textiles, Apparel & Luxury Goods"
+        ],
+        [
+          "Mkt cap",
+          "$11.2B"
+        ],
+        [
+          "Reddit 24h",
+          "#20 · 26 mentions"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub",
+        "apewisdom"
+      ],
+      "mcap": 11222
+    },
+    {
+      "sym": "BMNR",
+      "name": "BitMine Immersion Technologies, Inc.",
+      "px": 11.47,
+      "pct": -3.12,
+      "chg": -0.37,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "note": "'Fire, Ready, Aim': Tom Lee Buys the Ethereum Dip Through the Quantum Crash",
+      "noteSrc": [
+        "news-BMNR-144407924"
+      ],
+      "facts": [
+        [
+          "Open",
+          "$11.86"
+        ],
+        [
+          "Day range",
+          "$11.03 – $11.91"
+        ],
+        [
+          "Prev. close",
+          "$11.84"
+        ],
+        [
+          "Industry",
+          "Technology"
+        ],
+        [
+          "Mkt cap",
+          "$7.4B"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub"
+      ],
+      "mcap": 7417
+    },
+    {
+      "sym": "BB",
+      "name": "BlackBerry Ltd",
+      "px": 10.95,
+      "pct": 6.93,
+      "chg": 0.71,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "facts": [
+        [
+          "Open",
+          "$10.43"
+        ],
+        [
+          "Day range",
+          "$10.40 – $11.06"
+        ],
+        [
+          "Prev. close",
+          "$10.24"
+        ],
+        [
+          "Industry",
+          "Technology"
+        ],
+        [
+          "Mkt cap",
+          "$8.9B"
+        ],
+        [
+          "Reddit 24h",
+          "#63 · 6 mentions"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub",
+        "apewisdom"
+      ],
+      "mcap": 8946
+    },
+    {
+      "sym": "SENS",
+      "name": "Senseonics Holdings Inc",
+      "px": 11.86,
+      "pct": 24.84,
+      "chg": 2.36,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "facts": [
+        [
+          "Open",
+          "$9.52"
+        ],
+        [
+          "Day range",
+          "$9.45 – $11.93"
+        ],
+        [
+          "Prev. close",
+          "$9.50"
+        ],
+        [
+          "Industry",
+          "Health Care"
+        ],
+        [
+          "Mkt cap",
+          "$0.5B"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub"
+      ],
+      "mcap": 520
+    },
+    {
+      "sym": "LYFT",
+      "name": "Lyft, Inc.",
+      "px": 15.21,
+      "pct": -8.1,
+      "chg": -1.34,
+      "tags": [
+        "social"
+      ],
+      "src": "finnhub",
+      "note": "Uber Trades at Less Than Half Its Average Multiple Since 2022. Is 16x Forward Earnings Cheap Enough?",
+      "noteSrc": [
+        "news-LYFT-144407258"
+      ],
+      "facts": [
+        [
+          "Open",
+          "$16.32"
+        ],
+        [
+          "Day range",
+          "$14.96 – $16.52"
+        ],
+        [
+          "Prev. close",
+          "$16.55"
+        ],
+        [
+          "Industry",
+          "Road & Rail"
+        ],
+        [
+          "Mkt cap",
+          "$6.3B"
+        ]
+      ],
+      "factsSrc": [
+        "finnhub"
+      ],
+      "mcap": 6254
     }
   ],
   "picks": [
     {
-      "sym": "META",
+      "sym": "MSFT",
       "role": "Relative strength",
       "risk": "high",
       "thesis": [
-        "Up 4.09% to $651.29 versus −1.15% for SPY — 5.24 pts better than the market.",
-        "#10 on Reddit with 41 mentions in 24h, +1266.67% vs. 24h earlier and trending on Stocktwits.",
-        "88% of 68 covering analysts rate it Buy or Strong Buy (Finnhub, 2026-12-01)."
+        "Up 4.13% to $477.50 versus +0.51% for SPY — 3.61 pts better than the market.",
+        "97% of 64 covering analysts rate it Buy or Strong Buy (Finnhub, 2026-12-01).",
+        "#8 on Reddit with 55 mentions in 24h, +292.86% vs. 24h earlier."
       ],
       "risks": "Heavy social-media attention can reverse quickly. Already up 4.1% today — chasing a gap adds risk.",
       "scores": {
         "Catalyst": 8,
         "Price action": 10,
-        "Crowd": 10,
-        "Institutional": 9
+        "Crowd": 9,
+        "Institutional": 10
       },
       "src": [
         "finnhub",
         "apewisdom",
-        "stocktwits",
-        "news-META-144403748",
-        "news-META-144403766"
+        "news-MSFT-144421758",
+        "news-MSFT-144421750"
       ]
     },
     {
-      "sym": "MSTR",
-      "role": "Analyst favorite",
+      "sym": "SPCX",
+      "role": "Relative strength",
       "risk": "high",
       "thesis": [
-        "88% of 26 covering analysts rate it Buy or Strong Buy (Finnhub, 2026-12-01).",
-        "#5 on Reddit with 83 mentions in 24h, +7.79% vs. 24h earlier.",
-        "44 headlines in the last 36h; latest: “BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan”"
+        "Up 5.53% to $135.29 versus +0.51% for SPY — 5.02 pts better than the market.",
+        "78% of 51 covering analysts rate it Buy or Strong Buy (Finnhub, 2026-12-01).",
+        "218 headlines in the last 36h; latest: “Musk Says People Don’t Understand “Just How Sentient Teslas Are Becoming.” Without SpaceX, FSD Has to Carry…”"
       ],
-      "risks": "Heavy social-media attention can reverse quickly.",
+      "risks": "Already up 5.5% today — chasing a gap adds risk.",
       "scores": {
         "Catalyst": 8,
-        "Price action": 7,
-        "Crowd": 8,
-        "Institutional": 9
+        "Price action": 10,
+        "Crowd": 6,
+        "Institutional": 8
       },
       "src": [
         "finnhub",
         "apewisdom",
-        "news-MSTR-144403913",
-        "news-MSTR-144404155"
+        "news-SPCX-144422179",
+        "news-SPCX-144421823"
       ]
     },
     {
-      "sym": "GME",
+      "sym": "AVAV",
       "role": "Earnings catalyst",
       "risk": "high",
       "thesis": [
-        "Reports earnings on 2026-12-07 (time TBA).",
-        "Up 2.74% to $25.89 versus −1.15% for SPY — 3.89 pts better than the market.",
-        "5 headlines in the last 36h; latest: “Ryan Cohen Throws eBay's Own Words Back at It After It Caps GameStop's Vault Auction at $100M”"
+        "Reports earnings on 2026-12-08 (AMC).",
+        "Up 4.18% to $103.75 versus +0.51% for SPY — 3.66 pts better than the market.",
+        "13 headlines in the last 36h; latest: “AeroVironment Reports December 8 as the War Secretary Calls for “drone dominance.” Here’s What It Must Prove”"
       ],
-      "risks": "Earnings can move the stock sharply in either direction.",
+      "risks": "Already up 4.2% today — chasing a gap adds risk. Earnings can move the stock sharply in either direction. Smaller company (≈$5.1B market cap), so expect bigger swings.",
       "scores": {
         "Catalyst": 10,
         "Price action": 10,
@@ -5043,10 +3383,9 @@
       },
       "src": [
         "finnhub",
-        "apewisdom",
         "stocktwits",
-        "news-GME-144399476",
-        "news-GME-144397293"
+        "news-AVAV-144421086",
+        "news-AVAV-144421059"
       ]
     }
   ],
@@ -5056,45 +3395,45 @@
       "detail": "Fear & Greed Index (0 = extreme fear, 100 = extreme greed)",
       "tickers": "Broad market",
       "lean": "bear",
-      "read": "Reads 32 (Fear). Compare: previous close 40, a week ago 30, a month ago 24, a year ago 38.",
+      "read": "Reads 30 (Fear). Compare: previous close 32, a week ago 32, a month ago 24, a year ago 41.",
       "src": "cnn-fg"
     },
     {
       "platform": "Reddit (all)",
       "detail": "Most-mentioned tickers, last 24h (ApeWisdom)",
-      "tickers": "NVDA · SPY · TSLA · QQQ · MSTR · MU · SPCX · AMD",
+      "tickers": "NVDA · SPY · QQQ · MU · AMD · TSLA · DTE · MSFT",
       "lean": "info",
-      "read": "NVDA leads with 1,046 mentions across all tracked subreddits. Fastest risers: NVDA (+379.82%), SPY (+301.89%), QQQ (+223.53%).",
+      "read": "NVDA leads with 885 mentions across all tracked subreddits. Fastest risers: DTE (+84.38%), QQQ (+24.77%), AMD (+21.67%).",
       "src": "apewisdom"
     },
     {
       "platform": "r/wallstreetbets",
       "detail": "Most-mentioned tickers, last 24h",
       "lean": "info",
-      "tickers": "NVDA · SPY · TSLA · QQQ · MSTR",
-      "read": "NVDA leads with 1,011 mentions and 3,433 upvotes. Biggest jump: TSLA (+1580.00% vs. a day earlier).",
+      "tickers": "NVDA · SPY · QQQ · MU · AMD",
+      "read": "NVDA leads with 817 mentions and 4,752 upvotes. Biggest jump: MSFT (+325.00% vs. a day earlier).",
       "src": "reddit-wallstreetbets"
     },
     {
       "platform": "r/stocks",
       "detail": "Most-mentioned tickers, last 24h",
       "lean": "info",
-      "tickers": "NVDA · TSLA · NYT · SPCX · TDW",
-      "read": "NVDA leads with 17 mentions and 24 upvotes. Biggest jump: NVDA (+21.43% vs. a day earlier).",
+      "tickers": "NVDA · AMD · IP · ASML · NYT",
+      "read": "NVDA leads with 28 mentions and 108 upvotes. Biggest jump: NVDA (+115.38% vs. a day earlier).",
       "src": "reddit-stocks"
     },
     {
       "platform": "r/investing",
       "detail": "Most-mentioned tickers, last 24h",
       "lean": "info",
-      "tickers": "VTI · NVDA · AMD · CD · SCHD",
-      "read": "VTI leads with 12 mentions and 31 upvotes.",
+      "tickers": "NVDA · AGI · SPCX · TSLA · AMD",
+      "read": "NVDA leads with 16 mentions and 9 upvotes.",
       "src": "reddit-investing"
     },
     {
       "platform": "Stocktwits",
       "detail": "Trending symbols right now",
-      "tickers": "ORCL · TSLA · META · IOVA · LEU · RBLX · CHPT · APP",
+      "tickers": "APP · LULU · BMNR · UBER · BB · RIVN · SENS · LYFT",
       "lean": "info",
       "read": "Symbols with unusually high message volume on Stocktwits.",
       "src": "stocktwits"
@@ -5102,25 +3441,25 @@
     {
       "platform": "Analysts",
       "detail": "Recommendation trend, 2026-12-01",
-      "tickers": "META",
+      "tickers": "MSFT",
       "lean": "bull",
-      "read": "88% Buy/Strong Buy across 68 analysts.",
+      "read": "97% Buy/Strong Buy across 64 analysts.",
       "src": "finnhub"
     },
     {
       "platform": "Analysts",
       "detail": "Recommendation trend, 2026-12-01",
-      "tickers": "MSTR",
+      "tickers": "SPCX",
       "lean": "bull",
-      "read": "88% Buy/Strong Buy across 26 analysts.",
+      "read": "78% Buy/Strong Buy across 51 analysts.",
       "src": "finnhub"
     },
     {
       "platform": "Analysts",
       "detail": "Recommendation trend, 2026-12-01",
-      "tickers": "GME",
+      "tickers": "AVAV",
       "lean": "bull",
-      "read": "83% Buy/Strong Buy across 6 analysts.",
+      "read": "81% Buy/Strong Buy across 32 analysts.",
       "src": "finnhub"
     },
     {
@@ -5134,26 +3473,27 @@
   ],
   "macroNotes": [
     {
-      "t": "Israel's Eisenkot seeks to expand support after announcing new government - Reuters (Reuters)",
-      "src": "news-mkt-8865083"
+      "t": "US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters (Reuters)",
+      "src": "news-mkt-8870725"
     },
     {
-      "t": "Bitcoin volatility surpasses FTX collapse turmoil (CNBC)",
-      "src": "news-mkt-8866224"
+      "t": "We're buying more shares of this chipmaker ahead of a key catalyst (CNBC)",
+      "src": "news-mkt-8870825"
     }
   ],
   "calendar": [
     {
-      "d": "Mon 7 Dec",
+      "d": "Tue 8 Dec",
       "items": [
-        "GME"
+        "AVAV PM"
       ]
     },
     {
       "d": "Wed 9 Dec",
       "items": [
         "ADBE PM",
-        "AVGO PM"
+        "AVGO PM",
+        "LULU PM"
       ]
     },
     {
@@ -5165,7 +3505,7 @@
     {
       "d": "Mon 14 Dec",
       "items": [
-        "ORCL"
+        "ORCL PM"
       ]
     }
   ],
@@ -5191,288 +3531,312 @@
       "name": "CNN Business — Fear & Greed Index",
       "url": "https://www.cnn.com/markets/fear-and-greed"
     },
-    "news-META-144403748": {
-      "name": "Yahoo — Taiwan Semiconductor vs. Broadcom: One Bottleneck Separates Foundry Scale From Custom AI C",
-      "url": "https://finnhub.io/api/news?id=44c29588dd86bc1425f1bec164d3a859581bf9516a0df34d4d218d3eaa55aa35"
-    },
-    "news-META-144403766": {
-      "name": "Yahoo — Trivago stock rises after Meta’s Muse AI agent integration",
-      "url": "https://finnhub.io/api/news?id=3dd7d4931b359f9e41fce5de238fe0cfb1e26073691470be3515ddbba2be2904"
-    },
-    "news-MSTR-144403913": {
-      "name": "Yahoo — BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
-      "url": "https://finnhub.io/api/news?id=c7bae4e909adcb40f6e4d6dbfd7140509871c2d9b5e4b6915c66d067f965df49"
-    },
-    "news-MSTR-144404155": {
-      "name": "Yahoo — Strategy purchases 500 bitcoin, bringing total to 853K",
-      "url": "https://finnhub.io/api/news?id=5beddb37fd94ec7453a2dfb2bad408c891423c6920016cbf8c4e63d98350ba18"
-    },
-    "news-GME-144399476": {
-      "name": "Yahoo — Ryan Cohen Throws eBay's Own Words Back at It After It Caps GameStop's Vault Auction at $1",
-      "url": "https://finnhub.io/api/news?id=3e4512eb5ea403b45355e7f6342dfc764e9eff3462b45f2defcf7b4403a83cc4"
-    },
-    "news-GME-144397293": {
-      "name": "Yahoo — Jensen Huang Returns To Washington As Nvidia Risks Loom; Adobe And Broadcom Earnings To Ke",
-      "url": "https://finnhub.io/api/news?id=178ab4700014351039903ad3fe139a8b35e35d1d8f9d883d834299e1f7468547"
-    },
-    "news-mkt-8865083": {
-      "name": "Reuters — Israel's Eisenkot seeks to expand support after announcing new government - Reuters",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMkk3c3YxR2tDb3pfcmc1T214MjRETzVXa3pSbVZnckRuSVBpM3FmLUdVYmdlUDJxT0RUYWNqejQxampORU1hRE5DTVQ2dnBzT1R2RTJUdFRQcTFOUGNpSmxVNGFmdExEcU83aEU5ZDVPeUhRUUlXbTd5cXFCb2R2Uy1YZmFmbk1TQXQ3UnBtZHBlZElRRkxkN05McjJNUmhzWmxRWV9XdUVLTWVJZTlmUUEwREZpWU9QXzZ1OUJkTmo?oc=5"
-    },
-    "news-mkt-8866224": {
-      "name": "CNBC — Bitcoin volatility surpasses FTX collapse turmoil",
-      "url": "https://www.cnbc.com/2026/12/07/bitcoin-volatility-surpasses-ftx-collapse-turmoil.html"
-    },
-    "news-NVDA-144403707": {
-      "name": "Yahoo — Jensen Huang's odds of exiting Nvidia again are nearly a coin flip as a key Nvidia filing ",
-      "url": "https://finnhub.io/api/news?id=822b6283b91bb3543c6ad54a6bc325bccba2275a0e653544bcba6d4695c32771"
-    },
-    "news-AVGO-144403714": {
-      "name": "Yahoo — Broadcom Stocks Fall 3.75% Two Days Before a $21.7 Billion AI Test",
-      "url": "https://finnhub.io/api/news?id=6fa7996466d90b62cb036ea90db935a0054d30bb0638f64195882b3a5edda249"
-    },
-    "news-AMD-144403720": {
-      "name": "Yahoo — AMD Stocks Fall 6.01% as Overbought Warning Meets AI Spending Doubts",
-      "url": "https://finnhub.io/api/news?id=d401e1401c7c38407c608546841d343d85446fd70082ac4d4425e01b30bbd762"
-    },
-    "news-MSFT-144403710": {
-      "name": "Yahoo — $1,000 in Nvidia Stock vs. $1,000 in AMD: Which Could Be Worth More by 2030?",
-      "url": "https://finnhub.io/api/news?id=b6119184188ce0ff8d276995c9d38490d7abecde6978233cb438302865dd54a9"
-    },
-    "news-AAPL-144403700": {
-      "name": "Yahoo — She’ll Inherit $300,000 of Apple Stock From Her Father in March and Sell It in April. Ever",
-      "url": "https://finnhub.io/api/news?id=324a7a5c48c30ba27c9e2e280c9f228d70b10cde04d150b5f45d28f18c89e664"
-    },
-    "news-AMZN-144403712": {
-      "name": "Yahoo — Blue Origin Takes $10 Billion From Outsiders to Chase SpaceX",
-      "url": "https://finnhub.io/api/news?id=f42855c9a04f2298b5b9cb0758f67e359eb77e8beec58e5e7c27531ce4ee5aca"
-    },
-    "news-GOOG-144403748": {
-      "name": "Yahoo — Taiwan Semiconductor vs. Broadcom: One Bottleneck Separates Foundry Scale From Custom AI C",
-      "url": "https://finnhub.io/api/news?id=44c29588dd86bc1425f1bec164d3a859581bf9516a0df34d4d218d3eaa55aa35"
-    },
-    "news-TSLA-144403783": {
-      "name": "Yahoo — Tesla, GM Supplier LG Energy Hits Reset After Cyberattack Halts Production",
-      "url": "https://finnhub.io/api/news?id=5b3d5e7fe28a7df1cd5b95bd029a2f7df961d9eb759c32300e1c7ef2d2d30ab9"
-    },
-    "news-DIS-144403884": {
-      "name": "Yahoo — Walt Disney (DIS) Is Up 2.19% in One Week: What You Should Know",
-      "url": "https://finnhub.io/api/news?id=ba787610baa4da151e61c678b412ca139a62e43b7dc27a8c3e346cf7055f8bf0"
-    },
-    "news-PLTR-144402274": {
-      "name": "Yahoo — Cathie Wood Exits BYD Entirely After Selling Nearly 500,000 Shares in November",
-      "url": "https://finnhub.io/api/news?id=647d1564c1424efb3ca42af09b9089cc6816e825f5261b24bf17b7cfb5974e9a"
-    },
-    "news-INTC-144403717": {
-      "name": "Yahoo — Intel Stocks Fall 5.32% as AI Selloff Outweighs 78% Data Center Growth",
-      "url": "https://finnhub.io/api/news?id=3b40475dc6a271fac7a4c4df5899efa8fdcb265d8cbd4db070fbe38d3e119523"
-    },
-    "news-JPM-144403807": {
-      "name": "Yahoo — Market Chatter: JPMorgan in Talks With AI Firms on Direct Card Payment Integrations",
-      "url": "https://finnhub.io/api/news?id=cdf8d94b08eeff6337963d4199527f0abd8d8ee0bcc7eea2ac165762b99f9aee"
-    },
-    "news-WMT-144403830": {
-      "name": "Yahoo — AI Trade Unwind Crowns One Winning Sector Just Like the 2000 Dot-Com Bust Did",
-      "url": "https://finnhub.io/api/news?id=ad80d8c2ca0f6b677c25e7c824035f4373d7d487dd68ca164bf48a61d5cfdd14"
-    },
-    "news-SPCX-144404131": {
-      "name": "Yahoo — The Next Global Fight Isn't Over Oil or Land. It's Over the Airwaves in Space, and Musk Ha",
-      "url": "https://finnhub.io/api/news?id=f312a226a6f1c1857040051b121fca6371e542a8e4c25a9f8ed2f95db6059b5f"
-    },
-    "news-BRK.B-144398351": {
-      "name": "Yahoo — Why Smaller Non-AI Stocks Could Be the Sleeper IPOs of 2027",
-      "url": "https://finnhub.io/api/news?id=c7414ba54e53c8892d041c0b1c5cf3830f6cefd590337037e4f853f945a9e1e3"
-    },
-    "news-LLY-144403796": {
-      "name": "Yahoo — Lilly’s retatrutide beats Zepbound in head-to-head trial",
-      "url": "https://finnhub.io/api/news?id=56cffadda7eb85201e27678ae933353f3b2d803649ffae926021a9dd2617ec14"
-    },
-    "news-V-144403827": {
-      "name": "Yahoo — MULTIMEDIA UPDATE – Introducing Fortune’s Ultimate Slots: A Bold New Look and Brand-New Ga",
-      "url": "https://finnhub.io/api/news?id=a3df2e01c4794bf58ac793ab482becadcf8921c76cc94aafac2742c0c80b3875"
-    },
-    "news-MA-144403834": {
-      "name": "Yahoo — Mastercard clutches Cap One cards",
-      "url": "https://finnhub.io/api/news?id=af27f47890ba555bd750ad4cc572621bf97be9905997e276e6f877ec5b3267fb"
-    },
-    "news-XOM-144403828": {
-      "name": "Yahoo — A 70-Year-Old Living on Social Security and $900 a Month From His IRA Will Sell $130,000 o",
-      "url": "https://finnhub.io/api/news?id=d3bccd69003af451245d96b7d670271d84fa131de9cf97b1e1eb05de7d244f68"
-    },
-    "news-UNH-144402292": {
-      "name": "Yahoo — 6 Big Funds Bought Cencora Last Quarter, While 5 Sold. Who’s Right?",
-      "url": "https://finnhub.io/api/news?id=15498c5434eaad613d45d7a3f40cf9697dc8c0c785b9444575d5db2f150b4c71"
-    },
-    "news-ORCL-144403895": {
-      "name": "Yahoo — Oracle Stocks Fall 3.69% as Record CDS Spreads Shadow December 14 Results",
-      "url": "https://finnhub.io/api/news?id=24d7e1599a1bd0c80740998a0f6e9020827f14f06105aef010c0e1ec8b5ff102"
-    },
-    "news-COST-144403765": {
-      "name": "Yahoo — S&P 500 Third-Quarter Earnings Growth Holds Above Forecasts, Oppenheimer Says",
-      "url": "https://finnhub.io/api/news?id=4329a1da4f56c36f2549708e8ea97d0623c048ef8eca60c94d8a42d24e3c070e"
-    },
-    "news-NFLX-144393441": {
-      "name": "Yahoo — Netflix Is Down 36% This Year and Looks Cheap. Is a $2.8 Billion One-Time Fee Hiding the R",
-      "url": "https://finnhub.io/api/news?id=b49a9d59e8e35702e264cccc969f9410df279df66316a2397ddba175826510f5"
-    },
-    "news-JNJ-144403829": {
-      "name": "Yahoo — Why Is Johnson & Johnson (JNJ) Putting OTTAVA Into Its First U.S. Hospital?",
-      "url": "https://finnhub.io/api/news?id=96cfe4368ae3f7e2735e97cbc18c794d75b705ab83276eed6f725f3563a3134f"
-    },
-    "news-PG-144403846": {
-      "name": "Yahoo — 4 Consumer Staples Dividend Stocks That Belong in a Retirement Portfolio",
-      "url": "https://finnhub.io/api/news?id=6fa8771b04d947371eb17968edb5fc11c5bde8b8956049fe28f586d9ed092d39"
-    },
-    "news-HD-144402288": {
-      "name": "Yahoo — Cautious Guidance Might Change The Case For Investing In Home Depot Stock (HD)",
-      "url": "https://finnhub.io/api/news?id=e833ee31d23c7d10c5564aec9d3c05840890d32373bb50b2ca823f7551450494"
-    },
-    "news-ABBV-144403835": {
-      "name": "Yahoo — What Could AbbVie (ABBV) Gain From Its New Subcutaneous Immunology Push?",
-      "url": "https://finnhub.io/api/news?id=70f7d926dc05fc1c9070901fe6d89e6e93f5bdcf2c8dc190afcba5eff6d38cdf"
-    },
-    "news-BAC-144403732": {
-      "name": "Yahoo — IBM Is Up 8% Over the Past Week, and Bank of America Just Raised Its Target to $300 on a P",
-      "url": "https://finnhub.io/api/news?id=26155ddf81446fa59a7ef6ae353bc6a54c47b5e41e42216acfa5969d6d13430c"
-    },
-    "news-KO-144403848": {
-      "name": "Yahoo — $800,000 in Dividend Stocks, REITs or Bond Funds Can Pay the Same Each Month. After Taxes,",
-      "url": "https://finnhub.io/api/news?id=706a9ff3dbd20e30c625c39d6012cbf9c6f2ecaae64f9c98d32ebd56c0e81397"
-    },
-    "news-CRM-144403738": {
-      "name": "Yahoo — Blue Origin raises $10B at valuation north of $140B in first outside funding round",
-      "url": "https://finnhub.io/api/news?id=ec23d7cf607e959a36fe5c37ea4565b3064d4f2fbd19448ee9ba4f8c451a1270"
-    },
-    "news-TSM-144398956": {
-      "name": "Yahoo — 23/5 trading's first night: Nvidia's overnight traders won back nearly $80 billion",
-      "url": "https://finnhub.io/api/news?id=eb8f2796cdc262751e47a7cf8c964ebecf139254c8e79256e68b8de7c26652ba"
-    },
-    "news-IONQ-144398936": {
-      "name": "Yahoo — IonQ Secures £12.9 Million UK Government Contract to Develop 256-Qubit Quantum Computer",
-      "url": "https://finnhub.io/api/news?id=42fda873178030d6e0100dcd37a36d1bc2c3e972b6cf3b5cf4f6a0556d34297c"
-    },
-    "news-RGTI-144399604": {
-      "name": "Yahoo — IonQ, QBTS and RGTI: comparing three quantum computing stocks",
-      "url": "https://finnhub.io/api/news?id=ff511dcf91b050eb240c599cb7e41458eb9611ba40482065e98f41accb9ad4be"
-    },
-    "news-QBTS-144398679": {
-      "name": "Yahoo — What Could Lift D-Wave Stock From Here?",
-      "url": "https://finnhub.io/api/news?id=c9a1e7020a6abdc0728ee7e451cd837d38a5f64080431ae181b02755239e4997"
-    },
-    "news-RKLB-144404005": {
-      "name": "Yahoo — Elon Musk’s $3.5 Trillion SpaceX-Tesla Merger Just Fell Apart. SpaceX Investors May Have D",
-      "url": "https://finnhub.io/api/news?id=0e38fe97301fa3a8b566e570883344dcb0600c4bf4f5dc01023371339a87e749"
-    },
-    "news-ASTS-144394556": {
-      "name": "Yahoo — What Makes Planet Labs (PL) a Compelling Idea for 2027?",
-      "url": "https://finnhub.io/api/news?id=308ee857a7d94b48183aaada9f757e82bf131a8c242fbc6f0d3d2c5f8a9efa8e"
-    },
-    "news-NKE-144404010": {
-      "name": "Yahoo — Nike Stock Is Down 80% From Its Record. Is It Time to Buy the Dip?",
-      "url": "https://finnhub.io/api/news?id=0549a0532a9a3e4dc0aca0c18fc35a50d0bd860444e1577ea7742de970eeadab"
-    },
-    "news-SBUX-144403889": {
-      "name": "Yahoo — Can BROS' 74% Loyalty Penetration Translate Into Higher Sales?",
-      "url": "https://finnhub.io/api/news?id=f3d6676498bc3a70c55507037c1a481a57825159e9e5257226015e932b5eab5d"
-    },
-    "news-MCD-144403889": {
-      "name": "Yahoo — Can BROS' 74% Loyalty Penetration Translate Into Higher Sales?",
-      "url": "https://finnhub.io/api/news?id=f3d6676498bc3a70c55507037c1a481a57825159e9e5257226015e932b5eab5d"
-    },
-    "news-PEP-144403848": {
-      "name": "Yahoo — $800,000 in Dividend Stocks, REITs or Bond Funds Can Pay the Same Each Month. After Taxes,",
-      "url": "https://finnhub.io/api/news?id=706a9ff3dbd20e30c625c39d6012cbf9c6f2ecaae64f9c98d32ebd56c0e81397"
-    },
-    "news-BA-144403925": {
-      "name": "Yahoo — Archer Aviation owns Boeing’s former entities, cuts over 400 workers",
-      "url": "https://finnhub.io/api/news?id=edec988102f14875b037dd7181f8dbe94b7e95eeabd03b2d12470787df992755"
-    },
-    "news-UBER-144403737": {
-      "name": "Yahoo — Linux Foundation Announces Intent to Launch Velox Foundation",
-      "url": "https://finnhub.io/api/news?id=544b8177ea3a5dddd066e000bbbd162c55722ef843fe0ad96b994f004c143ad7"
-    },
-    "news-COIN-144403913": {
-      "name": "Yahoo — BlackRock, Coinbase and Galaxy Throw Weight Behind Bitcoin Quantum Defense Plan",
-      "url": "https://finnhub.io/api/news?id=c7bae4e909adcb40f6e4d6dbfd7140509871c2d9b5e4b6915c66d067f965df49"
-    },
-    "news-HOOD-144403994": {
-      "name": "Yahoo — Coinbase vs. Robinhood: Which Crypto Stock Has the Edge Ahead of 2027?",
-      "url": "https://finnhub.io/api/news?id=766c6ac233edad00803a35115403ebc13961141f15fa2a6ff38122916bb01093"
-    },
-    "news-SHOP-144403716": {
-      "name": "Yahoo — Stock Market Today, Dec. 7: Nasdaq Slides as Nvidia's Troubles Deepen and Tesla Plunges 10",
-      "url": "https://finnhub.io/api/news?id=f9d9d0438371ca2fc2be865d45c712f9b6fe699c7fc14e052fb1a71a6e9fd1c6"
-    },
-    "news-ARM-144403733": {
-      "name": "Yahoo — ARM Stock Declines 53% in 6 Months: Is This a Buying Opportunity?",
-      "url": "https://finnhub.io/api/news?id=bb8ad208281d91f4a52c7c328ee21dcba150d5fdabf51b076fa1918f85029807"
-    },
-    "news-MU-144403811": {
-      "name": "Yahoo — Why Micron Stock Is Falling in Pre-Market After Bernstein Downgrade, December 7",
-      "url": "https://finnhub.io/api/news?id=23965b61549661976e400f1601359d0e448221e72c6b49d44f159e389c3478ce"
-    },
-    "news-SMCI-144404080": {
-      "name": "Yahoo — Nvidia shares plunge 6% after disclosing ‘material weaknesses’ in wake of Jensen Huang aff",
-      "url": "https://finnhub.io/api/news?id=8096445199ee33c860bf2cbf20b16a1a9103c48430a0f6655c854cf22fb4d997"
-    },
-    "news-ADBE-144403765": {
-      "name": "Yahoo — S&P 500 Third-Quarter Earnings Growth Holds Above Forecasts, Oppenheimer Says",
-      "url": "https://finnhub.io/api/news?id=4329a1da4f56c36f2549708e8ea97d0623c048ef8eca60c94d8a42d24e3c070e"
-    },
-    "news-PYPL-144402073": {
-      "name": "Yahoo — Own Nvidia Stock? History Is On Your Side",
-      "url": "https://finnhub.io/api/news?id=9329f7b0e7dd9cf726b7f48dbe6362bd21d766789ea0fdf3006ee6ce2b39ba59"
-    },
-    "news-F-144404005": {
-      "name": "Yahoo — Elon Musk’s $3.5 Trillion SpaceX-Tesla Merger Just Fell Apart. SpaceX Investors May Have D",
-      "url": "https://finnhub.io/api/news?id=0e38fe97301fa3a8b566e570883344dcb0600c4bf4f5dc01023371339a87e749"
-    },
-    "news-GM-144403783": {
-      "name": "Yahoo — Tesla, GM Supplier LG Energy Hits Reset After Cyberattack Halts Production",
-      "url": "https://finnhub.io/api/news?id=5b3d5e7fe28a7df1cd5b95bd029a2f7df961d9eb759c32300e1c7ef2d2d30ab9"
-    },
-    "news-CVX-144403845": {
-      "name": "Yahoo — National Petroleum Council Announces Leadership Transition: Mike Wirth to Chair the Counci",
-      "url": "https://finnhub.io/api/news?id=a30f1e9e71805babf632a4a7a8b370bb1c4639ac9e2c0cbe6dfa17272e3cd794"
-    },
-    "news-GS-144403712": {
-      "name": "Yahoo — Blue Origin Takes $10 Billion From Outsiders to Chase SpaceX",
-      "url": "https://finnhub.io/api/news?id=f42855c9a04f2298b5b9cb0758f67e359eb77e8beec58e5e7c27531ce4ee5aca"
-    },
-    "news-SOFI-144399157": {
-      "name": "Yahoo — How Much Would Nvidia Need to Rise for You to Recover a 40% Loss?",
-      "url": "https://finnhub.io/api/news?id=6056136faa40dbe77a7327b679b954397e645b5570d8f6eab3f9dd8fef937234"
-    },
-    "news-RIVN-144398631": {
-      "name": "SeekingAlpha — EV Company News For The Month Of November 2026",
-      "url": "https://finnhub.io/api/news?id=a7b2b05b07aee7b8dc08466a03455ff1ea84c3a79d9b4a1ff0cc038b2c4687e8"
-    },
-    "news-NYT-144404204": {
-      "name": "Yahoo — New York Times Makes Major Move Beyond Journalism",
-      "url": "https://finnhub.io/api/news?id=dd869fe647be2fd583b873cd6e0bf5376c1ff545f2e86c1a1ac2ba136a972184"
-    },
-    "news-IOVA-144399881": {
-      "name": "Yahoo — Genmab Stock Down on FDA Feedback for AbbVie-Partnered Cancer Drug",
-      "url": "https://finnhub.io/api/news?id=0efb7b31dc76cec3a1292f8871251ba5b56a07b4ed03e9fa65332ba73c4f7a3f"
-    },
-    "news-RBLX-144399926": {
-      "name": "Yahoo — Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target ",
-      "url": "https://finnhub.io/api/news?id=3bf70e75d7d5c8952961cba3b096fa4f038a35c9c2dafb8ac41e69a228275280"
-    },
-    "news-APP-144397370": {
-      "name": "Yahoo — AppLovin to Participate in the Nasdaq 55th Investor Conference Held in Association with Mo",
-      "url": "https://finnhub.io/api/news?id=118759aaef618e5d1da3e062f1f88ecf6c1d677370bd26e5fdfb380034cbc16b"
+    "news-MSFT-144421758": {
+      "name": "Yahoo — Billionaire Richard Chilton’s Chilton Investment Has 32% of Its $3.9 Billion Portfolio in ",
+      "url": "https://finnhub.io/api/news?id=5a589fb734cd0d5a25ce904210fb3d0071067c0a1c8917dc9079291d5d6b292b"
+    },
+    "news-MSFT-144421750": {
+      "name": "Yahoo — Microsoft Seeks Limits on 'Most Dangerous' AI",
+      "url": "https://finnhub.io/api/news?id=61f5d9188a578378244efaf79e0c820839b511316c6dc94ac6b4ac9a18513097"
+    },
+    "news-SPCX-144422179": {
+      "name": "Yahoo — Musk Says People Don’t Understand “Just How Sentient Teslas Are Becoming.” Without SpaceX,",
+      "url": "https://finnhub.io/api/news?id=dd5f809175a2ee4b0722f6ad61be5fd69b68480f04f57417b4aaf7b1cd354462"
+    },
+    "news-SPCX-144421823": {
+      "name": "Yahoo — Tesla Stocks Tumble 10.36% as SpaceX Merger Talks Collapse Over Valuation",
+      "url": "https://finnhub.io/api/news?id=89cd8733ae94eb6c7bb5808af7d0fc889ebb240d363918c65d45e337c1785596"
+    },
+    "news-AVAV-144421086": {
+      "name": "Yahoo — AeroVironment Reports December 8 as the War Secretary Calls for “drone dominance.” Here’s ",
+      "url": "https://finnhub.io/api/news?id=2ac6ffd4648ac888bca58114ce9d7780cb98565b94e49a6c3e2ba344f555c743"
+    },
+    "news-AVAV-144421059": {
+      "name": "Yahoo — Can Insitu's $80M ScanEagle Contract Strengthen Archer's Defense Business?",
+      "url": "https://finnhub.io/api/news?id=a6d893262ae8d838b3ab2802d1d72eaaf49a4182e58abed80940c968aae3671c"
+    },
+    "reddit-wallstreetbets": {
+      "name": "ApeWisdom — r/wallstreetbets ticker mentions",
+      "url": "https://apewisdom.io/wallstreetbets/"
+    },
+    "reddit-stocks": {
+      "name": "ApeWisdom — r/stocks ticker mentions",
+      "url": "https://apewisdom.io/stocks/"
+    },
+    "reddit-investing": {
+      "name": "ApeWisdom — r/investing ticker mentions",
+      "url": "https://apewisdom.io/investing/"
+    },
+    "news-mkt-8870725": {
+      "name": "Reuters — US House tees up Wednesday vote to extend government funding and avert shutdown - Reuters",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSUowRDdVbWJTVU5Ed2dwRXZ0ZzRmb3BTa01zN09NckhPS3JlZnlBdzdfeWRjWW5VYVRteVBrSjRiMDFoM0dlWXVrVHFMMmE5M2ZMRUJQdXdfc1JMeGVrYXJ2SXh1YVBWZ1hONXZOQ3pidV8ySzBtVVY1S2pfcUVoWC0xWnIzWHVKNTRydk9kQm0wSEc5MlBQbEcyNUM0cWhZRW9NX0hqZjhiNW14VEpLdmZpTFkzaUREaUQtcUU3OVZYWUU?oc=5"
+    },
+    "news-mkt-8870825": {
+      "name": "CNBC — We're buying more shares of this chipmaker ahead of a key catalyst",
+      "url": "https://www.cnbc.com/investingclub/2026/12/08/were-buying-more-shares-of-this-chip-stock-ahead-of-a-key-catalyst-.html"
+    },
+    "news-NVDA-144421734": {
+      "name": "Yahoo — Nvidia Stocks Fall 5.72% as Delayed 10-Q Flags Material Weaknesses in Controls",
+      "url": "https://finnhub.io/api/news?id=af9a1ffddbad32301f19769487b3c4d8916ed32cc57fab3fef112d43abf43e37"
+    },
+    "news-AVGO-144421747": {
+      "name": "Yahoo — The AI Boom Has a Billion-Dollar Backbone: Taiwan Semiconductor",
+      "url": "https://finnhub.io/api/news?id=f1144d663d546162524e74f56ed2f4a971634bcd8b2af55d54cc2d56f1fdf73b"
+    },
+    "news-AMD-144421748": {
+      "name": "Yahoo — Two AI Semiconductor Giants, One Explosive Growth Story: Is SK Hynix or TSMC the Smarter B",
+      "url": "https://finnhub.io/api/news?id=595b1b7ecc7d61dbb87656110581442a42613d51b30243984b5968b5fb9c6698"
+    },
+    "news-AAPL-144421724": {
+      "name": "Yahoo — Apple Stock Holds Tight In Buy Zone During Holiday Shopping Season",
+      "url": "https://finnhub.io/api/news?id=93726fac81408afbfda2b32aa567cd21870dc3c37279ce6e6bdf277700b90e5c"
+    },
+    "news-AMZN-144421746": {
+      "name": "Yahoo — Blue Origin raises over $10B in first external funding round",
+      "url": "https://finnhub.io/api/news?id=78020f894aedb82c6ae9cd470ded4c6fc4b9bd941e8197da4bc952d6e5232ef2"
+    },
+    "news-GOOG-144421783": {
+      "name": "Yahoo — Musk Says Starlink Will Give Cybercab Riders “Super High Bandwidth WiFi.” The Merger Is De",
+      "url": "https://finnhub.io/api/news?id=adff43c2155e352103709798f735cc97429c34772f17db99e93e42c281c25978"
+    },
+    "news-META-144421810": {
+      "name": "Yahoo — Cantor Eyes $600 for Broadcom—Here’s the Hidden Catalyst Behind That Bold Target",
+      "url": "https://finnhub.io/api/news?id=f62c16b7162f00800d416d702c37f82ad70e80680e47e486955076c62eadd777"
+    },
+    "news-TSLA-144421823": {
+      "name": "Yahoo — Tesla Stocks Tumble 10.36% as SpaceX Merger Talks Collapse Over Valuation",
+      "url": "https://finnhub.io/api/news?id=89cd8733ae94eb6c7bb5808af7d0fc889ebb240d363918c65d45e337c1785596"
+    },
+    "news-DIS-144420498": {
+      "name": "Yahoo — What Is Walt Disney Stock's Biggest Opportunity?",
+      "url": "https://finnhub.io/api/news?id=03fab534ad11142d55a4c5c6cf78b1c23d445265454084630e77a667a52bb54b"
+    },
+    "news-PLTR-144421877": {
+      "name": "Yahoo — What's Going On With Palantir Stock Tuesday",
+      "url": "https://finnhub.io/api/news?id=d2bce98a0621238ffc6f0fb3744693f4d8163c1b1a11a7d34ac35a8ee4d64b22"
+    },
+    "news-INTC-144421894": {
+      "name": "Yahoo — A Trump Admin Stake in Nvidia Would Cost Far More Than Intel’s. But There Is a Cheaper Rou",
+      "url": "https://finnhub.io/api/news?id=c8d4109dbc6c16fece08d492f813ae621dbb54540f921253d104adc34d4c5011"
+    },
+    "news-JPM-144421839": {
+      "name": "Yahoo — JPMorgan denies dark web data leak claims after stock declines",
+      "url": "https://finnhub.io/api/news?id=7e66e9358536318fd2553ef18df9a21e16af66bd02b3ac8dae921bc4f961d7d2"
+    },
+    "news-WMT-144421862": {
+      "name": "Yahoo — Fiserv speeds up Walmart payments",
+      "url": "https://finnhub.io/api/news?id=93b500947ecc85a3e0971f7fb4c89643f6b98bad06c8104806f230cd52bd9dd9"
+    },
+    "news-BRK.B-144416338": {
+      "name": "Yahoo — 5 Important Lessons From Legendary Investor Warren Buffett",
+      "url": "https://finnhub.io/api/news?id=a4a2218a9d22a12c7d21f017c6e1bb7533472ffe143be1b6cbc1d5d60d096edf"
+    },
+    "news-LLY-144420332": {
+      "name": "Yahoo — Lilly’s Next Weight-Loss Drug Beat Zepbound, and Eli Lilly Is Buying Back $30 Billion of S",
+      "url": "https://finnhub.io/api/news?id=b54f1c1438b1a24143c931ac492d14d623b47647c403cefdfd7d7f8d246b716e"
+    },
+    "news-V-144420209": {
+      "name": "Yahoo — This ETF Keeps About 100 of the S&P 500’s Highest-Quality Companies. Mastercard and Visa, ",
+      "url": "https://finnhub.io/api/news?id=67e801eb7910c53dbefad9eb6e23739bd7d6786e1c5291cf2f351b60452915f2"
+    },
+    "news-MA-144421865": {
+      "name": "Yahoo — TD Cowen names its best financial services idea for 2027",
+      "url": "https://finnhub.io/api/news?id=b8b1a86e6613b42c6c0aa6963aee3a6d3fb7c6c1a3963c892acb230521e2f802"
+    },
+    "news-XOM-144421856": {
+      "name": "Yahoo — 3 Dividend Stocks For Reliable Passive Income In 2026",
+      "url": "https://finnhub.io/api/news?id=d669096f738176cd1e98663954e9745720c519cc682bd008078a87d08dca747e"
+    },
+    "news-UNH-144421888": {
+      "name": "Yahoo — UNH's Valuation Shrinks as Earnings Estimates Rise: Right Time to Buy?",
+      "url": "https://finnhub.io/api/news?id=8d6ed1f0269ae12cb91dd9bc67598f1480725f9e49dade2cf38117d2f8ca0df2"
+    },
+    "news-ORCL-144421932": {
+      "name": "Yahoo — Bloom Energy Sinks 7% as Some Oracle Lenders Look to Sell Slices of $18 Billion Data Cente",
+      "url": "https://finnhub.io/api/news?id=7650d8a6ab59a130778d7e792b451bfe327240f993e10d000366ed4c586252bb"
+    },
+    "news-COST-144421758": {
+      "name": "Yahoo — Billionaire Richard Chilton’s Chilton Investment Has 32% of Its $3.9 Billion Portfolio in ",
+      "url": "https://finnhub.io/api/news?id=5a589fb734cd0d5a25ce904210fb3d0071067c0a1c8917dc9079291d5d6b292b"
+    },
+    "news-NFLX-144421789": {
+      "name": "Yahoo — Netflix’s Forward P/E Is 16x, 48% Below Its 5-Year Average of 32x. Is the Discount Earned?",
+      "url": "https://finnhub.io/api/news?id=a22dea866555e9e96cc0308270d134d75d691c01f54de55a3f79dbd9bf158d55"
+    },
+    "news-JNJ-144421857": {
+      "name": "Yahoo — Transformed J&J Outlines an Ambitious Next Chapter. It Now Needs a Skeptical Wall Street o",
+      "url": "https://finnhub.io/api/news?id=3c7492cbc2783d83e271abee6f77cd44d1005f07bcb23c0503bfab90507497a8"
+    },
+    "news-PG-144420435": {
+      "name": "Yahoo — Kimberly-Clark Eyes Double-Digit EPS Growth in 2028: Can It Deliver?",
+      "url": "https://finnhub.io/api/news?id=ab1fb0cef81f3af19647206622ae1cfbb461af29c610a0ed834bef7534fc2b7e"
+    },
+    "news-HD-144420447": {
+      "name": "Yahoo — Renters are outspending homeowners?! What to make of BofA's new data",
+      "url": "https://finnhub.io/api/news?id=3f25b953daf3dc934397a549b858f39665a9422afc0c905ed0c94475b2879289"
+    },
+    "news-ABBV-144421866": {
+      "name": "Yahoo — How Has AbbVie Stock's Story Changed?",
+      "url": "https://finnhub.io/api/news?id=629e1ed5c48fe9751f1845b3d83e4e8086d7a4b80ee3a4bd62750fe1e029bd57"
+    },
+    "news-BAC-144421890": {
+      "name": "Yahoo — Trend-Setters Consulting Appoints Former Bank of America Technology Executive David Cheyne",
+      "url": "https://finnhub.io/api/news?id=8e793614836276f968b5a3bbb1300a4143638d860543eb5a1f4a21aaf2f93da4"
+    },
+    "news-KO-144421727": {
+      "name": "Yahoo — Can BRK.B's Equity Portfolio Deliver Returns Amid Market Volatility?",
+      "url": "https://finnhub.io/api/news?id=f49f559367f382d9acef1548215abe644dd9692fb0626ca8a497cc0af0d06980"
+    },
+    "news-CRM-144421761": {
+      "name": "Yahoo — DocuSign vs. Palantir Technologies: If I Could Only Buy One Stock, It Would Be This.",
+      "url": "https://finnhub.io/api/news?id=45de0d569298fb54d4101adc97160ce225d0505dda1c403f3f22e59ea75fe591"
+    },
+    "news-TSM-144416443": {
+      "name": "Yahoo — InspireSemi Thunderbird Chip in Production at TSMC as SC26 Launch Doubles Customer Pipelin",
+      "url": "https://finnhub.io/api/news?id=2e4b05df5bbcb44cc7b0595298da536cb612453751517a8d3f44ff20500348af"
+    },
+    "news-IONQ-144415700": {
+      "name": "Yahoo — If Losses Keep Widening, What Happens To Your IonQ Stock?",
+      "url": "https://finnhub.io/api/news?id=780b0dd046cb14f13de28b198b7ee5c584869c4e9cfee65aaf56e7066c5327a5"
+    },
+    "news-RGTI-144417220": {
+      "name": "Yahoo — Rigetti Soars 22% in a Week, D-Wave Up 21%, on an Encryption Scare: “No Longer a Drill”",
+      "url": "https://finnhub.io/api/news?id=27a3c799203678aa021ad488dcfedcb63f0bced8b6c3f384286631846436c21e"
+    },
+    "news-QBTS-144416656": {
+      "name": "Yahoo — D-Wave Announces Agreement to Acquire Davidson Technologies, Inc.",
+      "url": "https://finnhub.io/api/news?id=e9a4e6d0a2a7730a6313b113e94d28f85061686c1dd6e62a81676a1e81dd8c8c"
+    },
+    "news-RKLB-144422204": {
+      "name": "Yahoo — Why Fools Keep Buying \"Overvalued\" Rocket Lab",
+      "url": "https://finnhub.io/api/news?id=2a8ef489e9ff6494258944ce857737f7bc7cdd3afc85b378b214c5a618c72dd0"
+    },
+    "news-ASTS-144415132": {
+      "name": "Yahoo — Starlink Offers Tesla Owners a $99 Mini Through December 31. SpaceX Is Already Selling to ",
+      "url": "https://finnhub.io/api/news?id=b2d97f83b45edc91a738f05546d12a26920f38b940fbd74366364ef5382a3903"
+    },
+    "news-LUNR-144402110": {
+      "name": "Yahoo — Why Nvidia, Amazon, and OpenAI Are Buying Blue Origin Stock",
+      "url": "https://finnhub.io/api/news?id=87cb988c345e0894dc8e47058730249ab46b3c256a5d2e69d3f3222149f4014f"
+    },
+    "news-NKE-144421891": {
+      "name": "Yahoo — Nike faces China weakness and slowing sales momentum ahead of results",
+      "url": "https://finnhub.io/api/news?id=35fd7f3ef58d06eba69397f87e256c538321110fb6e6c254aabe9ebd0c7e3f6e"
+    },
+    "news-SBUX-144420609": {
+      "name": "Yahoo — Should You Pick Starbucks Stock Over Its Rivals?",
+      "url": "https://finnhub.io/api/news?id=64ec32bcc55cb197f52f07bf24704d13e0410b2ebe41010b4699666f18d5bab4"
+    },
+    "news-MCD-144420512": {
+      "name": "Yahoo — Is McDonald's Stock a Good Fit For Your Portfolio Risk?",
+      "url": "https://finnhub.io/api/news?id=20400dedf55bc7d267bfbba0d7adcac25642d90a58abe75bb420e61530843ba1"
+    },
+    "news-PEP-144420540": {
+      "name": "Yahoo — PepsiCo Is Down 30% From Its High, but It Has Raised Its Dividend for 54 Straight Years. H",
+      "url": "https://finnhub.io/api/news?id=94f79d79efa029ecb64e43431e867fc570c0adbbea7c3bae790d800c9ab14fe5"
+    },
+    "news-BA-144420587": {
+      "name": "Yahoo — BAE Systems wins second delivery order under $145 million U.S. Air Force IDIQ contract for",
+      "url": "https://finnhub.io/api/news?id=676090888953c499dea11c0120c1286b452fb1380cafa2696b2edf3afe88c007"
+    },
+    "news-UBER-144421974": {
+      "name": "Yahoo — Uber Technologies (UBER) Leans Into Retail On A Valuation Story Still Up For Debate",
+      "url": "https://finnhub.io/api/news?id=a0bfbdeb53f2bd2112dde051d960e025bbb8fe6ab78be20dee796b85d882658d"
+    },
+    "news-COIN-144422129": {
+      "name": "Yahoo — Bitcoin treasury companies sell holdings to repay debt and fund data centers",
+      "url": "https://finnhub.io/api/news?id=db8a121a832f0c535c23de4c54c4021e7143991814326de7041f34160577562a"
+    },
+    "news-HOOD-144421893": {
+      "name": "Yahoo — Alternative Asset Managers, Online Brokers Offer More Secular Growth in 2027, BofA Says",
+      "url": "https://finnhub.io/api/news?id=c71ef92688481c14da3ff30a099831801b8ddfc440f55bf9a58a0272c60479f5"
+    },
+    "news-SHOP-144422037": {
+      "name": "Yahoo — DoorDash vs. Shopify: Which Stock Is a Better Buy for 2027?",
+      "url": "https://finnhub.io/api/news?id=b617159ae0a9c35835b96028266639c2732b369230d4c5ef3b829672315edd33"
+    },
+    "news-ARM-144420549": {
+      "name": "Yahoo — Arm Dropped 10% in a Week as Hunterbrook Claims SoftBank Is “Propping Up” Arm. Time to Sel",
+      "url": "https://finnhub.io/api/news?id=c33e16cc6c268eab9d2bc135c70f82f05ff10d15abe53be2fd246a8a02b55711"
+    },
+    "news-MU-144421846": {
+      "name": "Yahoo — Micron Stocks Fall 6.73% After Bernstein Cuts Rating and Slashes Target to $760",
+      "url": "https://finnhub.io/api/news?id=3fb5463255f8d4d02fc9193f749f167cd96fb8783099e6ab6f628b5755f31f5b"
+    },
+    "news-SMCI-144421733": {
+      "name": "Yahoo — Justice Department indicts Chinese executive in Nvidia chip smuggling case",
+      "url": "https://finnhub.io/api/news?id=fdeda7b86932177de0a65122b2f761464af0341b209d298df9a3daf461d931b6"
+    },
+    "news-ADBE-144422008": {
+      "name": "Yahoo — Cyber Monday Wasn’t Just About Gadgets. Online Personal Hygiene Sales Jumped 320% From Oct",
+      "url": "https://finnhub.io/api/news?id=b4b8f5be7cb85f1712b8b2c9b1a9a7199342345f60f6a75f692248c93eed2330"
+    },
+    "news-PYPL-144422065": {
+      "name": "Yahoo — SoFi Added 1.2M Members in One Quarter While PayPal Stagnates—Growth Crushes Value Traps",
+      "url": "https://finnhub.io/api/news?id=bc732797e42de4f91ad6c19bbc67caa941b7029af9a811a220a548357a8b526e"
+    },
+    "news-F-144420775": {
+      "name": "Yahoo — What Will Decide Ford Stock Over The Next Six Months?",
+      "url": "https://finnhub.io/api/news?id=c6f240c9727552c5266a0b8dcf8b901acac720b4ed98a3dbe921576d4554a5c0"
+    },
+    "news-GM-144422025": {
+      "name": "Yahoo — MP Materials Is Down 4% Today and 14% in Three Days as Rare Earth Stocks Keep Sliding. Her",
+      "url": "https://finnhub.io/api/news?id=69d57f34c924b5ba8b7120ea10db6b9b97ac228414cf4eb6ff74c723a9561b66"
+    },
+    "news-CVX-144421874": {
+      "name": "Yahoo — 3 Energy Stocks to Buy Before the Year Ends",
+      "url": "https://finnhub.io/api/news?id=ed5faf600c1e14639c65bdfc5eaef45c2312279a4336fad00b89eec4fe60323a"
+    },
+    "news-GS-144421912": {
+      "name": "Yahoo — Goldman Sachs Raises Alternatives Fundraising Target to $150 Billion, Cites Strong Deal Ba",
+      "url": "https://finnhub.io/api/news?id=e2e92cda9168a489a03fe3b6057ab21ce3d463e3376d9dd69c1f2f7ec04e3116"
+    },
+    "news-MSTR-144422210": {
+      "name": "Yahoo — Strategy Falls 4% as Bitcoin Slides Before Expected Fed Hike: Saylor Says “Buy What Fear I",
+      "url": "https://finnhub.io/api/news?id=0bc5c42e4eb7543b0a4d699cfe1bb40cebf71a7c4433843fb64584cff7e89470"
+    },
+    "news-SOFI-144415428": {
+      "name": "Yahoo — Coinbase Has $22B in USDC While Strategy Bleeds Leverage—Balance-Sheet Durability Wins the",
+      "url": "https://finnhub.io/api/news?id=d3166e89642429d6c2beaad4ab7688a9886e3e414ac39d4e46b5696f5c37cd34"
+    },
+    "news-RIVN-144408696": {
+      "name": "Yahoo — Rivian Has 250 Million Reasons to Impress Investors This Week",
+      "url": "https://finnhub.io/api/news?id=2698c11974f5fb0df99c283bca0f5c167ca9594e0d886842152dc65fda6c8d26"
+    },
+    "news-DTE-144403998": {
+      "name": "Yahoo — Xcel Energy Has Raised Its Dividend for 23 Straight Years. Here’s How DTE Measures Up",
+      "url": "https://finnhub.io/api/news?id=490faeb0b6615b20493b663e00d347d838f98828e7075dba9c3fee21e397ecf1"
+    },
+    "news-NYT-144420897": {
+      "name": "Yahoo — The New York Times Builds Lifestyle Portfolio With Letterboxd Deal",
+      "url": "https://finnhub.io/api/news?id=40ca991d77c1378e72f233d7267b70bda35b50b72f422cae6a7304531d7be875"
+    },
+    "news-APP-144421993": {
+      "name": "Yahoo — Mission Produce And 2 More Insider Backed Growth Stocks",
+      "url": "https://finnhub.io/api/news?id=ea2001697585e006e4f65ab7df853da201bc87d6d75e086b43e95588286a8028"
+    },
+    "news-LULU-144420891": {
+      "name": "Yahoo — Lululemon earnings setup: low bar, weak technicals, and key levels to watch",
+      "url": "https://finnhub.io/api/news?id=f9a0b9b303051d14654538415d9f7ab2cf6863da1c7e219f761d12470c555ae1"
+    },
+    "news-BMNR-144407924": {
+      "name": "Yahoo — 'Fire, Ready, Aim': Tom Lee Buys the Ethereum Dip Through the Quantum Crash",
+      "url": "https://finnhub.io/api/news?id=0896026ccc68390fcbc6845a9201d3ecdd3fe5f67a263bc6e233e28f3763def9"
+    },
+    "news-LYFT-144407258": {
+      "name": "Yahoo — Uber Trades at Less Than Half Its Average Multiple Since 2022. Is 16x Forward Earnings Che",
+      "url": "https://finnhub.io/api/news?id=47f62872388a5d670d112f10abe8b03e1ae8eb82d10d222b7a2e75c251619d5a"
     }
   },
   "mode": "auto",
   "runInfo": {
-    "mode": "quotes",
-    "apiCalls": 81,
+    "mode": "full",
+    "apiCalls": 358,
     "errors": [
       "query1.finance.yahoo.com HTTP 429"
     ]
   },
-  "lastFull": "2026-12-07",
+  "lastFull": "2026-12-08",
   "fearGreed": {
     "score": 30,
     "rating": "Fear",
@@ -5480,35 +3844,37 @@
     "week": 32,
     "month": 24,
     "year": 41,
-    "asOf": "2026-12-08T19:01:36+00:00"
+    "asOf": "2026-12-08T20:01:42+00:00"
   },
   "crowdSyms": [
     "SPY",
     "QQQ",
+    "DTE",
+    "IP",
+    "ASML",
     "NYT",
-    "TDW",
-    "VTI",
-    "CD",
-    "SCHD",
-    "IOVA",
-    "LEU",
-    "RBLX",
-    "CHPT",
-    "APP"
+    "AGI",
+    "APP",
+    "LULU",
+    "BMNR",
+    "BB",
+    "SENS",
+    "LYFT"
   ],
   "crowdNames": {
     "SPY": "S&P 500 (SPY)",
     "QQQ": "Nasdaq-100 (QQQ)",
+    "DTE": "DTE Energy Company",
+    "IP": "International Paper Co",
+    "ASML": "ASML Holding NV",
     "NYT": "The New York Times Company",
-    "TDW": "Tidewater Inc.",
-    "VTI": "Vanguard Total Stock Market ETF",
-    "CD": "Chaince Digital Holdings Inc",
-    "SCHD": "Schwab Strategic Trust - CSIM Schwab US Dividend Equity ETF",
-    "IOVA": "Iovance Biotherapeutics Inc",
-    "LEU": "Centrus Energy Corp.",
-    "RBLX": "Roblox Corporation",
-    "CHPT": "ChargePoint Holdings Inc",
-    "APP": "AppLovin Corporation"
+    "AGI": "Alamos Gold Inc",
+    "APP": "AppLovin Corporation",
+    "LULU": "lululemon athletica inc.",
+    "BMNR": "BitMine Immersion Technologies, Inc.",
+    "BB": "BlackBerry Ltd",
+    "SENS": "Senseonics Holdings Inc",
+    "LYFT": "Lyft, Inc."
   },
   "stories": [
     {
@@ -5556,100 +3922,100 @@
   ],
   "storiesDate": "Tue 8 Dec 2026",
   "lastStories": "2026-12-08",
-  "picksAt": "2026-12-07T15:05-05:00",
+  "picksAt": "2026-12-08T15:05-05:00",
   "movers": {
     "up": [
       {
         "sym": "MSFT",
         "name": "Microsoft Corporation",
-        "pct": 3.29,
-        "chg": 15.08,
-        "valueB": 106.4,
-        "capB": 3342
+        "pct": 4.13,
+        "chg": 18.93,
+        "valueB": 135.1,
+        "capB": 3405
       },
       {
         "sym": "SPCX",
         "name": "Space Exploration Technologies Corp",
-        "pct": 4.63,
-        "chg": 5.94,
-        "valueB": 79.3,
-        "capB": 1793
+        "pct": 5.53,
+        "chg": 7.09,
+        "valueB": 91.2,
+        "capB": 1741
       },
       {
         "sym": "AMZN",
         "name": "Amazon.com Inc",
-        "pct": 1.82,
-        "chg": 4.64,
-        "valueB": 49.2,
-        "capB": 2752
+        "pct": 2.13,
+        "chg": 5.44,
+        "valueB": 57.6,
+        "capB": 2760
       },
       {
         "sym": "AAPL",
         "name": "Apple Inc.",
-        "pct": 0.91,
-        "chg": 3.18,
+        "pct": 0.9,
+        "chg": 3.14,
         "valueB": 45.3,
-        "capB": 5026
+        "capB": 5078
       },
       {
         "sym": "META",
         "name": "Meta Platforms, Inc.",
-        "pct": 2.25,
-        "chg": 14.62,
-        "valueB": 35.2,
-        "capB": 1599
+        "pct": 1.87,
+        "chg": 12.19,
+        "valueB": 30.5,
+        "capB": 1663
       }
     ],
     "down": [
       {
         "sym": "TSM",
         "name": "Taiwan Semiconductor Manufacturing Co Ltd",
-        "pct": -0.33,
-        "chg": -1.11,
-        "valueB": -198.8,
-        "capB": 60033
-      },
-      {
-        "sym": "TSLA",
-        "name": "Tesla Inc",
-        "pct": -2.09,
-        "chg": -7.69,
-        "valueB": -34.6,
-        "capB": 1623
-      },
-      {
-        "sym": "AMD",
-        "name": "Advanced Micro Devices, Inc.",
-        "pct": -1.91,
-        "chg": -8.17,
-        "valueB": -14.4,
-        "capB": 740
-      },
-      {
-        "sym": "JPM",
-        "name": "JPMorgan Chase & Co.",
-        "pct": -1.52,
-        "chg": -4.78,
-        "valueB": -13.0,
-        "capB": 844
+        "pct": -0.48,
+        "chg": -1.63,
+        "valueB": -282.7,
+        "capB": 58607
       },
       {
         "sym": "GOOG",
         "name": "Alphabet Inc.",
-        "pct": -0.33,
-        "chg": -0.93,
-        "valueB": -11.6,
-        "capB": 3509
+        "pct": -0.71,
+        "chg": -2.03,
+        "valueB": -25.3,
+        "capB": 3538
+      },
+      {
+        "sym": "TSLA",
+        "name": "Tesla Inc",
+        "pct": -1.39,
+        "chg": -5.13,
+        "valueB": -20.5,
+        "capB": 1455
+      },
+      {
+        "sym": "AMD",
+        "name": "Advanced Micro Devices, Inc.",
+        "pct": -2.61,
+        "chg": -11.19,
+        "valueB": -18.8,
+        "capB": 703
+      },
+      {
+        "sym": "MU",
+        "name": "Micron Technology, Inc.",
+        "pct": -1.55,
+        "chg": -10.48,
+        "valueB": -13.7,
+        "capB": 869
       }
     ],
-    "netB": 75.4,
-    "tracked": 47,
+    "netB": 38.2,
+    "tracked": 48,
     "floorB": 50,
     "src": "finnhub"
   },
   "historyRun": {
     "backfilled": 0,
-    "appended": 78,
-    "intraday": 80
+    "appended": 79,
+    "intraday": 81
   }
 }
