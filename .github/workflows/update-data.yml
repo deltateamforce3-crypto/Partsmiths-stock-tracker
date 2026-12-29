@@ -84,6 +84,8 @@ jobs:
         if: steps.plan.outputs.mode != 'skip'
         env:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          # optional: a free Tiingo key, used for chart history only if Stooq and Yahoo both fail
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
         run: python3 scripts/update_data.py --mode "${{ steps.plan.outputs.mode }}"
 
       - name: Save data to the data branch

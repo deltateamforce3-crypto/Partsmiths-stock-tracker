@@ -3,6 +3,8 @@
 Run:  python -m unittest discover -s tests -v
 """
 import json
+import urllib.error
+import os
 import sys
 import unittest
 from datetime import datetime
@@ -318,78 +320,105 @@ class TipsFileTests(unittest.TestCase):
 
 
 class HistoryTests(unittest.TestCase):
-    """Growth-chart price history: Yahoo backfill once, then our own daily closes."""
+    """Growth-chart price history: full backfill once (Stooq, then Yahoo, then Tiingo), then our own daily closes."""
 
     def setUp(self):
         import tempfile
         self.dir = Path(tempfile.mkdtemp())
-        ud.YAHOO_PAUSE = 0
+        ud.HISTORY_PAUSE = 0
         self.now = datetime(2026, 11, 19, 15, 30, tzinfo=ud.ET)
+        self.calls = {"stooq": 0, "yahoo": 0, "tiingo": 0}
+        self.orig = ud._raw_get
 
-    def http(self, yahoo_ok=True):
-        test = self
+    def tearDown(self):
+        ud._raw_get = self.orig
+        os.environ.pop("TIINGO_API_KEY", None)
 
-        class H(ud.Http):
-            def __init__(self):
-                super().__init__("k", min_interval=0)
-                self.yahoo_calls = 0
+    def fake(self, stooq=True, yahoo=True, tiingo=False):
+        calls = self.calls
 
-            def get(self, url, params=None, retries=2, headers=None):
-                if "finance.yahoo.com" not in url:
-                    return None
-                self.yahoo_calls += 1
-                if not yahoo_ok:
-                    return None
-                if params["range"] == "3y":
-                    start = datetime(2023, 11, 20, 16, 0, tzinfo=ud.ET)
-                    ts = [int((start + ud.timedelta(days=i)).timestamp()) for i in range(0, 1095)]
-                    return {"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [100 + i * 0.1 for i in range(len(ts))]}]}}]}}
-                t0 = int(datetime(2026, 11, 19, 9, 30, tzinfo=ud.ET).timestamp())
-                ts = [t0 + 300 * i for i in range(10)]
-                return {"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [50 + i for i in range(10)]}]}}]}}
-        return H()
+        def raw(url, headers=None, timeout=25):
+            if "stooq.com" in url:
+                calls["stooq"] += 1
+                if not stooq:
+                    return "Exceeded the daily hits limit"
+                rows = ["Date,Open,High,Low,Close,Volume"] + [f"{(ud.date(1999, 1, 4) + ud.timedelta(days=i)).isoformat()},1,1,1,{10 + i * 0.01:.2f},100" for i in range(10000)]
+                return "\n".join(r for r in rows if r.startswith("Date") or r[:10] < "2026-11-19")
+            if "yahoo.com" in url:
+                calls["yahoo"] += 1
+                if not yahoo:
+                    raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+                if "range=1d" in url:
+                    t0 = int(datetime(2026, 11, 19, 9, 30, tzinfo=ud.ET).timestamp())
+                    ts = [t0 + 300 * i for i in range(10)]
+                    return json.dumps({"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [50 + i for i in range(10)]}]}}]}})
+                start = datetime(2010, 1, 4, 16, 0, tzinfo=ud.ET)
+                ts = [int((start + ud.timedelta(days=i)).timestamp()) for i in range(6000)]
+                return json.dumps({"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [100 + i * 0.1 for i in range(len(ts))]}]}}]}})
+            if "tiingo.com" in url:
+                calls["tiingo"] += 1
+                if not tiingo:
+                    raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, None)
+                return json.dumps([{"date": (ud.date(2005, 1, 3) + ud.timedelta(days=i)).isoformat() + "T00:00:00.000Z", "close": 5, "adjClose": 5 + i * 0.01} for i in range(500)])
+            raise AssertionError(url)
+        ud._raw_get = raw
+
+    def http(self):
+        return ud.Http("k", min_interval=0)
 
     def quote(self, c, t=None):
         return {"c": c, "d": 1, "dp": 1, "h": c, "l": c, "o": c, "pc": c - 1,
                 "t": t or int(self.now.timestamp())}
 
-    def test_backfill_then_append_own_close(self):
-        h = self.http()
-        st = ud.update_price_history(h, self.dir, ["NVDA"], {"NVDA": self.quote(150.0)}, self.now, intraday=False)
+    def test_full_history_from_stooq_then_own_close(self):
+        self.fake()
+        st = ud.update_price_history(self.http(), self.dir, ["NVDA"], {"NVDA": self.quote(150.0)}, self.now, intraday=False)
         hist = json.loads((self.dir / "NVDA.json").read_text())
-        self.assertEqual(st["backfilled"], 1)
-        self.assertEqual(hist["src"], "yahoo")
-        self.assertEqual(hist["d"][-1], "2026-11-19")
-        self.assertEqual(hist["c"][-1], 150.0, "today's close comes from the quote")
-        self.assertLessEqual(hist["d"][0], "2023-11-20")
-        # a second run the same month does not ask Yahoo again
-        h2 = self.http()
-        ud.update_price_history(h2, self.dir, ["NVDA"], {"NVDA": self.quote(151.0)}, self.now, intraday=False)
-        self.assertEqual(h2.yahoo_calls, 0)
-        hist = json.loads((self.dir / "NVDA.json").read_text())
-        self.assertEqual(hist["c"][-1], 151.0, "same-day runs overwrite today's close")
+        self.assertEqual((st["backfilled"], hist["src"]), (1, "stooq"))
+        self.assertEqual(hist["d"][0], "1999-01-04", "keeps history all the way back, not just 3 years")
+        self.assertEqual((hist["d"][-1], hist["c"][-1]), ("2026-11-19", 150.0), "today's close comes from the quote")
+        self.assertEqual(self.calls["yahoo"], 0, "Yahoo isn't asked when Stooq answers")
+        # a second run the same quarter doesn't download again
+        before = dict(self.calls)
+        ud.update_price_history(self.http(), self.dir, ["NVDA"], {"NVDA": self.quote(151.0)}, self.now, intraday=False)
+        self.assertEqual(self.calls, before)
+        self.assertEqual(json.loads((self.dir / "NVDA.json").read_text())["c"][-1], 151.0, "same-day runs overwrite today's close")
 
-    def test_works_without_yahoo(self):
-        h = self.http(yahoo_ok=False)
+    def test_falls_back_to_yahoo_then_tiingo(self):
+        self.fake(stooq=False)
+        ud.update_price_history(self.http(), self.dir, ["A"], {"A": self.quote(10.0)}, self.now, intraday=False)
+        self.assertEqual(json.loads((self.dir / "A.json").read_text())["src"], "yahoo")
+        self.fake(stooq=False, yahoo=False, tiingo=True)
+        os.environ["TIINGO_API_KEY"] = "t"
+        ud.update_price_history(self.http(), self.dir, ["B"], {"B": self.quote(10.0)}, self.now, intraday=False)
+        hist = json.loads((self.dir / "B.json").read_text())
+        self.assertEqual((hist["src"], hist["d"][0]), ("tiingo", "2005-01-03"))
+
+    def test_all_sources_down_keeps_own_closes_and_waits_a_day(self):
+        self.fake(stooq=False, yahoo=False)
+        h = self.http()
         syms = ["A", "B", "C", "D", "E", "F"]
         ud.update_price_history(h, self.dir, syms, {s: self.quote(10.0) for s in syms}, self.now, intraday=True)
-        self.assertEqual(h.yahoo_calls, ud.YAHOO_GIVE_UP_AFTER, "stops asking Yahoo after repeated failures")
+        self.assertEqual(self.calls["stooq"], ud.HISTORY_SOURCE_GIVE_UP, "stops asking a failing source")
         hist = json.loads((self.dir / "F.json").read_text())
-        self.assertEqual((hist["src"], hist["d"], hist["c"]), ("own", ["2026-11-19"], [10.0]))
+        self.assertEqual((hist["src"], hist["d"], hist["c"], hist["tried"]), ("own", ["2026-11-19"], [10.0], "2026-11-19"))
+        self.assertEqual(len([e for e in h.errors if "stooq" in e]), 1, "one error line per source")
         intra = json.loads((self.dir / "_intraday.json").read_text())
-        self.assertEqual(intra["series"]["A"]["c"], [10.0])
-        self.assertEqual(intra["series"]["A"]["pc"], 9.0)
+        self.assertEqual((intra["series"]["A"]["c"], intra["series"]["A"]["pc"]), ([10.0], 9.0))
+        before = dict(self.calls)
+        ud.update_price_history(self.http(), self.dir, syms, {s: self.quote(10.0) for s in syms}, self.now, intraday=False)
+        self.assertEqual(self.calls, before, "no retry until tomorrow")
 
     def test_intraday_resets_each_day_and_uses_yahoo_path(self):
-        h = self.http()
-        ud.update_price_history(h, self.dir, ["X"], {"X": self.quote(60.0)}, self.now, intraday=True)
+        self.fake()
+        ud.update_price_history(self.http(), self.dir, ["X"], {"X": self.quote(60.0)}, self.now, intraday=True)
         intra = json.loads((self.dir / "_intraday.json").read_text())
         self.assertEqual(intra["date"], "2026-11-19")
         self.assertEqual(intra["series"]["X"]["c"][:3], [50, 51, 52])
         self.assertEqual(intra["series"]["X"]["c"][-1], 60.0)
         nxt = datetime(2026, 11, 20, 10, 30, tzinfo=ud.ET)
-        ud.update_price_history(self.http(yahoo_ok=False), self.dir, ["X"],
-                                {"X": self.quote(61.0, int(nxt.timestamp()))}, nxt, intraday=True)
+        self.fake(yahoo=False)
+        ud.update_price_history(self.http(), self.dir, ["X"], {"X": self.quote(61.0, int(nxt.timestamp()))}, nxt, intraday=True)
         intra = json.loads((self.dir / "_intraday.json").read_text())
         self.assertEqual((intra["date"], intra["series"]["X"]["c"]), ("2026-11-20", [61.0]))
 

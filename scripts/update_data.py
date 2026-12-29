@@ -484,31 +484,68 @@ def earnings_calendar(http: Http, today: date, days=7):
 
 # --------------------------------------------------------------------------- price history (growth charts)
 # One small JSON file per symbol in data/history/ on the `data` branch:
-#   {"sym", "d": [ISO dates], "c": [closes], "src": "yahoo"|"own", "fetched": ISO date}
+#   {"sym", "d": [ISO dates], "c": [closes], "src": "stooq"|"yahoo"|"tiingo"|"own", "fetched": ISO date}
 # plus data/history/_intraday.json with today's price path for every symbol.
-# Yahoo's chart endpoint (keyless, unofficial) backfills 3 years ONCE per symbol and is
-# re-checked monthly to pick up splits. Every run then appends the day's close from the
-# Finnhub quote, so the charts keep working even if Yahoo blocks requests later.
-YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
-HISTORY_DAYS = 3 * 366 + 7
-HISTORY_REFETCH_DAYS = 30
-YAHOO_BUDGET = 200          # Yahoo requests per run, at most
-YAHOO_GIVE_UP_AFTER = 4     # consecutive Yahoo failures before the run stops asking
-YAHOO_PAUSE = 0.35          # seconds between Yahoo requests
+# Full daily history (back to each company's first trading day) is backfilled once per symbol from
+# the first source that answers: Stooq (free CSV, no key), Yahoo Finance (often blocks GitHub's
+# servers with HTTP 429), then Tiingo (free key, optional: TIINGO_API_KEY secret). It's re-fetched
+# every few months to pick up stock splits. Every run also appends the day's close from the Finnhub
+# quote, so the charts keep working even if every history source is down.
+STOOQ_CSV = "https://stooq.com/q/d/l/?s={}&i=d"
+YAHOO_CHART = "https://query2.finance.yahoo.com/v8/finance/chart/{}"
+TIINGO_DAILY = "https://api.tiingo.com/tiingo/daily/{}/prices"
+HISTORY_FROM = "1990-01-01"          # keep everything since 1990 (older data isn't needed for the charts)
+HISTORY_REFETCH_DAYS = 90            # re-download full history this often (stock splits)
+HISTORY_BACKFILL_PER_RUN = 120       # full downloads per run, at most
+HISTORY_SOURCE_GIVE_UP = 3           # consecutive failures before a run stops asking that source
+HISTORY_PAUSE = 0.4                  # seconds between history requests
+
+
+def _raw_get(url: str, headers: dict | None = None, timeout: int = 25):
+    """GET without the Finnhub 429 back-off (that budget is for quotes). Returns text or raises."""
+    req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "*/*", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def stooq_daily(sym: str):
+    """[(ISO date, close)] from Stooq's CSV download (split- and dividend-adjusted)."""
+    text = _raw_get(STOOQ_CSV.format(urllib.parse.quote(sym.lower().replace(".", "-") + ".us")))
+    lines = text.strip().splitlines()
+    if not lines or not lines[0].lower().startswith("date"):
+        return []   # "No data" or a limit page
+    out = []
+    for ln in lines[1:]:
+        p = ln.split(",")
+        if len(p) >= 5 and len(p[0]) == 10:
+            try:
+                out.append((p[0], float(p[4])))
+            except ValueError:
+                pass
+    return out
 
 
 def yahoo_series(http: Http, sym: str, rng: str, interval: str):
     """[(unix_ts, close)] from Yahoo's chart endpoint, or [] if unavailable."""
-    ysym = sym.replace(".", "-")  # BRK.B -> BRK-B
-    data = http.get(YAHOO_CHART.format(urllib.parse.quote(ysym)),
-                    {"range": rng, "interval": interval, "includePrePost": "false"},
-                    retries=1, headers={"User-Agent": BROWSER_UA})
+    url = YAHOO_CHART.format(urllib.parse.quote(sym.replace(".", "-"))) + "?" + urllib.parse.urlencode(
+        {"range": rng, "interval": interval, "includePrePost": "false"})
     try:
-        res = data["chart"]["result"][0]
+        res = json.loads(_raw_get(url, {"Accept": "application/json"}))["chart"]["result"][0]
         ts, closes = res["timestamp"], res["indicators"]["quote"][0]["close"]
-    except (KeyError, IndexError, TypeError):
+    except Exception:
         return []
     return [(int(t), float(c)) for t, c in zip(ts, closes) if c is not None and t is not None]
+
+
+def yahoo_daily(http: Http, sym: str):
+    return [(datetime.fromtimestamp(t, ET).date().isoformat(), c) for t, c in yahoo_series(http, sym, "max", "1d")]
+
+
+def tiingo_daily(sym: str, key: str):
+    url = TIINGO_DAILY.format(urllib.parse.quote(sym.lower().replace(".", "-"))) + "?" + urllib.parse.urlencode(
+        {"startDate": HISTORY_FROM, "token": key})
+    rows = json.loads(_raw_get(url, {"Accept": "application/json"}))
+    return [(r["date"][:10], float(r.get("adjClose") or r["close"])) for r in rows if r.get("date") and (r.get("adjClose") or r.get("close"))]
 
 
 def _hist_path(hdir: Path, sym: str) -> Path:
@@ -533,8 +570,7 @@ def merge_close(hist: dict, day: str, close: float) -> bool:
 
 
 def trim_history(hist: dict, today: date):
-    cutoff = (today - timedelta(days=HISTORY_DAYS)).isoformat()
-    keep = [i for i, day in enumerate(hist.get("d", [])) if day >= cutoff]
+    keep = [i for i, day in enumerate(hist.get("d", [])) if day >= HISTORY_FROM]
     hist["d"] = [hist["d"][i] for i in keep]
     hist["c"] = [hist["c"][i] for i in keep]
 
@@ -543,17 +579,36 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
     """Keep data/history/<SYM>.json and _intraday.json current. Fails soft throughout."""
     hdir.mkdir(parents=True, exist_ok=True)
     today = now.date()
-    yahoo_left, yahoo_fails, stats = YAHOO_BUDGET, 0, {"backfilled": 0, "appended": 0, "intraday": 0}
+    stats = {"backfilled": 0, "appended": 0, "intraday": 0, "sources": {}}
+    tiingo_key = os.environ.get("TIINGO_API_KEY", "").strip()
+    fails = {"stooq": 0, "yahoo": 0, "tiingo": 0}
+    budget = HISTORY_BACKFILL_PER_RUN
 
-    def ask_yahoo(sym, rng, interval):
-        nonlocal yahoo_left, yahoo_fails
-        if yahoo_left <= 0 or yahoo_fails >= YAHOO_GIVE_UP_AFTER:
-            return []
-        yahoo_left -= 1
-        time.sleep(YAHOO_PAUSE)
-        pts = yahoo_series(http, sym, rng, interval)
-        yahoo_fails = 0 if pts else yahoo_fails + 1
-        return pts
+    def backfill(sym):
+        """Full daily history from the first source that answers: (source, [(ISO, close)])."""
+        tries = [("stooq", lambda: stooq_daily(sym)), ("yahoo", lambda: yahoo_daily(http, sym))]
+        if tiingo_key:
+            tries.append(("tiingo", lambda: tiingo_daily(sym, tiingo_key)))
+        for name, fn in tries:
+            if fails[name] >= HISTORY_SOURCE_GIVE_UP:
+                continue
+            time.sleep(HISTORY_PAUSE)
+            try:
+                pts = fn()
+            except urllib.error.HTTPError as e:
+                pts = []
+                http.errors.append(f"history {name} HTTP {e.code}")
+            except Exception as e:  # network errors, bad JSON, limit pages
+                pts = []
+                http.errors.append(f"history {name} {type(e).__name__}")
+            pts = [(d, c) for d, c in pts if d >= HISTORY_FROM and c > 0]
+            if not pts and not any(e.startswith(f"history {name}") for e in http.errors):
+                http.errors.append(f"history {name} no data")
+            if len(pts) > 20:
+                fails[name] = 0
+                return name, pts
+            fails[name] += 1
+        return None, []
 
     for sym in dict.fromkeys(syms):
         path = _hist_path(hdir, sym)
@@ -563,21 +618,25 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
             hist = {"sym": sym, "d": [], "c": [], "src": "own"}
         changed = False
         fetched = hist.get("fetched")
-        stale = (hist.get("src") != "yahoo" or not fetched
+        stale = (hist.get("src") == "own" or not fetched
                  or (today - date.fromisoformat(fetched)).days >= HISTORY_REFETCH_DAYS)
-        if stale:
-            pts = ask_yahoo(sym, "3y", "1d")
-            if len(pts) > 20:
-                by_day = {}
-                for t, c in pts:
-                    by_day[datetime.fromtimestamp(t, ET).date().isoformat()] = round(c, 4)
-                # keep our own closes for days Yahoo doesn't have yet
+        if stale and hist.get("tried") != today.isoformat() and budget > 0:
+            budget -= 1
+            src, pts = backfill(sym)
+            if src:
+                by_day = dict(pts)
+                # keep our own closes for days the source doesn't have yet (today, usually)
                 for day, c in zip(hist.get("d", []), hist.get("c", [])):
-                    by_day.setdefault(day, c)
+                    if day > pts[-1][0]:
+                        by_day[day] = c
                 days = sorted(by_day)
-                hist.update({"d": days, "c": [by_day[x] for x in days], "src": "yahoo", "fetched": today.isoformat()})
-                changed = True
+                hist.update({"d": days, "c": [round(by_day[x], 4) for x in days], "src": src, "fetched": today.isoformat()})
+                hist.pop("tried", None)
                 stats["backfilled"] += 1
+                stats["sources"][src] = stats["sources"].get(src, 0) + 1
+            else:
+                hist["tried"] = today.isoformat()   # don't hammer the sources every hour; try again tomorrow
+            changed = True
         q = quotes.get(sym)
         if valid_quote(q):
             day = datetime.fromtimestamp(q["t"], ET).date().isoformat() if q.get("t") else today.isoformat()
@@ -588,6 +647,7 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
             trim_history(hist, today)
             hist["sym"] = sym
             path.write_text(json.dumps(hist, separators=(",", ":")))
+    http.errors[:] = list(dict.fromkeys(http.errors))  # one line per failing source, not one per symbol
 
     if not intraday:
         return stats
@@ -605,8 +665,12 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
             continue
         s_ = series.setdefault(sym, {"t": [], "c": []})
         s_["pc"] = round(float(q["pc"]), 4)
-        pts = [(t, c) for t, c in ask_yahoo(sym, "1d", "5m")
-               if datetime.fromtimestamp(t, ET).date() == today]
+        pts = []
+        if fails["yahoo"] < HISTORY_SOURCE_GIVE_UP:
+            time.sleep(HISTORY_PAUSE)
+            pts = [(t, c) for t, c in yahoo_series(http, sym, "1d", "5m")
+                   if datetime.fromtimestamp(t, ET).date() == today]
+            fails["yahoo"] = 0 if pts else fails["yahoo"] + 1
         if pts:
             s_["t"], s_["c"] = [t for t, _ in pts], [round(c, 4) for _, c in pts]
             s_["src"] = "yahoo"

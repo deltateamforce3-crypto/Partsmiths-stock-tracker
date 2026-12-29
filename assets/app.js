@@ -31,6 +31,7 @@
   const cls = n => n == null ? 'flat' : n > 0 ? 'up' : n < 0 ? 'down' : 'flat';
   const src = id => { const s = D.sources[id]; if (!s) return ''; const [pub, rest] = s.name.split(' — '); const label = id.startsWith('news-') && rest ? `${pub}: ${rest.length > 34 ? rest.slice(0, 32).trim() + '…' : rest}` : pub; return `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.name)}">${esc(label)}</a>`; };
   const srcs = ids => [...new Set(ids)].map(src).join('');
+  const TAPE_RANGES = [['1M', 'Past month'], ['6M', 'Past 6 months'], ['YTD', 'Year to date'], ['1Y', 'Past year'], ['5Y', 'Past 5 years'], ['10Y', 'Past 10 years'], ['Max', 'All history']];
   let bySym = Object.fromEntries(D.watchlist.map(w => [w.sym, w]));
   let pickSyms = D.picks.map(p => p.sym);
 
@@ -149,7 +150,7 @@
         <div class="${cls(w.pct)}" style="font-family:var(--font-tech);font-weight:600">${w.pct == null ? (w.stale ? 'Last verified: ' + esc(w.stale) : 'Close not captured') : move(chgOf(w), w.pct) + ' on the day'}</div>
         ${w.ah ? `<div class="${cls(w.ahPct)}" style="font-family:var(--font-tech)">After hours $${fmt(w.ah)} · ${move(w.px != null ? w.ah - w.px : null, w.ahPct)}</div>` : ''}
       </div>
-      <button type="button" class="btn g-open" data-chart="${w.sym}"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>Growth chart · 1D to 3Y</button>
+      <button type="button" class="btn g-open" data-chart="${w.sym}"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>Growth chart · 1D to Max</button>
       <div class="prop"><div class="prop-h">Quote</div><div class="kv">
         <span class="k">Price source</span><span class="v">${src(w.src)}</span>
         <span class="k">As of</span><span class="v">${w.stale ? esc(w.stale) : esc(snapStr)}</span>
@@ -292,12 +293,12 @@
 
     <section class="card" id="tape">
       <div class="card-head">
-        <div><div class="eyebrow">Index trend · ${D.history.dates.length} trading day${D.history.dates.length === 1 ? '' : 's'} recorded</div><h2>How the market has moved since ${esc(D.history.dates[0] || '—')}</h2></div>
-        <div style="display:flex;gap:.4rem"><button class="btn sm" id="tblBtn" aria-pressed="false">Table view</button></div>
+        <div><div class="eyebrow" id="tapeEyebrow">Index trend · ${D.history.dates.length} trading day${D.history.dates.length === 1 ? '' : 's'} recorded</div><h2 id="tapeTitle">How the market has moved since ${esc(D.history.dates[0] || '—')}</h2></div>
+        <div class="tape-tools"><div class="seg tape-ranges" id="tapeRanges" role="group" aria-label="Time range">${TAPE_RANGES.map(([k, l]) => `<button type="button" data-tr="${k}" title="${l}" aria-pressed="${k === tapeRange}">${k}</button>`).join('')}</div><button class="btn sm" id="tblBtn" aria-pressed="false">Table view</button></div>
       </div>
       <div class="chart-wrap">
-        <p class="chart-explain">Each line starts at <b>0%</b> on the ${esc(D.history.dates[0] || 'first')} close and shows how much that index has gained or lost since. <span class="up">Above 0% = up</span>, <span class="down">below = down</span>. Hover the chart to see each day.</p>
-        ${D.history.dates.length < 5 ? `<p class="chart-building">Building history: ${D.history.dates.length} of ${D.history.days || 30} trading days recorded so far. The trend fills in one day at a time.</p>` : ''}
+        <p class="chart-explain">Each line starts at <b>0%</b> on the <span id="tapeStart">${esc(D.history.dates[0] || 'first')}</span> close and shows how much that index has gained or lost since. <span class="up">Above 0% = up</span>, <span class="down">below = down</span>. Hover the chart to see each day.</p>
+        ${D.history.dates.length < 5 ? `<p class="chart-building" id="tapeBuilding">Building history: ${D.history.dates.length} of ${D.history.days || 30} trading days recorded so far. The trend fills in one day at a time.</p>` : ''}
         <div class="legend" id="legend"></div>
         <svg id="chart" role="img" aria-label="Percent change of the S&P 500, Dow and Nasdaq-100 since ${esc(D.history.dates[0] || '')}"></svg>
         <div class="tip" id="tip" hidden></div>
@@ -341,17 +342,68 @@ ${D.mode === 'auto' ? `
     </section>`;
   $('#tblBtn').onclick = function () { toggleTable(this.getAttribute('aria-pressed') !== 'true'); };
   if (tableOpen) toggleTable(true);
-  drawChart();
+  drawChart(); updateTapeHead();
   }
 
   $('#sheet').addEventListener('click', e => { const mv = e.target.closest('.mover'); if (mv) { select(mv.dataset.s); return; } const c = e.target.closest('.pick'); if (c && !e.target.closest('a')) select(c.dataset.s); });
   $('#sheet').addEventListener('keydown', e => { const c = e.target.closest('.pick'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(c.dataset.s); } });
 
-  // chart (indexed % change since first date)
+  // chart (indexed % change since the start of the chosen range). Uses each index fund's full daily
+  // history (data/history/SPY.json etc.) once it's loaded; until then, the closes in market.json.
+  let tapeRange = '1Y'; try { tapeRange = localStorage.getItem('pm-tape-range') || '1Y'; } catch (e) {}
+  let tapeLoading = null;
+  function tapeHistory() {
+    const syms = D.history.series.map(s => s.sym), hs = syms.map(s => histCache[s]);
+    if (!hs.every(hasBackfill)) {
+      if (!tapeLoading) tapeLoading = Promise.all(syms.map(getDaily)).then(() => { if (syms.every(s => hasBackfill(histCache[s]))) { drawChart(); updateTapeHead(); if ($('#tblBtn') && $('#tblBtn').getAttribute('aria-pressed') === 'true') toggleTable(true); } else tapeLoading = null; });
+      return null;
+    }
+    const maps = hs.map(h => new Map(h.d.map((d, i) => [d, h.c[i]])));
+    // today's latest price from the ribbon, so the chart matches the numbers above it
+    const today = new Date(D.snapshot).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    syms.forEach((s, k) => { const ix = D.indices.find(i => i.sym === s); if (ix && ix.last != null && today >= hs[k].d[hs[k].d.length - 1]) maps[k].set(today, ix.last); });
+    let days = [...new Set(hs.flatMap(h => h.d).concat(today))].filter(d => maps.some(m => m.has(d))).sort();
+    const common = hs.map(h => h.d[0]).sort().pop();                      // Max: from the day all three exist
+    const toMs = d => Date.parse(d + 'T16:00:00-05:00');
+    const start = tapeRange === 'Max' ? toMs(common) : rangeStart(tapeRange, toMs(days[days.length - 1]), toMs(days[0]));
+    let i0 = days.findIndex(d => toMs(d) >= start); if (i0 < 0) i0 = 0;
+    days = days.slice(Math.max(0, i0 - (tapeRange === 'Max' ? 0 : 1)));   // include the close just before the range
+    days = thin(days, 420);
+    // axis labels: "Mar 3" for short ranges, "Mar '21" for a few years, just the year beyond that
+    const spanDays = (toMs(days[days.length - 1]) - toMs(days[0])) / 864e5;
+    const lab = d => { const dt = new Date(d + 'T12:00:00');
+      return spanDays <= 200 ? dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+        : spanDays <= 6 * 366 ? dt.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }).replace(' ', " '")
+        : String(dt.getFullYear()); };
+    return {
+      dates: days.map(lab),
+      full: days.map(d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })),
+      iso: days,
+      series: D.history.series.map((s, k) => ({ sym: s.sym, name: s.name, values: days.map(d => maps[k].has(d) ? maps[k].get(d) : null) })),
+      src: D.history.src, days: days.length, range: tapeRange,
+    };
+  }
+  function updateTapeHead() {
+    const H = tapeHistory(); if (!H || !$('#tapeTitle')) return;
+    const first = new Date(H.iso[0] + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const label = (TAPE_RANGES.find(r => r[0] === tapeRange) || [, ''])[1];
+    $('#tapeEyebrow').textContent = `Index trend · ${label.toLowerCase()}`;
+    $('#tapeTitle').textContent = `How the market has moved since ${first}`;
+    $('#tapeStart').textContent = first;
+    const b = $('#tapeBuilding'); if (b) b.remove();
+    $('#tapeRanges').querySelectorAll('[data-tr]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.tr === tapeRange)));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-tr]'); if (!b) return;
+    tapeRange = b.dataset.tr; try { localStorage.setItem('pm-tape-range', tapeRange); } catch (err) {}
+    $('#tapeRanges').querySelectorAll('[data-tr]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    drawChart(); updateTapeHead();
+    if ($('#tblBtn').getAttribute('aria-pressed') === 'true') toggleTable(true);
+  });
   const colors = () => { const cs = getComputedStyle(root); return ['--s1', '--s2', '--s3'].map(v => cs.getPropertyValue(v).trim()); };
   function drawChart() {
     const svg = $('#chart'); if (!svg) return;
-    const H = D.history;
+    const H = tapeHistory() || D.history;
     const short = n => n.replace(/\s*\(.*\)$/, '');   // "S&P 500 (SPY)" -> "S&P 500"
     if (!H || H.dates.length < 2) { svg.innerHTML = ''; svg.style.height = '40px'; $('#legend').innerHTML = '<span>History is building: the chart appears after the second trading day.</span>'; return; }
     svg.style.height = '';
@@ -360,13 +412,13 @@ ${D.mode === 'auto' ? `
     const C = colors();
     // legend: name, latest level, change since the start
     $('#legend').innerHTML = H.series.map((s, i) => { const r = lastOf(rel[i]); return `<span><i style="background:${C[i]}"></i><b>${esc(short(s.name))}</b> <span class="lv">${fmt(lastOf(s.values))}</span> <span class="${cls(r)}">${r == null ? '' : (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(2) + '%'}</span></span>`; }).join('');
-    const W = svg.clientWidth || 700, Ht = 300, m = { l: 54, r: 132, t: 16, b: 30 };
+    const W = svg.clientWidth || 700, Ht = 300, m = { l: 54, r: W < 520 ? 132 : 158, t: 16, b: 30 };
     svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
     const all = rel.flat().filter(v => v != null);
     // "nice" gridline step for the range, always including 0
     let lo = Math.min(...all, 0), hi = Math.max(...all, 0);
     const span = Math.max(hi - lo, 0.5);
-    const step = [0.25, 0.5, 1, 2, 5, 10, 20].find(s => span / s <= 6) || 25;
+    const step = [0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(s => span / s <= 6) || 10000;
     lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
     if (hi === lo) hi = lo + step;
     const n = H.dates.length;
@@ -394,7 +446,7 @@ ${D.mode === 'auto' ? `
     rel.forEach((vals, si) => {
       const segs = [[]]; vals.forEach((v, i) => { if (v == null) segs.push([]); else segs[segs.length - 1].push([x(i), y(v)]); });
       segs.filter(sg => sg.length > 1).forEach(sg => g += `<polyline fill="none" stroke="${C[si]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${sg.map(p => p.join(',')).join(' ')}"/>`);
-      vals.forEach((v, i) => { if (v != null) g += `<circle cx="${x(i)}" cy="${y(v)}" r="${i === vals.length - 1 ? 4 : 3}" fill="${C[si]}" stroke="${surf}" stroke-width="2"/>`; });
+      vals.forEach((v, i) => { if (v != null && (n <= 60 || i === vals.length - 1)) g += `<circle cx="${x(i)}" cy="${y(v)}" r="${i === vals.length - 1 ? 4 : 3}" fill="${C[si]}" stroke="${surf}" stroke-width="2"/>`; });
     });
     // end labels with full names, nudged apart so they never overlap
     const ends = rel.map((v, i) => { const l = lastOf(v) ?? 0; return { i, y: y(l), v: l }; }).sort((a, b) => a.y - b.y);
@@ -410,7 +462,7 @@ ${D.mode === 'auto' ? `
       xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', .5);
       tip.hidden = false;
       const rows = H.series.map((s, si) => ({ s, si, v: s.values[i], r: rel[si][i] })).sort((a, b) => (b.r ?? -1e9) - (a.r ?? -1e9));
-      tip.innerHTML = `<div class="t">${esc(H.dates[i])}${i === 0 ? ' · starting point' : ''}</div>` + rows.map(o => `<div class="row"><span><i style="background:${C[o.si]}"></i>${esc(short(o.s.name))}</span><span>${o.v == null ? 'not recorded' : fmt(o.v) + (i === 0 ? '' : ` <span class="${cls(o.r)}">${o.r >= 0 ? '+' : '−'}${Math.abs(o.r).toFixed(2)}%</span>`)}</span></div>`).join('');
+      tip.innerHTML = `<div class="t">${esc((H.full || H.dates)[i])}${i === 0 ? ' · starting point' : ''}</div>` + rows.map(o => `<div class="row"><span><i style="background:${C[o.si]}"></i>${esc(short(o.s.name))}</span><span>${o.v == null ? 'not recorded' : fmt(o.v) + (i === 0 ? '' : ` <span class="${cls(o.r)}">${o.r >= 0 ? '+' : '−'}${Math.abs(o.r).toFixed(2)}%</span>`)}</span></div>`).join('');
       const wrap = svg.parentElement.getBoundingClientRect();
       let left = clientX - wrap.left + 14; if (left + 240 > wrap.width) left = clientX - wrap.left - 254;
       tip.style.left = left + 'px'; tip.style.top = (clientY - wrap.top - 20) + 'px';
@@ -420,10 +472,10 @@ ${D.mode === 'auto' ? `
     $('#hit').onmouseleave = () => { tip.hidden = true; xh.setAttribute('opacity', 0); };
   }
   function toggleTable(on) {
-    const H = D.history;
+    const H = tapeHistory() || D.history;
     $('#tblBtn').setAttribute('aria-pressed', on);
     $('#tbl').hidden = !on;
-    $('#tbl').innerHTML = on ? `<div class="scroll" style="margin-top:.6rem"><table><thead><tr><th>Date</th>${H.series.map(s => `<th style="text-align:right">${s.name}</th>`).join('')}</tr></thead><tbody>${H.dates.map((d, i) => `<tr><td class="tick">${d}</td>${H.series.map(s => `<td class="n">${fmt(s.values[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    $('#tbl').innerHTML = on ? `<div class="scroll" style="margin-top:.6rem"><table><thead><tr><th>Date</th>${H.series.map(s => `<th style="text-align:right">${s.name}</th>`).join('')}</tr></thead><tbody>${(H.full || H.dates).map((d, i) => `<tr><td class="tick">${d}</td>${H.series.map(s => `<td class="n">${fmt(s.values[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
   }
   addEventListener('resize', () => { clearTimeout(drawChart.t); drawChart.t = setTimeout(drawChart, 120); });
 
@@ -512,8 +564,8 @@ ${D.mode === 'auto' ? `
   })();
 
   // ---------------------------------------------------------------- growth charts
-  // Daily closes live in data/history/<SYM>.json on the data branch (3 years, kept current by
-  // the updater); today's path lives in data/history/_intraday.json.
+  // Daily closes live in data/history/<SYM>.json on the data branch (full history back to each
+  // company's first trading day, kept current by the updater); today's path is in _intraday.json.
   const HIST_BASES = [DATA_BRANCH_URL.replace(/market\.json$/, 'history/'), 'data/history/'];
   const histCache = {};
   let intraCache = null, intraAt = 0;
@@ -526,7 +578,25 @@ ${D.mode === 'auto' ? `
   async function getDaily(sym) { if (!(sym in histCache)) histCache[sym] = await fetchJSON(sym + '.json'); return histCache[sym]; }
   async function getIntraday() { if (!intraCache || Date.now() - intraAt > 120000) { intraCache = await fetchJSON('_intraday.json'); intraAt = Date.now(); } return intraCache; }
 
-  const RANGES = [['1D', 'Today'], ['1M', 'Past month'], ['YTD', 'Year to date'], ['1Y', 'Past year'], ['2Y', 'Past 2 years'], ['3Y', 'Past 3 years']];
+  const RANGES = [['1D', 'Today'], ['1M', 'Past month'], ['6M', 'Past 6 months'], ['YTD', 'Year to date'], ['1Y', 'Past year'], ['5Y', 'Past 5 years'], ['10Y', 'Past 10 years'], ['Max', 'All history']];
+  const RANGE_MONTHS = { '1M': 1, '3M': 3, '6M': 6, '1Y': 12, '2Y': 24, '3Y': 36, '5Y': 60, '10Y': 120 };
+  // Start of a range ending at `lastMs` (Max = the first close we have).
+  function rangeStart(range, lastMs, firstMs) {
+    if (range === 'Max') return firstMs;
+    const last = new Date(lastMs);
+    if (range === 'YTD') return Date.parse(last.getFullYear() + '-01-01T00:00:00-05:00');
+    const st = new Date(last); st.setMonth(st.getMonth() - RANGE_MONTHS[range]); return st.getTime();
+  }
+  // A real backfill (not just the closes this site recorded itself) has many points or a source tag.
+  const hasBackfill = daily => !!daily && (daily.src && daily.src !== 'own' || (daily.d && daily.d.length > 260));
+  // Long ranges have thousands of daily points; keep about `max` of them for drawing (always the first and last).
+  function thin(pts, max = 900) {
+    if (pts.length <= max) return pts;
+    const step = (pts.length - 1) / (max - 1), out = [];
+    for (let i = 0; i < max - 1; i++) out.push(pts[Math.round(i * step)]);
+    out.push(pts[pts.length - 1]); return out;
+  }
+
   const chartBtn = (s, extra = '') => `<button type="button" class="chart-btn ${extra}" data-chart="${s}" title="Growth chart for ${s}" aria-label="Growth chart for ${s}"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></button>`;
   const dir = v => v == null ? 'flat' : Math.round(v * 100) > 0 ? 'up' : Math.round(v * 100) < 0 ? 'down' : 'flat';
   const arrow = d => d === 'up' ? '<svg class="g-arrow up" viewBox="0 0 12 12"><path d="M6 1.5 11 9H1Z"/></svg>'
@@ -550,11 +620,12 @@ ${D.mode === 'auto' ? `
       if (all[all.length - 1].d < today) all.push({ t: Date.parse(today + 'T16:00:00-05:00'), v: w.px, d: today });
       else if (all[all.length - 1].d === today) all[all.length - 1].v = w.px;
     }
-    const last = new Date(all[all.length - 1].t);
-    let start;
-    if (range === 'YTD') start = Date.parse(last.getFullYear() + '-01-01T00:00:00-05:00');
-    else { const m = { '1M': 1, '1Y': 12, '2Y': 24, '3Y': 36 }[range]; const s = new Date(last); s.setMonth(s.getMonth() - m); start = s.getTime(); }
-    if (all[0].t > start + 20 * 86400000) return { pts: all, base: all[0].v, partial: true };   // not enough history yet
+    const start = rangeStart(range, all[all.length - 1].t, all[0].t);
+    if (all[0].t > start + 20 * 86400000) {
+      // the company is younger than the range: show everything since its first trading day
+      if (hasBackfill(daily)) return { pts: all, base: all[0].v, since: all[0].d };
+      return { pts: all, base: all[0].v, partial: true };   // only our own recent closes so far
+    }
     let i0 = all.findIndex(p => p.t >= start); if (i0 < 0) return null;
     const base = i0 > 0 ? all[i0 - 1].v : all[0].v;   // close just before the range starts
     const pts = all.slice(Math.max(0, i0 - 1));
@@ -563,7 +634,7 @@ ${D.mode === 'auto' ? `
 
   function drawGrowth(svg, S, range) {
     const W = svg.clientWidth || 640, H = svg.clientHeight || 320, m = { l: 12, r: 64, t: 14, b: 28 };
-    const pts = S.pts, vals = pts.map(p => p.v).concat(S.base);
+    const pts = thin(S.pts, Math.max(300, Math.round(W * 1.5))), vals = pts.map(p => p.v).concat(S.base);
     let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || hi * 0.01 || 1; lo -= pad; hi += pad;
     const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
     const x = t => m.l + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - m.l - m.r);
@@ -578,9 +649,10 @@ ${D.mode === 'auto' ? `
     // x labels
     const fmtT = t => { const dt = new Date(t); const o = { timeZone: 'America/New_York' };
       return range === '1D' ? dt.toLocaleTimeString('en-US', { ...o, hour: 'numeric', minute: '2-digit' })
-        : range === '1M' ? dt.toLocaleDateString('en-US', { ...o, month: 'short', day: 'numeric' })
+        : range === '1M' || range === '6M' ? dt.toLocaleDateString('en-US', { ...o, month: 'short', day: 'numeric' })
         : range === 'YTD' || range === '1Y' ? dt.toLocaleDateString('en-US', { ...o, month: 'short' })
-        : dt.toLocaleDateString('en-US', { ...o, month: 'short', year: '2-digit' }).replace(' ', " '"); };
+        : range === '5Y' || (t1 - t0) < 6 * 365 * 864e5 ? dt.toLocaleDateString('en-US', { ...o, month: 'short', year: '2-digit' }).replace(' ', " '")
+        : dt.toLocaleDateString('en-US', { ...o, year: 'numeric' }); };
     let xl = ''; const n = W < 480 ? 3 : 5;
     for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * (i / (n - 1)); xl += `<text x="${x(t)}" y="${H - 8}" class="g-ax" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${fmtT(t)}</text>`; }
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -622,7 +694,7 @@ ${D.mode === 'auto' ? `
           <div class="g-key-row">${arrow('down')}<span><b class="down">Falling</b><br><small>Red: worth less than at the start</small></span></div>
           <div class="g-key-row">${arrow('flat')}<span><b class="flat-ink">No change</b><br><small>Same price as the start</small></span></div>
           <h3 style="margin-top:.9rem">Every range</h3><div id="gAll"></div></aside></div>
-      <div class="note g-foot">Dashed line = price at the start of the range. Daily closes from Yahoo Finance (backfill) and Finnhub; today's path updates hourly while the market is open. Not investment advice.</div>`;
+      <div class="note g-foot">Dashed line = price at the start of the range. Daily closes go back to each company's first trading day (Stooq, Yahoo Finance or Tiingo history, then Finnhub closes); today's path updates hourly while the market is open. Not investment advice.</div>`;
     document.body.appendChild(gDlg);
     gDlg.querySelector('.g-close').onclick = () => gDlg.close();
     gDlg.addEventListener('click', e => { if (e.target === gDlg) gDlg.close(); const b = e.target.closest('[data-r]'); if (b) { gRange = b.dataset.r; renderGrowth(); } });
@@ -644,7 +716,7 @@ ${D.mode === 'auto' ? `
     gDlg.querySelectorAll('.g-tabs [data-r]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.r === gRange)));
     // every-range list (doubles as quick switcher)
     gDlg.querySelector('#gAll').innerHTML = RANGES.map(([k, l]) => { const S = seriesFor(k, daily, intra, w);
-      if (!S || S.partial) return `<button type="button" class="g-all-row${k === gRange ? ' on' : ''}" data-r="${k}"><span>${l}</span><span class="g-na">building…</span></button>`;
+      if (!S || S.partial) return `<button type="button" class="g-all-row${k === gRange ? ' on' : ''}" data-r="${k}"><span>${l}</span><span class="g-na">${k === '1D' ? 'market closed' : 'loading history…'}</span></button>`;
       const last = S.pts[S.pts.length - 1].v, d = dir(last - S.base);
       return `<button type="button" class="g-all-row${k === gRange ? ' on' : ''}" data-r="${k}"><span>${l}</span><span class="${d}">${arrow(d)} ${pct((last / S.base - 1) * 100)}</span></button>`; }).join('');
     const S = seriesFor(gRange, daily, intra, w), svg = gDlg.querySelector('#gSvg'), msg = gDlg.querySelector('#gMsg');
@@ -652,15 +724,16 @@ ${D.mode === 'auto' ? `
     if (!S || S.pts.length < 2 || S.partial) {
       svg.innerHTML = ''; msg.hidden = false;
       msg.innerHTML = gRange === '1D' ? "Today's chart fills in while the market is open. It updates every hour."
-        : (daily && daily.d && daily.d.length ? `Only ${daily.d.length} trading day${daily.d.length === 1 ? '' : 's'} of history so far. This range fills in as the history builds.`
+        : (daily && daily.d && daily.d.length ? `The full price history for ${esc(gSym)} hasn't been downloaded yet (${daily.d.length} recent day${daily.d.length === 1 ? '' : 's'} so far). It arrives with the next data update.`
         : 'Price history for this company arrives with the next data update.');
       gDlg.querySelector('#gSummary').innerHTML = `<div class="g-px">${w.px == null ? '—' : '$' + fmt(w.px)}</div><div class="g-chg flat">${label}: not enough data yet</div>`;
       return;
     }
     msg.hidden = true;
     const last = S.pts[S.pts.length - 1].v, chg = last - S.base, d = dir(chg);
+    const sinceLbl = S.since || gRange === 'Max' ? 'since ' + new Date((S.since || daily.d[0]) + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + (daily.d.length > 260 ? ' (first close on record)' : '') : label.toLowerCase();
     gDlg.querySelector('#gSummary').innerHTML = `<div class="g-px">$${fmt(last)}</div>
-      <div class="g-chg ${d}">${arrow(d)} ${move(chg, (last / S.base - 1) * 100)} <span class="g-lbl">${label.toLowerCase()}${gRange === '1D' && S.day ? ' · ' + new Date(S.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''}</span></div>`;
+      <div class="g-chg ${d}">${arrow(d)} ${move(chg, (last / S.base - 1) * 100)} <span class="g-lbl">${sinceLbl}${gRange === '1D' && S.day ? ' · ' + new Date(S.day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''}</span></div>`;
     svg.setAttribute('aria-label', `${gSym} ${label}: ${d === 'up' ? 'rising' : d === 'down' ? 'falling' : 'no change'}, ${pct((last / S.base - 1) * 100)}`);
     requestAnimationFrame(() => drawGrowth(svg, S, gRange));
   }

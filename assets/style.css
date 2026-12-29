@@ -772,3 +772,13 @@ dialog.growth[open] { animation: g-in .2s var(--ease, ease-out); }
 :root { --ribbon-h: 5.15rem; }
 .readout { height: auto; min-height: 2.75rem; padding: .15rem .55rem; gap: 0; }
 .readout .k, .readout .d { line-height: 1.25; }
+
+/* index-trend range buttons (full history) */
+.tape-tools { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.tape-ranges { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--raised); }
+.tape-ranges button { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--ink-2); font-family: var(--font-tech); font-weight: 600; font-size: .85rem; padding: .3rem .55rem; cursor: pointer; }
+.tape-ranges button:first-child { border-left: 0; }
+.tape-ranges button:hover { background: var(--hover); color: var(--ink); }
+.tape-ranges button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.g-tabs { flex-wrap: wrap; }
+@media (max-width: 520px) { .g-tabs button { min-width: 2.55rem; font-size: .9rem; } .tape-ranges button { padding: .3rem .42rem; } }
