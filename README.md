@@ -45,6 +45,28 @@ It's built on top of the original dashboard: live quotes, Reddit and Stocktwits 
 
 ---
 
+
+## Updates on the hour
+
+GitHub's built-in timer can start scheduled runs 5–30 minutes late, so the data updates are started by a free outside timer at exactly :00. GitHub's own timer stays on as a backup at :23 and skips itself if the :00 run already worked. Setup takes about 5 minutes and is all done in the browser:
+
+1. **Make a GitHub token** that can only start this workflow: GitHub → your picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Repository access: **Only select repositories** → `Partsmiths-stock-tracker`
+   - Permissions → Repository permissions → **Actions: Read and write**
+   - Click **Generate token** and copy it (it starts with `github_pat_`).
+2. **Create the timer** at <https://cron-job.org> (free account) → **Create cronjob**:
+   - **URL:** `https://api.github.com/repos/deltateamforce3-crypto/Partsmiths-stock-tracker/actions/workflows/update-data.yml/dispatches`
+   - **Schedule:** *Every hour* at minute **0**. Set the time zone to **America/New_York**.
+   - **Advanced → Request method:** `POST`
+   - **Advanced → Headers:**
+     - `Authorization`: `Bearer YOUR_TOKEN`
+     - `Accept`: `application/vnd.github+json`
+     - `X-GitHub-Api-Version`: `2022-11-28`
+   - **Advanced → Request body:** `{"ref":"main","inputs":{"mode":"auto"}}`
+   - Save, then click **Test run**. A response of **204** means it worked. You'll see a new run in the repo's **Actions** tab.
+
+The workflow decides from New York time what each run does (prices hourly 10 AM–5 PM on trading days, the full update at 3 PM, stories in the morning), so firing it every hour is safe. Runs outside those hours stop after a few seconds. Each update reaches the site about 1–3 minutes after the hour, and open pages pick it up within 15 seconds. The token can only start this repo's workflows. If it ever leaks, delete it under Fine-grained tokens and make a new one.
+
 ## The dashboard
 
 A stock-tracking dashboard built in the Partsmith CAD workbench style: app bar and ribbon on top, watchlist on the left, a drawing-sheet viewport in the middle, an inspector on the right, and a status bar laid out like a title block.

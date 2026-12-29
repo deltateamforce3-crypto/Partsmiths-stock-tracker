@@ -70,7 +70,7 @@ CREDIBLE = ["reuters", "associated press", "ap news", "bloomberg", "cnbc", "cnn"
             "wall street journal", "wsj", "barron", "financial times", "new york times", "axios",
             "the economist", "fortune", "business insider", "forbes", "investopedia", "yahoo"]
 
-NEXT_REFRESH = "GitHub Actions · hourly 10 AM–5 PM ET · full update 3 PM ET · stories daily"
+NEXT_REFRESH = "Every hour on the hour, 10 AM–5 PM ET on trading days · full update 3 PM ET · stories daily"
 
 SOURCES = {
     "finnhub": {"name": "Finnhub — quotes, profiles, analyst trends, news", "url": "https://finnhub.io"},

@@ -7,9 +7,13 @@ name: Update market data
 #                 first quotes/full run of the day, weekends use mode: stories)
 #   Tips & strategies rotate every 2 hours in the browser, so they need no run.
 #
-# GitHub cron runs in UTC, ignores daylight saving, and can delay or drop runs
-# when it's busy (worst near the top of the hour). So the job fires every hour at
-# :23 every day and the "plan" step decides what to do from New York time:
+# ON THE HOUR: GitHub's own timer can start runs 5-30 minutes late (worst right at :00),
+# so an outside timer (cron-job.org, free) starts this workflow at exactly :00 every hour
+# through workflow_dispatch with mode "auto". Setup steps are in README.md ("Updates on the hour").
+# GitHub's timer below stays as a backup at :23; it skips itself when the :00 run already
+# updated the data this hour.
+#
+# Either way the "plan" step decides what to do from New York time:
 #   - weekdays 15:00-20:59 ET -> full, unless today's full update already ran
 #     (so a dropped 3 PM run is made up at the next hour that works, up to 8 PM)
 #   - weekdays 10:00-17:59 ET -> quotes (every hour)
@@ -71,6 +75,12 @@ jobs:
             elif [ "$dow" -le 5 ] && [ "$h" -ge 10 ] && [ "$h" -le 17 ]; then mode=quotes
             elif [ "$h" -ge 7 ] && [ "$stories" != "$today" ]; then mode=stories
             else mode=skip; fi
+            # backup timer: if the on-the-hour run already updated prices this hour, don't repeat it
+            snap=$(python3 -c "import json;print(json.load(open('data/market.json')).get('snapshot',''))" 2>/dev/null || true)
+            if [ "${{ github.event_name }}" = "schedule" ] && [ "$mode" = "quotes" ] && [ -n "$snap" ]; then
+              age=$(( $(date +%s) - $(date -d "$snap" +%s) ))
+              if [ "$age" -lt 1800 ]; then echo "Updated ${age}s ago by the on-the-hour run; backup skips"; mode=skip; fi
+            fi
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Mode: $mode"

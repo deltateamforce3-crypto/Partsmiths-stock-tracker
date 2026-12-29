@@ -516,7 +516,7 @@ ${D.mode === 'auto' ? `
         : `<div class="tb ${stale ? 'warn' : ''}"><span class="k">Data age</span><span class="v">${age()}${stale ? ' · stale' : ''}</span></div>`}
       <div class="tb"><span class="k">Sources</span><span class="v">${Object.keys(D.sources).length}</span></div>
       <div class="tb ${live.on ? '' : ''}"><span class="k">Quotes</span><span class="v">${live.on ? (live.err ? '<span style="color:' + (/closed/.test(live.err) ? 'var(--ink-2)' : 'var(--danger)') + '">Live · ' + esc(live.err) + '</span>' : '<span style="color:var(--ok)">● Live · Finnhub' + (live.at ? ' · ' + live.at : '') + '</span>') : 'Snapshot'}</span></div>
-      <div class="tb"><span class="k">Next refresh</span><span class="v">${esc(D.nextRefresh)}</span></div>
+      <div class="tb" title="${esc(D.nextRefresh)}"><span class="k">Next update</span><span class="v">${esc(nextUpdateLabel())} · every hour on the hour</span></div>
       <div class="tb"><span class="k">Rev</span><span class="v">Not investment advice</span></div>`;
   }
   // ---------------------------------------------------------------- refresh & live quotes
@@ -557,11 +557,23 @@ ${D.mode === 'auto' ? `
     } catch (e) { /* offline — keep showing what we have */ }
     refreshing = false;
   }
+  // Updates start exactly on the hour and land about 1-3 minutes later, so check every 15 s
+  // for the first 12 minutes of each hour (and from :23 to :30, when the backup run lands).
   (function scheduleRefresh() {
     const m = new Date().getMinutes();
-    const soon = m >= 4 && m < 15;
-    setTimeout(() => { if (!document.hidden) refreshData(); scheduleRefresh(); }, soon ? 20000 : 60000);
+    const soon = m < 12 || (m >= 23 && m < 30);
+    setTimeout(() => { if (!document.hidden) refreshData(); scheduleRefresh(); }, soon ? 15000 : 60000);
   })();
+  // The next on-the-hour update, in New York time: hourly 10 AM-5 PM on trading days.
+  function nextUpdateLabel(now = new Date()) {
+    const et = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const t = new Date(et); t.setMinutes(0, 0, 0); t.setHours(t.getHours() + 1);
+    for (let i = 0; i < 24 * 8; i++, t.setHours(t.getHours() + 1)) {
+      if (isTradingDay(t) && t.getHours() >= 10 && t.getHours() <= 17) break;
+    }
+    const day = t.toDateString() === et.toDateString() ? '' : (() => { const tm = new Date(et); tm.setDate(et.getDate() + 1); return t.toDateString() === tm.toDateString() ? 'tomorrow ' : t.toLocaleDateString('en-US', { weekday: 'short' }) + ' '; })();
+    return `${day}${t.getHours() % 12 || 12}:00 ${t.getHours() < 12 ? 'AM' : 'PM'} ET`;
+  }
 
   // ---------------------------------------------------------------- growth charts
   // Daily closes live in data/history/<SYM>.json on the data branch (full history back to each
