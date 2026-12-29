@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Partsmith Markets</title>
-<meta name="description" content="Stock tracker with live quotes, Reddit and Stocktwits sentiment, and three data-driven watchlist ideas each trading day, daily investing stories, and tips that change every 2 hours.">
+<meta name="description" content="A free stock market classroom for first-time investors: plain-English explanations of every number, a pump-and-dump hype check and scam-tip checker, a $10,000 practice portfolio with real prices, and a calculator that shows what $25 a month can become.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='none' stroke='%23161a20' stroke-width='2'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' fill='none' stroke='%232f55d4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261119y">
+<link rel="stylesheet" href="assets/style.css?v=20261229a">
+<link rel="stylesheet" href="assets/academy.css?v=20261229a">
 <script>/* set the theme before first paint so there is no flash */
 (function(){var t="system";try{t=localStorage.getItem("pm-theme")||"system"}catch(e){}
 if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.appTheme=t})();</script>
@@ -40,7 +41,7 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
     </a>
     <button class="btn sm home-btn" id="helpBtn" type="button" title="Back to the welcome screen"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
     <nav class="menubar" aria-label="Sections">
-      <a href="#picks">Picks</a><a href="#movers">Movers</a><a href="#learn">Tips</a><a href="#stories">Stories</a><a href="#tape">Tape</a><a href="#sentiment">Sentiment</a><a href="#calendar">Calendar</a><a href="#sources">Sources</a>
+      <a href="#picks">Study list</a><a href="#hype">Hype check</a><a href="#practice">Practice</a><a href="#startsmall">Start small</a><a href="#movers">Movers</a><a href="#learn">Tips</a><a href="#stories">Stories</a><a href="#tape">Tape</a><a href="#sentiment">Sentiment</a><a href="#calendar">Calendar</a><a href="#sources">Sources</a>
     </nav>
     <div class="doc-title">
       <span class="doc-name" id="docName">Session sheet</span>
@@ -115,44 +116,44 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
   <div class="wc-main">
     <div class="wc-hero">
       <div class="eyebrow" id="wcGreeting">Welcome</div>
-      <h1 id="welcomeTitle">The market, on one drafting sheet.</h1>
-      <p class="wc-lede">Prices, crowd sentiment, three data-driven ideas every trading day and plain-English lessons, with every number linked back to its source.</p>
+      <h1 id="welcomeTitle">Learn the stock market before you risk a dollar.</h1>
+      <p class="wc-lede">A free classroom built on the real market. Every number explained in plain English, a warning system for pump-and-dump hype and online stock scams, and $10,000 of pretend money to practice with. Every figure links back to its source.</p>
       <div class="wc-cta">
-        <button class="btn primary lg" type="button" id="welcomeGo" autofocus>See today's picks</button>
+        <button class="btn primary lg" type="button" id="welcomeGo" autofocus>Start practicing</button>
         <button class="btn lg" type="button" id="welcomeSkip">Explore on my own</button>
         <button class="btn lg tour-launch" type="button" id="tourBtn"><span aria-hidden="true">◈</span> Take the tour</button>
       </div>
     </div>
     <div class="wc-grid">
-      <a class="wc-tile" href="#picks" data-go="picks">
-        <svg class="ic"><use href="#i-target"/></svg>
-        <b>3 ideas every trading day</b>
-        <span>Scored on news, price action, crowd buzz and analysts, with the risks spelled out.</span>
+      <a class="wc-tile" href="#practice" data-go="practice">
+        <svg class="ic"><use href="#i-chart"/></svg>
+        <b>Practice with $10,000</b>
+        <span>Pretend money, real prices, fractional shares. See if you can beat an S&amp;P 500 index fund.</span>
       </a>
-      <a class="wc-tile" href="#" data-go="watchlist">
-        <span class="wc-plus" aria-hidden="true">+</span>
-        <b>Build your watchlist</b>
-        <span>Hit the + next to any stock to keep an eye on it.</span>
+      <a class="wc-tile" href="#hype" data-go="hype">
+        <svg class="ic"><use href="#i-target"/></svg>
+        <b>Hype check &amp; scam radar</b>
+        <span>A pump-and-dump warning score for every stock, and a checker for stock tips you see online.</span>
+      </a>
+      <a class="wc-tile" href="#" data-go="explain">
+        <span class="wc-plus" aria-hidden="true">?</span>
+        <b>Explain mode</b>
+        <span>Jargon is underlined. Hover or tap words like "market cap" or "ETF" to see what they mean.</span>
+      </a>
+      <a class="wc-tile" href="#startsmall" data-go="startsmall">
+        <svg class="ic"><use href="#i-bulb"/></svg>
+        <b>Start small</b>
+        <span>See what $25 a month could grow into, and how much fees quietly take.</span>
+      </a>
+      <a class="wc-tile" href="#picks" data-go="picks">
+        <svg class="ic"><use href="#i-doc"/></svg>
+        <b>3 stocks to study daily</b>
+        <span>Real stocks in the news, with what each one teaches and the risks spelled out.</span>
       </a>
       <a class="wc-tile" href="#learn" data-go="learn">
-        <svg class="ic"><use href="#i-bulb"/></svg>
-        <b>Tips every 2 hours</b>
-        <span>A new tip and strategy from the SEC, IRS, FINRA and other trusted sources.</span>
-      </a>
-      <a class="wc-tile" href="#stories" data-go="stories">
         <svg class="ic"><use href="#i-news"/></svg>
-        <b>Daily stories</b>
-        <span>Investing stories from established newsrooms, refreshed every morning.</span>
-      </a>
-      <a class="wc-tile" href="#" data-go="command">
-        <svg class="ic"><use href="#i-spark"/></svg>
-        <b>Command center</b>
-        <span>Type things like "add NVDA" or "go to stories", or ask the AI with your own key.</span>
-      </a>
-      <a class="wc-tile" href="#tape" data-go="tape">
-        <svg class="ic"><use href="#i-chart"/></svg>
-        <b>Market tape &amp; mood</b>
-        <span>Index trends, CNN's Fear &amp; Greed gauge, and Reddit and Stocktwits buzz.</span>
+        <b>Tips from the SEC &amp; IRS</b>
+        <span>A new tip and strategy every 2 hours, plus daily stories from established newsrooms.</span>
       </a>
     </div>
   </div>
@@ -160,7 +161,7 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
   <div class="wc-bottom">
     <label class="wc-check" id="wcHideWrap" hidden><input type="checkbox" id="welcomeHide"> Don't show this welcome screen again <span class="note">(saved to your account)</span></label>
     <span style="flex:1"></span>
-    <span class="wc-fine"><b>Not investment advice.</b> For research and learning.</span>
+    <span class="wc-fine"><b>Free, no account needed.</b> For learning, not investment advice.</span>
   </div>
 </dialog>
 
@@ -231,11 +232,12 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
   </form>
 </dialog>
 
-<script src="assets/app.js?v=20261119y"></script>
-<script type="module" src="assets/account.js?v=20261119y"></script>
-<script type="module" src="assets/blackhole.js?v=20261119y"></script>
-<script type="module" src="assets/quotes.js?v=20261119y"></script>
-<script type="module" src="assets/cursor.js?v=20261119y"></script>
-<script type="module" src="assets/tour.js?v=20261119y"></script>
+<script src="assets/app.js?v=20261229a"></script>
+<script type="module" src="assets/account.js?v=20261229a"></script>
+<script type="module" src="assets/blackhole.js?v=20261229a"></script>
+<script type="module" src="assets/quotes.js?v=20261229a"></script>
+<script type="module" src="assets/cursor.js?v=20261229a"></script>
+<script type="module" src="assets/academy.js?v=20261229a"></script>
+<script type="module" src="assets/tour.js?v=20261229a"></script>
 </body>
 </html>

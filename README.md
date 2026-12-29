@@ -1,4 +1,51 @@
-# Partsmith Markets
+# Partsmith Markets: learn the stock market before you risk a dollar
+
+**HackOut · Finance track:** *Build tools that expand financial access, literacy, security, or opportunity.*
+
+Live site: <https://partsmith.vercel.app>
+
+## The problem
+
+Young people are learning to invest from social media, and scammers know it.
+
+- According to the FINRA Investor Education Foundation's 2026 research brief, **60% of investors under 35** use social media as an information source, and **29%** have bought meme stocks or other viral investments ([FINRA](https://www.finra.org/investors/alerts/following-crowd-investing-and-social-media)).
+- FINRA reports that a July 2025 FBI warning noted **at least a 300% increase** in victim complaints about "ramp-and-dump" stock fraud compared with 2024 ([FINRA](https://www.finra.org/investors/insights/investment-group-imposter-scams)).
+- Real stock apps assume you already know what "market cap" or an "ETF" is, and your first lesson costs real money.
+
+## What Partsmith Markets does
+
+A free classroom built on **real, live market data**, with no account and no money needed. Each part matches one part of the prompt:
+
+| Prompt | Feature | What it does |
+|---|---|---|
+| **Literacy** | **Explain mode** | Investing jargon across the whole dashboard (market cap, ETF, S&P 500, after hours, expense ratio, pump and dump and about 25 more) is underlined. Hover or tap a word for a plain-English definition. Each pick card adds **"What this teaches"**. |
+| **Security** | **Hype check & scam radar** | Every stock gets a 0–100 **hype score** built from the pump-and-dump warning signs in SEC and FINRA guidance: a Reddit mention spike, a price spike, microcap size and a sub-$5 price. Each point is explained. A **stock-tip checker** turns SEC and FINRA red flags into a checklist, with one-click links to BrokerCheck, EDGAR and the SEC's tip line. |
+| **Access** | **Practice portfolio** | $10,000 of pretend money at real prices, with **fractional shares from $1**. You have to say *why* you're buying, and the site coaches you: FOMO on a high-hype stock, or putting over 25% in one stock, gets a warning. The score is always shown next to an S&P 500 index fund. Saved to your account when you're logged in. |
+| **Opportunity** | **Start small** | Shows what $25 a month becomes in a savings account, a low-fee index fund and a 1%-fee fund, side by side. It also teaches compounding, the Rule of 72 and what fees really cost. |
+
+It's built on top of the original dashboard: live quotes, Reddit and Stocktwits sentiment, **3 stocks to study** each trading day, market movers, SEC/IRS/FINRA tips every 2 hours and daily stories from established newsrooms. Every number links to its source.
+
+## 2-minute demo
+
+1. **Welcome screen:** "Learn the stock market before you risk a dollar." Click **Start practicing**.
+2. **Explain mode** (on by default): hover *Market cap* in the Inspector, then *S&P 500* in the recap.
+3. **3 stocks to study:** read "What this teaches", click a hype chip to see why it scored what it did, then click **Practice-buy $100**.
+4. **Hype check:** open the top-scoring stock and walk through its warning signs. In the tip checker, tick *"invited into a private investment group"* and watch the verdict turn red.
+5. **Practice portfolio:** buy $150 of SPY with the reason *"It's going up fast"* to trigger the FOMO coaching. Compare your return with the S&P 500 benchmark.
+6. **Start small:** change $25 to $50 a month and 10 to 30 years, and watch the 1% fee cost grow.
+
+## How it's built
+
+- Plain HTML, CSS and JavaScript, no build step. The new tools are in `assets/academy.js` and `assets/academy.css`.
+- Data: Finnhub quotes and company profiles, ApeWisdom (Reddit), Stocktwits and CNN Fear & Greed, refreshed by a GitHub Action every hour on trading days.
+- Accounts: Firebase Auth + Firestore (`users/{uid}`); the practice portfolio is saved as `practice`.
+- The hype score is a transparent rule shown point by point, not a black box and not a fraud accusation.
+
+> **Not investment advice.** Partsmith Markets is an educational tool. Practice trades use real prices but pretend money.
+
+---
+
+## The dashboard
 
 A stock-tracking dashboard built in the Partsmith CAD workbench style: app bar and ribbon on top, watchlist on the left, a drawing-sheet viewport in the middle, an inspector on the right, and a status bar laid out like a title block.
 

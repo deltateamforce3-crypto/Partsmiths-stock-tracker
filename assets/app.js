@@ -252,7 +252,7 @@
 
     <section class="card" id="picks">
       <div class="card-head">
-        <div><div class="eyebrow">Today's 3 ideas · for ${esc(D.picksFor)}</div><h2>Watchlist picks</h2></div>
+        <div><div class="eyebrow">Study list · 3 ideas for ${esc(D.picksFor)}</div><h2>3 stocks to study today</h2></div>
         <div class="sub">${D.mode === 'auto' ? 'Scores 0–10 come from the rule in Methodology.' : 'Scores 0–10 are Claude\'s judgment from the cited sources.'} Click a card to inspect.${picksAsOf()}</div>
       </div>
       <div class="picks">
@@ -271,7 +271,7 @@
           <div class="srcs">${srcs(p.src)}</div>
         </article>`; }).join('')}
       </div>
-      <div style="padding:0 1rem 1rem"><div class="disclaimer"><b>Not investment advice.</b> These are research ideas built from public reporting, not recommendations to buy or sell. They aren't tailored to your goals, timeline or risk tolerance. Single stocks can lose a lot of value quickly. Consider position sizing and diversification, and talk to a licensed advisor before investing money you can't afford to lose.</div></div>
+      <div style="padding:0 1rem 1rem"><div class="disclaimer"><b>Study, don't copy.</b> Practice with pretend money first (Practice portfolio, below). <b>Not investment advice.</b> These are research ideas built from public reporting, not recommendations to buy or sell. They aren't tailored to your goals, timeline or risk tolerance. Single stocks can lose a lot of value quickly. Consider position sizing and diversification, and talk to a licensed advisor before investing money you can't afford to lose.</div></div>
     </section>
 
     <section class="card" id="learn">
@@ -429,20 +429,27 @@ ${D.mode === 'auto' ? `
 
   // title block (status bar) with live data-age counter
   function age() { const ms = Date.now() - snap.getTime(); if (ms < 0) return 'just now'; const h = Math.floor(ms / 36e5), mn = Math.floor(ms % 36e5 / 6e4); return h >= 48 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : h + 'h ' + String(mn).padStart(2, '0') + 'm'; }
-  // US market hours in New York time (holidays not modelled).
+  // US stock market hours in New York time, with NYSE holidays and 1 PM early closes.
+  const MKT_HOLIDAYS = new Set(['2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25',
+    '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
+  const MKT_EARLY = new Set(['2026-11-27', '2026-12-24', '2027-11-26']);
+  const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const isTradingDay = d => d.getDay() >= 1 && d.getDay() <= 5 && !MKT_HOLIDAYS.has(ymd(d));
+  const closeMins = d => MKT_EARLY.has(ymd(d)) ? 780 : 960;
   function marketState(now = new Date()) {
     const et = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-    const mins = et.getHours() * 60 + et.getMinutes(), wd = et.getDay();
-    const open = wd >= 1 && wd <= 5 && mins >= 570 && mins < 960;
+    const mins = et.getHours() * 60 + et.getMinutes(), wd = et.getDay(), trading = isTradingDay(et);
+    const open = trading && mins >= 570 && mins < closeMins(et);
     if (open) return { open: true };
-    const nxt = new Date(et); if (wd >= 1 && wd <= 5 && mins < 570) { /* opens later today */ } else { do nxt.setDate(nxt.getDate() + 1); while (nxt.getDay() === 0 || nxt.getDay() === 6); }
+    const nxt = new Date(et); if (trading && mins < 570) { /* opens later today */ } else { do nxt.setDate(nxt.getDate() + 1); while (!isTradingDay(nxt)); }
     const sameDay = nxt.toDateString() === et.toDateString();
     const tomorrow = new Date(et); tomorrow.setDate(et.getDate() + 1);
     const day = sameDay ? 'today' : nxt.toDateString() === tomorrow.toDateString() ? 'tomorrow' : nxt.toLocaleDateString('en-US', { weekday: 'long' });
     // the last close: today's if past 4 PM on a weekday, otherwise the previous weekday's
-    const lastClose = new Date(et); if (!(wd >= 1 && wd <= 5 && mins >= 960)) { do lastClose.setDate(lastClose.getDate() - 1); while (lastClose.getDay() === 0 || lastClose.getDay() === 6); }
-    lastClose.setHours(16, 0, 0, 0);
-    return { open: false, reopens: `${day} 9:30 AM`, lastCloseET: lastClose };
+    const lastClose = new Date(et); if (!(trading && mins >= closeMins(et))) { do lastClose.setDate(lastClose.getDate() - 1); while (!isTradingDay(lastClose)); }
+    const cm = closeMins(lastClose); lastClose.setHours(Math.floor(cm / 60), cm % 60, 0, 0);
+    const why = MKT_HOLIDAYS.has(ymd(et)) ? 'holiday' : null;
+    return { open: false, reopens: `${day} 9:30 AM`, lastCloseET: lastClose, why };
   }
   function renderStatus() {
     const mk = marketState();
@@ -453,7 +460,7 @@ ${D.mode === 'auto' ? `
       <div class="tb"><span class="k">Sheet</span><span class="v">MKT-${D.snapshot.slice(5, 10).replace('-', '')}</span></div>
       <div class="tb"><span class="k">Snapshot</span><span class="v">${esc(snapStr)}</span></div>
       ${hasFinal && !live.on
-        ? `<div class="tb" title="Prices are the final closing prices, updated ${age()} ago. Hourly updates resume when the market opens."><span class="k">Market</span><span class="v">Closed · final prices · reopens ${esc(mk.reopens)} ET</span></div>`
+        ? `<div class="tb" title="Prices are the final closing prices, updated ${age()} ago. Hourly updates resume when the market opens."><span class="k">Market</span><span class="v">Closed${mk.why ? ' (' + mk.why + ')' : ''} · final prices · reopens ${esc(mk.reopens)} ET</span></div>`
         : `<div class="tb ${stale ? 'warn' : ''}"><span class="k">Data age</span><span class="v">${age()}${stale ? ' · stale' : ''}</span></div>`}
       <div class="tb"><span class="k">Sources</span><span class="v">${Object.keys(D.sources).length}</span></div>
       <div class="tb ${live.on ? '' : ''}"><span class="k">Quotes</span><span class="v">${live.on ? (live.err ? '<span style="color:' + (/closed/.test(live.err) ? 'var(--ink-2)' : 'var(--danger)') + '">Live · ' + esc(live.err) + '</span>' : '<span style="color:var(--ok)">● Live · Finnhub' + (live.at ? ' · ' + live.at : '') + '</span>') : 'Snapshot'}</span></div>
@@ -774,7 +781,9 @@ ${D.mode === 'auto' ? `
   const providerOf = k => /^(AIza|AQ\.)/.test(k) ? 'gemini' : /^sk-ant-/.test(k) ? 'claude' : null;
   const SECTIONS = { picks: 'picks', ideas: 'picks', tips: 'learn', learn: 'learn', strategies: 'learn', stories: 'stories', news: 'stories',
     tape: 'tape', chart: 'tape', sentiment: 'sentiment', social: 'sentiment', reddit: 'sentiment', calendar: 'calendar', earnings: 'calendar',
-    week: 'calendar', method: 'method', methodology: 'method', sources: 'sources', top: 'sheet' };
+    week: 'calendar', method: 'method', methodology: 'method', sources: 'sources', top: 'sheet',
+    practice: 'practice', portfolio: 'practice', 'practice portfolio': 'practice', 'paper trading': 'practice', hype: 'hype', 'hype check': 'hype', scam: 'hype', scams: 'hype', 'scam check': 'hype',
+    'start small': 'startsmall', calculator: 'startsmall', 'compound interest': 'startsmall', 'study list': 'picks' };
   const FILTERS = { all: 'all', everything: 'all', mine: 'mine', 'my watchlist': 'mine', watchlist: 'mine', picks: 'pick', pick: 'pick',
     ai: 'ai', chips: 'ai', 'ai & chips': 'ai', mega: 'mega', 'mega-cap': 'mega', megacap: 'mega', trending: 'social', social: 'social', etf: 'etf', etfs: 'etf' };
   const ai = { key: '', history: [], busy: false };
@@ -980,7 +989,7 @@ Site data (JSON): ${siteContext()}`;
 
   // ---- UI
   const cmdDlg = $('#cmdDlg'), cmdLog = $('#cmdLog'), cmdIn = $('#cmdInput');
-  const SUGGEST = ['add NVDA', 'show my watchlist', 'top movers', "today's picks", 'how is AAPL doing', 'go to stories', 'go to tips', 'filter AI', 'dark mode', 'help'];
+  const SUGGEST = ['add NVDA', 'go to practice', 'go to hype check', 'show my watchlist', 'top movers', "today's picks", 'how is AAPL doing', 'go to stories', 'go to tips', 'filter AI', 'dark mode', 'help'];
   function logLine(kind, text) {
     const d = document.createElement('div'); d.className = 'cmd-line ' + kind;
     d.innerHTML = kind === 'act' ? '<span class="cmd-ok">✓</span> ' + esc(text) : esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
@@ -1041,6 +1050,14 @@ Site data (JSON): ${siteContext()}`;
     refreshData(); renderStatus();
     if (live.on) pollLive();
   });
+  // Hooks for the Money Academy module (assets/academy.js): it adds Explain mode, Hype check,
+  // the practice portfolio and the Start-small calculator on top of each render.
+  const _renderSheet = renderSheet;
+  renderSheet = function () { _renderSheet(); document.dispatchEvent(new CustomEvent('pm:sheet')); };
+  const _renderInsp = renderInsp;
+  renderInsp = function () { _renderInsp(); document.dispatchEvent(new CustomEvent('pm:insp', { detail: { sym: sel } })); };
+  window.pmApp = { get data() { return D; }, select: s => select(s), toast: m => toast(m) };
+
   renderAll(); applyTheme();
   if (live.key) startLive();
 })();

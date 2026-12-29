@@ -29,10 +29,16 @@ function afterLeave(go) {
     const side = $('.sidebar-left'); side.classList.remove('flash'); void side.offsetWidth; side.classList.add('flash');
     const add = $('.wl-add'); if (add) add.focus();
   } else if (go === 'command') { $('#cmdBtn').click(); }
+  else if (go === 'explain') {
+    const b = $('#explainBtn');
+    if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+    else if (window.pmApp) window.pmApp.toast('Explain mode is on: hover or tap any underlined word');
+    if (b) { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }
+  }
   else if (go) { const el = document.getElementById(go); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
 welcome.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); closeWelcome(a.dataset.go); });
-$('#welcomeGo').onclick = () => closeWelcome('picks');
+$('#welcomeGo').onclick = () => closeWelcome('practice');
 $('#welcomeSkip').onclick = () => closeWelcome();
 $('#helpBtn').onclick = openWelcome;
 $('#homeLogo').onclick = e => { e.preventDefault(); openWelcome(); };
@@ -200,6 +206,8 @@ async function savePref(patch) {
   try { const { db, F } = await firebase(); await F.setDoc(F.doc(db, 'users', state.user.uid), { ...patch, updatedAt: new Date().toISOString() }, { merge: true }); }
   catch (e) { console.warn('Could not save account settings', e); toast('Couldn\'t save to your account. Check your connection.'); }
 }
+// Read/write access to the signed-in member's saved settings, for other modules (academy.js).
+window.pmAccount = { get user() { return state.user; }, get prefs() { return state.prefs; }, save: patch => savePref(patch) };
 async function signOutNow() {
   try { const { auth, A } = await firebase(); await A.signOut(auth); } catch (e) {}
   $('#acctMenu').hidden = true;
@@ -235,6 +243,8 @@ async function start() {
         clearTimeout(timer); decide(false);
       }
       renderAccount();
+      // tell the Money Academy (practice portfolio sync) who is signed in
+      document.dispatchEvent(new CustomEvent('pm:account', { detail: { user: user ? { uid: user.uid } : null, prefs: state.prefs } }));
     });
   } catch (e) {
     console.warn('Firebase failed to load; accounts unavailable', e);

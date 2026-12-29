@@ -980,6 +980,8 @@ def build(mode: str, http: Http, cfg: dict, old: dict, now: datetime, history_di
                 row["facts"] += [f for f in prev.get("facts", []) if f[0] in ("Industry", "Mkt cap")]
             if s in rd_by:
                 row["facts"].append(["Reddit 24h", f"#{rd_by[s]['rank']} · {rd_by[s]['mentions']:,} mentions"])
+                # structured copy for the Hype check on the site (mention spike = a pump-and-dump warning sign)
+                row["reddit"] = {"rank": rd_by[s]["rank"], "mentions": rd_by[s]["mentions"], "prev": rd_by[s]["prev"]}
             row["factsSrc"] = ["finnhub"] + (["apewisdom"] if s in rd_by else [])
         prof_ = profiles.get(s) or {}
         mcap = prof_.get("mcap") if prof_.get("mcap") is not None else prev.get("mcap")
