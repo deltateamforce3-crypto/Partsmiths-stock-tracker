@@ -141,7 +141,7 @@
     const w = bySym[sel]; if (!w) return;
     const p = D.picks.find(x => x.sym === sel);
     $('#inspFor').textContent = w.sym;
-    const facts = (w.facts || []).map(([k, v]) => `<span class="k">${esc(k)}</span><span class="v">${esc(v)}</span>`).join('');
+    const facts = (w.facts || []).filter(([k], i, all) => all.findIndex(f => f[0] === k) === i).map(([k, v]) => `<span class="k">${esc(k)}</span><span class="v">${esc(v)}</span>`).join('');
     $('#insp').innerHTML = `
       <div class="insp-head"><div><div class="insp-sym">${w.sym}</div><div class="sub">${esc(w.name)}</div></div>${addBtn(w.sym, 'btn sm add-wide', true)}</div>
       <div>

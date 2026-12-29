@@ -977,7 +977,8 @@ def build(mode: str, http: Http, cfg: dict, old: dict, now: datetime, history_di
             if prof.get("mcap"):
                 row["facts"].append(["Mkt cap", f"${prof['mcap'] / 1e6:.2f}T" if prof["mcap"] >= 1e6 else f"${prof['mcap'] / 1e3:.1f}B"])
             if not prof.get("industry"):  # quotes-only run: keep profile facts from the last full run
-                row["facts"] += [f for f in prev.get("facts", []) if f[0] in ("Industry", "Mkt cap")]
+                have = {f[0] for f in row["facts"]}
+                row["facts"] += [f for f in prev.get("facts", []) if f[0] in ("Industry", "Mkt cap") and f[0] not in have]
             if s in rd_by:
                 row["facts"].append(["Reddit 24h", f"#{rd_by[s]['rank']} · {rd_by[s]['mentions']:,} mentions"])
                 # structured copy for the Hype check on the site (mention spike = a pump-and-dump warning sign)

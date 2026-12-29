@@ -293,7 +293,7 @@ function practiceHTML() {
       ${lesson ? `<p class="pr-lesson">${esc(lesson)}</p>` : ''}
       <form class="pr-trade" id="prForm">
         <label class="field"><span>Stock or fund</span><select id="prSym">${U.map(u => `<option value="${esc(u.sym)}" ${u.sym === sel ? 'selected' : ''}>${esc(u.sym)} · ${esc(u.name)} · ${usd(u.px)}</option>`).join('')}</select></label>
-        <label class="field"><span>Amount ($)</span><input id="prAmt" type="number" min="1" step="1" value="${store.get('pm-practice-amt', 100)}" inputmode="decimal"></label>
+        <label class="field"><span>Amount ($)</span><input id="prAmt" type="number" min="1" step="any" value="${store.get('pm-practice-amt', 100)}" inputmode="decimal"></label>
         <label class="field grow"><span>Why are you buying? (be honest)</span><select id="prWhy">${REASONS.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></label>
         <div class="pr-btns"><button class="btn primary" type="submit" value="buy">Buy</button><button class="btn" type="submit" value="sell">Sell</button></div>
         <div class="pr-quote note" id="prQuote"></div>
@@ -486,9 +486,10 @@ function startObserver() {
 // popover
 const pop = document.createElement('div');
 pop.className = 'gl-pop'; pop.setAttribute('role', 'tooltip'); pop.hidden = true; document.body.appendChild(pop);
-let popFor = null;
+let popFor = null, popAt = 0;
 function showPop(el) {
   const g = GL[+el.dataset.term]; if (!g) return;
+  if (popFor !== el) popAt = Date.now();
   popFor = el;
   pop.innerHTML = `<b>${esc(g.title)}</b><p>${esc(g.body)}</p><a href="${SRC.glossary.url}" target="_blank" rel="noopener">More in the Investor.gov glossary</a>`;
   pop.hidden = false;
@@ -500,9 +501,12 @@ function showPop(el) {
   pop.style.left = left + 'px'; pop.style.top = Math.max(8, top) + 'px';
 }
 function hidePop() { pop.hidden = true; popFor = null; }
-document.addEventListener('mouseover', e => { const g = e.target.closest('.gl'); if (g && g !== popFor) showPop(g); else if (!g && popFor && !e.target.closest('.gl-pop')) hidePop(); });
+// Touch screens fire fake mouse events after a tap; let taps (not those) open and close definitions.
+let lastTouch = 0;
+document.addEventListener('touchstart', () => { lastTouch = Date.now(); }, { capture: true, passive: true });
+document.addEventListener('mouseover', e => { if (Date.now() - lastTouch < 800) return; const g = e.target.closest('.gl'); if (g && g !== popFor) showPop(g); else if (!g && popFor && !e.target.closest('.gl-pop')) hidePop(); });
 document.addEventListener('focusin', e => { const g = e.target.closest('.gl'); if (g) showPop(g); });
-document.addEventListener('click', e => { const g = e.target.closest('.gl'); if (g) { e.stopPropagation(); popFor === g && !pop.hidden ? hidePop() : showPop(g); } else if (!e.target.closest('.gl-pop')) hidePop(); }, true);
+document.addEventListener('click', e => { const g = e.target.closest('.gl'); if (g) { e.stopPropagation(); popFor === g && !pop.hidden && Date.now() - popAt > 600 ? hidePop() : showPop(g); } else if (!e.target.closest('.gl-pop')) hidePop(); }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(); });
 addEventListener('scroll', hidePop, true);
 
