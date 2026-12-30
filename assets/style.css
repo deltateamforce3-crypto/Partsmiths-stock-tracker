@@ -114,7 +114,7 @@ svg.ic { width: 1.25rem; height: 1.25rem; flex: none; stroke-width: 1.75; fill: 
 .wl { flex: 1; min-height: 0; padding: .2rem .45rem 1rem; }
 .wl-row { display: grid; grid-template-columns: 1fr auto; gap: .1rem .5rem; width: 100%; text-align: left; padding: .45rem .55rem; border-radius: var(--r); border: 1px solid transparent; background: transparent; color: var(--ink); transition: background var(--t-fast), border-color var(--t-fast); }
 .wl-row:hover { background: var(--raised); border-color: var(--line); box-shadow: var(--shadow-1); }
-.wl-row[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent-line); }
+.wl-row[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent-line); }
 .wl-sym { font-family: var(--font-tech); font-weight: 600; font-size: 1.02rem; display: flex; align-items: center; gap: .35rem; }
 .wl-name { color: var(--ink-3); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wl-px { font-family: var(--font-dim); font-weight: 600; font-size: 1.05rem; text-align: right; font-variant-numeric: tabular-nums; }
@@ -782,3 +782,9 @@ dialog.growth[open] { animation: g-in .2s var(--ease, ease-out); }
 .tape-ranges button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .g-tabs { flex-wrap: wrap; }
 @media (max-width: 520px) { .g-tabs button { min-width: 2.55rem; font-size: .9rem; } .tape-ranges button { padding: .3rem .42rem; } }
+
+/* accessibility fixes (Dec 30): links that aren't only colour, AA contrast for green text in
+   light mode and for text on blue buttons in dark mode */
+.wc-hint a { text-decoration: underline; text-underline-offset: 2px; }
+:root:not([data-app-theme="dark"]) { --ok: #1b7a4f; --danger: #b8312f; }
+:root[data-app-theme="dark"] { --accent-ink: #0b1020; }

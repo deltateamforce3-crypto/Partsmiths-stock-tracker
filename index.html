@@ -9,8 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261229e">
-<link rel="stylesheet" href="assets/academy.css?v=20261229e">
+<link rel="stylesheet" href="assets/style.css?v=20261230b">
+<link rel="stylesheet" href="assets/academy.css?v=20261230b">
+<link rel="stylesheet" href="assets/lessons.css?v=20261230b">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f55d4">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Partsmith">
 <script>/* set the theme before first paint so there is no flash */
 (function(){var t="system";try{t=localStorage.getItem("pm-theme")||"system"}catch(e){}
 if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.appTheme=t})();</script>
@@ -41,7 +46,7 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
     </a>
     <button class="btn sm home-btn" id="helpBtn" type="button" title="Back to the welcome screen"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
     <nav class="menubar" aria-label="Sections">
-      <a href="#picks">Study list</a><a href="#hype">Hype check</a><a href="#practice">Practice</a><a href="#startsmall">Start small</a><a href="#movers">Movers</a><a href="#learn">Tips</a><a href="#stories">Stories</a><a href="#tape">Tape</a><a href="#sentiment">Sentiment</a><a href="#calendar">Calendar</a><a href="#sources">Sources</a>
+      <a href="#academy">Academy</a><a href="#picks">Study list</a><a href="#hype">Hype check</a><a href="#practice">Practice</a><a href="#startsmall">Start small</a><a href="#movers">Movers</a><a href="#learn">Tips</a><a href="#stories">Stories</a><a href="#tape">Tape</a><a href="#sentiment">Sentiment</a><a href="#calendar">Calendar</a><a href="#about">About</a><a href="#sources">Sources</a>
     </nav>
     <div class="doc-title">
       <span class="doc-name" id="docName">Session sheet</span>
@@ -76,7 +81,7 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
       <div class="panel-head">Watchlist <span id="wlCount"></span></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" placeholder="Filter ticker or name" aria-label="Filter watchlist"></div>
       <div class="chips" id="chips"></div>
-      <div class="wl scroll" id="wl" role="listbox" aria-label="Tickers"></div>
+      <div class="wl scroll" id="wl" role="list" aria-label="Tickers"></div>
     </aside>
 
     <section class="viewport scroll" aria-label="Session sheet">
@@ -150,10 +155,10 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
         <b>3 stocks to study daily</b>
         <span>Real stocks in the news, with what each one teaches and the risks spelled out.</span>
       </a>
-      <a class="wc-tile" href="#learn" data-go="learn">
-        <svg class="ic"><use href="#i-news"/></svg>
-        <b>Tips from the SEC &amp; IRS</b>
-        <span>A new tip and strategy every 2 hours, plus daily stories from established newsrooms.</span>
+      <a class="wc-tile" href="#academy" data-go="academy">
+        <svg class="ic"><use href="#i-bulb"/></svg>
+        <b>Money Academy</b>
+        <span>6 five-minute lessons with quizzes built from today's real market, and a certificate at the end.</span>
       </a>
     </div>
   </div>
@@ -167,9 +172,9 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
 
 <dialog id="authDlg" class="auth" aria-labelledby="authTitle">
   <form id="authForm" novalidate>
-    <div class="auth-tabs" role="tablist">
+    <div class="auth-tabs"><div class="auth-tablist" role="tablist" style="display:contents">
       <button type="button" role="tab" data-tab="login" aria-selected="true">Log in</button>
-      <button type="button" role="tab" data-tab="signup" aria-selected="false">Sign up</button>
+      <button type="button" role="tab" data-tab="signup" aria-selected="false">Sign up</button></div>
       <span style="flex:1"></span>
       <button type="button" class="btn sm icon-btn" id="authClose" aria-label="Close">×</button>
     </div>
@@ -232,13 +237,15 @@ if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"lig
   </form>
 </dialog>
 
-<script src="assets/app.js?v=20261229e"></script>
-<script type="module" src="assets/account.js?v=20261229e"></script>
-<script type="module" src="assets/blackhole.js?v=20261229e"></script>
-<script type="module" src="assets/quotes.js?v=20261229e"></script>
-<script type="module" src="assets/cursor.js?v=20261229e"></script>
-<script type="module" src="assets/academy.js?v=20261229e"></script>
-<script type="module" src="assets/layout.js?v=20261229e"></script>
-<script type="module" src="assets/tour.js?v=20261229e"></script>
+<script src="assets/app.js?v=20261230b"></script>
+<script type="module" src="assets/account.js?v=20261230b"></script>
+<script type="module" src="assets/blackhole.js?v=20261230b"></script>
+<script type="module" src="assets/quotes.js?v=20261230b"></script>
+<script type="module" src="assets/cursor.js?v=20261230b"></script>
+<script type="module" src="assets/academy.js?v=20261230b"></script>
+<script type="module" src="assets/layout.js?v=20261230b"></script>
+<script type="module" src="assets/lessons.js?v=20261230b"></script>
+<script>/* install as an app + open offline */ if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<script type="module" src="assets/tour.js?v=20261230b"></script>
 </body>
 </html>

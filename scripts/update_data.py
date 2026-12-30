@@ -494,6 +494,8 @@ def earnings_calendar(http: Http, today: date, days=7):
 STOOQ_CSV = "https://stooq.com/q/d/l/?s={}&i=d"
 YAHOO_CHART = "https://query2.finance.yahoo.com/v8/finance/chart/{}"
 TIINGO_DAILY = "https://api.tiingo.com/tiingo/daily/{}/prices"
+NASDAQ_HIST = "https://api.nasdaq.com/api/quote/{}/historical"
+TIINGO_PER_RUN = 45                  # Tiingo's free plan allows 50 requests an hour
 HISTORY_FROM = "1990-01-01"          # keep everything since 1990 (older data isn't needed for the charts)
 HISTORY_REFETCH_DAYS = 90            # re-download full history this often (stock splits)
 HISTORY_BACKFILL_PER_RUN = 120       # full downloads per run, at most
@@ -501,7 +503,7 @@ HISTORY_SOURCE_GIVE_UP = 3           # consecutive failures before a run stops a
 HISTORY_PAUSE = 0.4                  # seconds between history requests
 
 
-def _raw_get(url: str, headers: dict | None = None, timeout: int = 25):
+def _raw_get(url: str, headers: dict | None = None, timeout: int = 12):
     """GET without the Finnhub 429 back-off (that budget is for quotes). Returns text or raises."""
     req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "*/*", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -548,6 +550,26 @@ def tiingo_daily(sym: str, key: str):
     return [(r["date"][:10], float(r.get("adjClose") or r["close"])) for r in rows if r.get("date") and (r.get("adjClose") or r.get("close"))]
 
 
+def nasdaq_daily(sym: str, today: date):
+    """[(ISO date, close)] from Nasdaq.com's public quote API (about 10 years, unadjusted)."""
+    for cls in ("stocks", "etf"):
+        url = NASDAQ_HIST.format(urllib.parse.quote(sym.upper().replace(".", "/"))) + "?" + urllib.parse.urlencode(
+            {"assetclass": cls, "fromdate": "1990-01-01", "todate": today.isoformat(), "limit": 99999})
+        data = json.loads(_raw_get(url, {"Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com",
+                                         "Referer": "https://www.nasdaq.com/"}))
+        rows = (((data or {}).get("data") or {}).get("tradesTable") or {}).get("rows") or []
+        out = []
+        for r in rows:
+            try:
+                m, d, y = r["date"].split("/")
+                out.append((f"{y}-{m}-{d}", float(str(r["close"]).replace("$", "").replace(",", ""))))
+            except (KeyError, ValueError, AttributeError):
+                pass
+        if len(out) > 20:
+            return sorted(out)
+    return []
+
+
 def _hist_path(hdir: Path, sym: str) -> Path:
     safe = re.sub(r"[^A-Za-z0-9.-]", "_", sym)
     return hdir / f"{safe}.json"
@@ -581,17 +603,22 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
     today = now.date()
     stats = {"backfilled": 0, "appended": 0, "intraday": 0, "sources": {}}
     tiingo_key = os.environ.get("TIINGO_API_KEY", "").strip()
-    fails = {"stooq": 0, "yahoo": 0, "tiingo": 0}
+    fails = {"stooq": 0, "yahoo": 0, "tiingo": 0, "nasdaq": 0}
     budget = HISTORY_BACKFILL_PER_RUN
+    tiingo_left = TIINGO_PER_RUN
 
     def backfill(sym):
         """Full daily history from the first source that answers: (source, [(ISO, close)])."""
-        tries = [("stooq", lambda: stooq_daily(sym)), ("yahoo", lambda: yahoo_daily(http, sym))]
-        if tiingo_key:
-            tries.append(("tiingo", lambda: tiingo_daily(sym, tiingo_key)))
+        nonlocal tiingo_left
+        # Tiingo first when a key is set: it's the one that reliably answers GitHub's servers.
+        tries = [("tiingo", lambda: tiingo_daily(sym, tiingo_key))] if tiingo_key and tiingo_left > 0 else []
+        tries += [("stooq", lambda: stooq_daily(sym)), ("nasdaq", lambda: nasdaq_daily(sym, today)),
+                  ("yahoo", lambda: yahoo_daily(http, sym))]
         for name, fn in tries:
             if fails[name] >= HISTORY_SOURCE_GIVE_UP:
                 continue
+            if name == "tiingo":
+                tiingo_left -= 1
             time.sleep(HISTORY_PAUSE)
             try:
                 pts = fn()

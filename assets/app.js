@@ -115,7 +115,7 @@
   function renderWL() {
     const rows = D.watchlist.filter(w => (filt === 'all' || (filt === 'mine' ? inMine(w.sym) : filt === 'pick' ? pickSyms.includes(w.sym) : w.tags.includes(filt))) && (!q || w.sym.toLowerCase().includes(q) || w.name.toLowerCase().includes(q)));
     $('#wlCount').textContent = rows.length + ' symbols';
-    $('#wl').innerHTML = rows.map(w => `<div class="wl-item${inMine(w.sym) ? ' saved' : ''}"><button class="wl-row" role="option" data-s="${w.sym}" aria-selected="${w.sym === sel}">
+    $('#wl').innerHTML = rows.map(w => `<div class="wl-item${inMine(w.sym) ? ' saved' : ''}" role="listitem"><button class="wl-row" data-s="${w.sym}" aria-current="${w.sym === sel}">
       <span class="wl-sym">${w.sym}${pickSyms.includes(w.sym) ? '<span class="badge pk">PICK</span>' : ''}${w.tags.includes('etf') ? '<span class="badge" title="Exchange-traded fund">ETF</span>' : ''}${w.stale ? '<span class="badge stale">' + esc(w.stale) + '</span>' : ''}</span>
       <span class="wl-px">${w.px == null ? '—' : '$' + fmt(w.px)}</span>
       <span class="wl-name">${esc(w.name)}</span>
@@ -868,7 +868,8 @@ ${D.mode === 'auto' ? `
     tape: 'tape', chart: 'tape', sentiment: 'sentiment', social: 'sentiment', reddit: 'sentiment', calendar: 'calendar', earnings: 'calendar',
     week: 'calendar', method: 'method', methodology: 'method', sources: 'sources', top: 'sheet',
     practice: 'practice', portfolio: 'practice', 'practice portfolio': 'practice', 'paper trading': 'practice', hype: 'hype', 'hype check': 'hype', scam: 'hype', scams: 'hype', 'scam check': 'hype',
-    'start small': 'startsmall', calculator: 'startsmall', 'compound interest': 'startsmall', 'study list': 'picks' };
+    'start small': 'startsmall', calculator: 'startsmall', 'compound interest': 'startsmall', 'study list': 'picks',
+    academy: 'academy', lessons: 'academy', lesson: 'academy', quiz: 'academy', 'money academy': 'academy', about: 'about', judges: 'about' };
   const FILTERS = { all: 'all', everything: 'all', mine: 'mine', 'my watchlist': 'mine', watchlist: 'mine', picks: 'pick', pick: 'pick',
     ai: 'ai', chips: 'ai', 'ai & chips': 'ai', mega: 'mega', 'mega-cap': 'mega', megacap: 'mega', trending: 'social', social: 'social', etf: 'etf', etfs: 'etf' };
   const ai = { key: '', history: [], busy: false };
@@ -1074,7 +1075,7 @@ Site data (JSON): ${siteContext()}`;
 
   // ---- UI
   const cmdDlg = $('#cmdDlg'), cmdLog = $('#cmdLog'), cmdIn = $('#cmdInput');
-  const SUGGEST = ['add NVDA', 'go to practice', 'go to hype check', 'show my watchlist', 'top movers', "today's picks", 'how is AAPL doing', 'go to stories', 'go to tips', 'filter AI', 'dark mode', 'help'];
+  const SUGGEST = ['go to academy', 'add NVDA', 'go to practice', 'go to hype check', 'show my watchlist', 'top movers', "today's picks", 'how is AAPL doing', 'go to stories', 'go to tips', 'filter AI', 'dark mode', 'help'];
   function logLine(kind, text) {
     const d = document.createElement('div'); d.className = 'cmd-line ' + kind;
     d.innerHTML = kind === 'act' ? '<span class="cmd-ok">✓</span> ' + esc(text) : esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');

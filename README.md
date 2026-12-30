@@ -18,6 +18,7 @@ A free classroom built on **real, live market data**, with no account and no mon
 
 | Prompt | Feature | What it does |
 |---|---|---|
+| **Literacy** | **Money Academy** | 6 five-minute lessons (stocks, diversification, compounding and fees, risk, hype and scams, reading the numbers). Each has a **"Try it"** button that jumps to the real tool, and a 3-question quiz. Most quizzes include a **live-data question** built from today's market, such as *"Which of these stocks has the highest hype score right now?"*, so the course changes every day. Progress syncs to your account, and finishing all six unlocks a printable **certificate**. |
 | **Literacy** | **Explain mode** | Investing jargon across the whole dashboard (market cap, ETF, S&P 500, after hours, expense ratio, pump and dump and about 25 more) is underlined. Hover or tap a word for a plain-English definition. Each pick card adds **"What this teaches"**. |
 | **Security** | **Hype check & scam radar** | Every stock gets a 0–100 **hype score** built from the pump-and-dump warning signs in SEC and FINRA guidance: a Reddit mention spike, a price spike, microcap size and a sub-$5 price. Each point is explained. A **stock-tip checker** turns SEC and FINRA red flags into a checklist, with one-click links to BrokerCheck, EDGAR and the SEC's tip line. |
 | **Access** | **Practice portfolio** | $10,000 of pretend money at real prices, with **fractional shares from $1**. You have to say *why* you're buying, and the site coaches you: FOMO on a high-hype stock, or putting over 25% in one stock, gets a warning. The score is always shown next to an S&P 500 index fund. Saved to your account when you're logged in. |
@@ -28,17 +29,22 @@ It's built on top of the original dashboard: live quotes, Reddit and Stocktwits 
 ## 2-minute demo
 
 1. **Welcome screen:** "Learn the stock market before you risk a dollar." Click **Start practicing**.
-2. **Explain mode** (on by default): hover *Market cap* in the Inspector, then *S&P 500* in the recap.
-3. **3 stocks to study:** read "What this teaches", click a hype chip to see why it scored what it did, then click **Practice-buy $100**.
-4. **Hype check:** open the top-scoring stock and walk through its warning signs. In the tip checker, tick *"invited into a private investment group"* and watch the verdict turn red.
-5. **Practice portfolio:** buy $150 of SPY with the reason *"It's going up fast"* to trigger the FOMO coaching. Compare your return with the S&P 500 benchmark.
-6. **Start small:** change $25 to $50 a month and 10 to 30 years, and watch the 1% fee cost grow.
+2. **Money Academy** (first card): open lesson 5, *Hype, pump-and-dumps and scams*, and answer the **LIVE DATA** question. Then click **Try it** to jump to the hype radar.
+3. **Explain mode** (on by default): hover *Market cap* in the Inspector, then *S&P 500* in the recap.
+4. **3 stocks to study:** read "What this teaches", click a hype chip to see why it scored what it did, then click **Practice-buy $100**.
+5. **Hype check:** open the top-scoring stock and walk through its warning signs. In the tip checker, tick *"invited into a private investment group"* and watch the verdict turn red.
+6. **Practice portfolio:** buy $150 of SPY with the reason *"It's going up fast"* to trigger the FOMO coaching. Compare your return with the S&P 500 benchmark.
+7. **Start small:** change $25 to $50 a month and 10 to 30 years, and watch the 1% fee cost grow.
+8. **About** (near the bottom): the problem, how each feature answers the prompt, and a live **data health** readout.
 
 ## How it's built
 
-- Plain HTML, CSS and JavaScript, no build step. The new tools are in `assets/academy.js` and `assets/academy.css`.
+- Plain HTML, CSS and JavaScript, no build step. The learning tools are in `assets/academy.js` (Explain mode, Hype check, Practice, Start small) and `assets/lessons.js` (Money Academy, About).
+- **Installable app:** a web manifest and service worker (`sw.js`) let phones and laptops install it, and it opens offline with the last prices it loaded.
+- **Accessible:** passes an automated WCAG 2.1 AA scan (axe-core) in light and dark mode. It's keyboard-friendly, works with screen readers and respects reduced motion.
 - Data: Finnhub quotes and company profiles, ApeWisdom (Reddit), Stocktwits and CNN Fear & Greed, refreshed by a GitHub Action every hour on trading days.
-- Accounts: Firebase Auth + Firestore (`users/{uid}`); the practice portfolio is saved as `practice`.
+- Accounts: Firebase Auth + Firestore (`users/{uid}`). The practice portfolio is saved as `practice` and lesson progress as `academy`.
+- Charts: full daily history back to each company's first trading day, from Tiingo (free key), Stooq, Nasdaq or Yahoo, whichever answers.
 - The hype score is a transparent rule shown point by point, not a black box and not a fraud accusation.
 
 > **Not investment advice.** Partsmith Markets is an educational tool. Practice trades use real prices but pretend money.

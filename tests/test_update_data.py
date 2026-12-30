@@ -327,14 +327,14 @@ class HistoryTests(unittest.TestCase):
         self.dir = Path(tempfile.mkdtemp())
         ud.HISTORY_PAUSE = 0
         self.now = datetime(2026, 11, 19, 15, 30, tzinfo=ud.ET)
-        self.calls = {"stooq": 0, "yahoo": 0, "tiingo": 0}
+        self.calls = {"stooq": 0, "yahoo": 0, "tiingo": 0, "nasdaq": 0}
         self.orig = ud._raw_get
 
     def tearDown(self):
         ud._raw_get = self.orig
         os.environ.pop("TIINGO_API_KEY", None)
 
-    def fake(self, stooq=True, yahoo=True, tiingo=False):
+    def fake(self, stooq=True, yahoo=True, tiingo=False, nasdaq=False):
         calls = self.calls
 
         def raw(url, headers=None, timeout=25):
@@ -355,6 +355,12 @@ class HistoryTests(unittest.TestCase):
                 start = datetime(2010, 1, 4, 16, 0, tzinfo=ud.ET)
                 ts = [int((start + ud.timedelta(days=i)).timestamp()) for i in range(6000)]
                 return json.dumps({"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"close": [100 + i * 0.1 for i in range(len(ts))]}]}}]}})
+            if "nasdaq.com" in url:
+                calls["nasdaq"] += 1
+                if not nasdaq:
+                    raise urllib.error.URLError("blocked")
+                rows = [{"date": (ud.date(2016, 1, 4) + ud.timedelta(days=i)).strftime("%m/%d/%Y"), "close": f"${20 + i * 0.01:,.2f}"} for i in range(400)]
+                return json.dumps({"data": {"tradesTable": {"rows": rows[::-1]}}})
             if "tiingo.com" in url:
                 calls["tiingo"] += 1
                 if not tiingo:
@@ -384,15 +390,27 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(self.calls, before)
         self.assertEqual(json.loads((self.dir / "NVDA.json").read_text())["c"][-1], 151.0, "same-day runs overwrite today's close")
 
-    def test_falls_back_to_yahoo_then_tiingo(self):
+    def test_fallback_order_and_tiingo_first_with_a_key(self):
+        self.fake(stooq=False, nasdaq=True)
+        ud.update_price_history(self.http(), self.dir, ["N"], {"N": self.quote(10.0)}, self.now, intraday=False)
+        hist = json.loads((self.dir / "N.json").read_text())
+        self.assertEqual((hist["src"], hist["d"][0]), ("nasdaq", "2016-01-04"), "Nasdaq dates are converted to ISO")
         self.fake(stooq=False)
         ud.update_price_history(self.http(), self.dir, ["A"], {"A": self.quote(10.0)}, self.now, intraday=False)
         self.assertEqual(json.loads((self.dir / "A.json").read_text())["src"], "yahoo")
-        self.fake(stooq=False, yahoo=False, tiingo=True)
+        self.fake(tiingo=True)   # every source works: with a key, Tiingo is asked first
         os.environ["TIINGO_API_KEY"] = "t"
+        stooq_before = self.calls["stooq"]
         ud.update_price_history(self.http(), self.dir, ["B"], {"B": self.quote(10.0)}, self.now, intraday=False)
         hist = json.loads((self.dir / "B.json").read_text())
-        self.assertEqual((hist["src"], hist["d"][0]), ("tiingo", "2005-01-03"))
+        self.assertEqual((hist["src"], hist["d"][0], self.calls["stooq"] - stooq_before), ("tiingo", "2005-01-03", 0))
+
+    def test_tiingo_hourly_cap(self):
+        self.fake(tiingo=True)
+        os.environ["TIINGO_API_KEY"] = "t"
+        syms = [f"S{i}" for i in range(ud.TIINGO_PER_RUN + 5)]
+        ud.update_price_history(self.http(), self.dir, syms, {}, self.now, intraday=False)
+        self.assertEqual(self.calls["tiingo"], ud.TIINGO_PER_RUN, "stays under Tiingo's 50 requests an hour")
 
     def test_all_sources_down_keeps_own_closes_and_waits_a_day(self):
         self.fake(stooq=False, yahoo=False)
