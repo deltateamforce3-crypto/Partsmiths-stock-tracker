@@ -427,6 +427,15 @@ class HistoryTests(unittest.TestCase):
         ud.update_price_history(self.http(), self.dir, syms, {s: self.quote(10.0) for s in syms}, self.now, intraday=False)
         self.assertEqual(self.calls, before, "no retry until tomorrow")
 
+    def test_new_tiingo_key_retries_the_same_day(self):
+        self.fake(stooq=False, yahoo=False)
+        ud.update_price_history(self.http(), self.dir, ["A"], {"A": self.quote(10.0)}, self.now, intraday=False)
+        self.assertEqual(json.loads((self.dir / "A.json").read_text())["src"], "own")
+        self.fake(stooq=False, yahoo=False, tiingo=True)
+        os.environ["TIINGO_API_KEY"] = "t"   # the key is added later the same day
+        ud.update_price_history(self.http(), self.dir, ["A"], {"A": self.quote(10.0)}, self.now, intraday=False)
+        self.assertEqual(json.loads((self.dir / "A.json").read_text())["src"], "tiingo")
+
     def test_intraday_resets_each_day_and_uses_yahoo_path(self):
         self.fake()
         ud.update_price_history(self.http(), self.dir, ["X"], {"X": self.quote(60.0)}, self.now, intraday=True)

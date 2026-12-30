@@ -647,7 +647,10 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
         fetched = hist.get("fetched")
         stale = (hist.get("src") == "own" or not fetched
                  or (today - date.fromisoformat(fetched)).days >= HISTORY_REFETCH_DAYS)
-        if stale and hist.get("tried") != today.isoformat() and budget > 0:
+        # "tried" remembers the day all sources failed, and whether Tiingo was among them, so a
+        # newly added TIINGO_API_KEY is used straight away instead of waiting until tomorrow
+        tried_mark = today.isoformat() + ("+tiingo" if tiingo_key else "")
+        if stale and hist.get("tried") != tried_mark and budget > 0:
             budget -= 1
             src, pts = backfill(sym)
             if src:
@@ -662,7 +665,7 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
                 stats["backfilled"] += 1
                 stats["sources"][src] = stats["sources"].get(src, 0) + 1
             else:
-                hist["tried"] = today.isoformat()   # don't hammer the sources every hour; try again tomorrow
+                hist["tried"] = tried_mark   # don't hammer the sources every hour; try again tomorrow
             changed = True
         q = quotes.get(sym)
         if valid_quote(q):
