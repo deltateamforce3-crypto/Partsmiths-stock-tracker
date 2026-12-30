@@ -405,12 +405,16 @@ class HistoryTests(unittest.TestCase):
         hist = json.loads((self.dir / "B.json").read_text())
         self.assertEqual((hist["src"], hist["d"][0], self.calls["stooq"] - stooq_before), ("tiingo", "2005-01-03", 0))
 
-    def test_tiingo_hourly_cap(self):
-        self.fake(tiingo=True)
+    def test_tiingo_hourly_cap_and_the_rest_retry_next_run(self):
+        self.fake(stooq=False, yahoo=False, tiingo=True)
         os.environ["TIINGO_API_KEY"] = "t"
         syms = [f"S{i}" for i in range(ud.TIINGO_PER_RUN + 5)]
         ud.update_price_history(self.http(), self.dir, syms, {}, self.now, intraday=False)
         self.assertEqual(self.calls["tiingo"], ud.TIINGO_PER_RUN, "stays under Tiingo's 50 requests an hour")
+        last = json.loads((self.dir / f"{syms[-1]}.json").read_text())
+        self.assertEqual(last.get("tried"), "2026-11-19|t0", "Tiingo wasn't asked for this one")
+        ud.update_price_history(self.http(), self.dir, syms, {}, self.now, intraday=False)   # next hour
+        self.assertEqual(json.loads((self.dir / f"{syms[-1]}.json").read_text())["src"], "tiingo", "picked up on the next run")
 
     def test_all_sources_down_keeps_own_closes_and_waits_a_day(self):
         self.fake(stooq=False, yahoo=False)
@@ -419,7 +423,7 @@ class HistoryTests(unittest.TestCase):
         ud.update_price_history(h, self.dir, syms, {s: self.quote(10.0) for s in syms}, self.now, intraday=True)
         self.assertEqual(self.calls["stooq"], ud.HISTORY_SOURCE_GIVE_UP, "stops asking a failing source")
         hist = json.loads((self.dir / "F.json").read_text())
-        self.assertEqual((hist["src"], hist["d"], hist["c"], hist["tried"]), ("own", ["2026-11-19"], [10.0], "2026-11-19"))
+        self.assertEqual((hist["src"], hist["d"], hist["c"], hist["tried"]), ("own", ["2026-11-19"], [10.0], "2026-11-19|t0"))
         self.assertEqual(len([e for e in h.errors if "stooq" in e]), 1, "one error line per source")
         intra = json.loads((self.dir / "_intraday.json").read_text())
         self.assertEqual((intra["series"]["A"]["c"], intra["series"]["A"]["pc"]), ([10.0], 9.0))

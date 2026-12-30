@@ -607,11 +607,14 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
     budget = HISTORY_BACKFILL_PER_RUN
     tiingo_left = TIINGO_PER_RUN
 
+    used_tiingo = {"now": False}
+
     def backfill(sym):
         """Full daily history from the first source that answers: (source, [(ISO, close)])."""
         nonlocal tiingo_left
         # Tiingo first when a key is set: it's the one that reliably answers GitHub's servers.
         tries = [("tiingo", lambda: tiingo_daily(sym, tiingo_key))] if tiingo_key and tiingo_left > 0 else []
+        used_tiingo["now"] = bool(tries)
         tries += [("stooq", lambda: stooq_daily(sym)), ("nasdaq", lambda: nasdaq_daily(sym, today)),
                   ("yahoo", lambda: yahoo_daily(http, sym))]
         for name, fn in tries:
@@ -647,10 +650,11 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
         fetched = hist.get("fetched")
         stale = (hist.get("src") == "own" or not fetched
                  or (today - date.fromisoformat(fetched)).days >= HISTORY_REFETCH_DAYS)
-        # "tried" remembers the day all sources failed, and whether Tiingo was among them, so a
-        # newly added TIINGO_API_KEY is used straight away instead of waiting until tomorrow
-        tried_mark = today.isoformat() + ("+tiingo" if tiingo_key else "")
-        if stale and hist.get("tried") != tried_mark and budget > 0:
+        # "tried" remembers the day every source failed, and whether Tiingo was really asked. So a
+        # newly added TIINGO_API_KEY, or Tiingo's hourly allowance running out, never blocks a
+        # symbol for the rest of the day: it's retried with Tiingo at the next run.
+        tried_mark = today.isoformat() + "|t1"
+        if stale and hist.get("tried") != (tried_mark if tiingo_key else today.isoformat() + "|t0") and budget > 0:
             budget -= 1
             src, pts = backfill(sym)
             if src:
@@ -665,7 +669,7 @@ def update_price_history(http: Http, hdir: Path, syms, quotes: dict, now: dateti
                 stats["backfilled"] += 1
                 stats["sources"][src] = stats["sources"].get(src, 0) + 1
             else:
-                hist["tried"] = tried_mark   # don't hammer the sources every hour; try again tomorrow
+                hist["tried"] = today.isoformat() + ("|t1" if used_tiingo["now"] else "|t0")   # wait for tomorrow (or for Tiingo)
             changed = True
         q = quotes.get(sym)
         if valid_quote(q):
@@ -1124,8 +1128,8 @@ def build(mode: str, http: Http, cfg: dict, old: dict, now: datetime, history_di
         used.update(p.get("src", []))
     data["sources"] = {k: v for k, v in sources.items() if k in used or k in SOURCES or k.startswith("research-")}
     if history_dir is not None:
-        chart_syms = ([w["sym"] for w in data["watchlist"]] + [i["sym"] for i in cfg["indices"]]
-                      + [m["sym"] for m in cfg["macro"]])
+        chart_syms = ([i["sym"] for i in cfg["indices"]] + [m["sym"] for m in cfg["macro"]]
+                      + [w["sym"] for w in data["watchlist"]])   # market funds first (Index trend chart)
         market_open = now.weekday() < 5 and 9 <= now.hour <= 17
         try:
             data["historyRun"] = update_price_history(http, history_dir, chart_syms, quotes, now, intraday=market_open)
