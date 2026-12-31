@@ -956,6 +956,44 @@ ${D.mode === 'auto' ? `
     if (/^\$?[a-z.]{1,6}$/.test(t) && bySym[t.replace('$', '').toUpperCase()]) { const s = t.replace('$', '').toUpperCase(); act.select(s); return act.quote(s); }
     return null;
   }
+  // ---- typo help: "ad nvda", "remvoe tesla", "go to acadmy", "dork mode" still work.
+  // Each unknown word is matched to the closest known word (commands, sections, groups, company names)
+  // when it is 1 typo away (2 for longer words). A swap of two letters counts as one typo.
+  const VERBS = 'add watch save follow track remove unwatch delete drop unfollow clear empty reset show list go to goto open jump scroll filter only price quote how is doing what about check inspect select view dark light system mode theme live quotes stream movers top best worst biggest picks ideas help commands tour walkthrough guide welcome intro home back my watchlist today the'.split(' ');
+  function editDist(a, b) {
+    const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+    const d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  function vocab() {
+    const v = new Set(VERBS);
+    [SECTIONS, FILTERS, GROUPS, ALIASES].forEach(o => Object.keys(o).forEach(k => k.split(/\s+/).forEach(w => v.add(w))));
+    FILLER.forEach(w => v.add(w));
+    D.watchlist.forEach(w => w.name.toLowerCase().split(/[^a-z0-9]+/).filter(x => x.length >= 4).forEach(x => v.add(x)));
+    return v;
+  }
+  // sound-alike spellings that are more than one typo away
+  const SOUNDS = { lite: 'light', nite: 'night', thru: 'through', pix: 'picks', pics: 'picks', stox: 'stocks', u: 'you', ur: 'your', plz: 'please', pls: 'please', gud: 'good', wat: 'what', wats: 'whats', hw: 'how', luk: 'look', shw: 'show', tek: 'tech', nvdia: 'nvidia', googel: 'google' };
+  function fixWord(w, V) {
+    const lw = w.toLowerCase();
+    if (SOUNDS[lw]) return SOUNDS[lw];
+    if (V.has(lw) || bySym[w.toUpperCase()] || lw.length < 2) return w;
+    const limit = lw.length <= 4 ? 1 : 2;
+    let best = null, bd = 9;
+    for (const c of V) {
+      if (c.length < 3 || (lw.length === 2 && !VERBS.includes(c))) continue;
+      const dd = editDist(lw, c) - (c[0] === lw[0] ? 0.1 : 0);   // ties go to the word with the same first letter
+      if (dd < bd) { bd = dd; best = c; }
+    }
+    return best && bd <= limit ? best : w;
+  }
+  const autocorrect = text => { const V = vocab(); return text.replace(/[A-Za-z]+/g, w => fixWord(w, V)); };
+
   const HELP = 'Try: "add NVDA AMD" · "remove TSLA" · "show my watchlist" · "how is AAPL doing" · "top movers" · "today\'s picks" · "go to stories" · "filter AI" · "dark mode" · "live quotes" · "clear my watchlist". Anything else goes to Ask AI when it\'s connected.';
 
   // ---- AI (Claude) with tools that map to the actions above
@@ -964,7 +1002,7 @@ ${D.mode === 'auto' ? `
     { name: 'remove_from_watchlist', description: "Remove stocks from the visitor's personal watchlist.", input_schema: { type: 'object', properties: { symbols: { type: 'array', items: { type: 'string' } } }, required: ['symbols'] } },
     { name: 'select_stock', description: 'Open a stock in the Inspector panel on the right.', input_schema: { type: 'object', properties: { symbol: { type: 'string' } }, required: ['symbol'] } },
     { name: 'filter_watchlist', description: 'Filter the left sidebar list.', input_schema: { type: 'object', properties: { filter: { type: 'string', enum: ['all', 'mine', 'pick', 'ai', 'mega', 'social', 'etf'] } }, required: ['filter'] } },
-    { name: 'go_to_section', description: 'Scroll the page to a section. This closes the command center.', input_schema: { type: 'object', properties: { section: { type: 'string', enum: ['sheet', 'picks', 'learn', 'stories', 'tape', 'sentiment', 'calendar', 'method', 'sources'] } }, required: ['section'] } },
+    { name: 'go_to_section', description: 'Scroll the page to a section. This closes the command center.', input_schema: { type: 'object', properties: { section: { type: 'string', enum: ['sheet', 'picks', 'learn', 'stories', 'tape', 'sentiment', 'calendar', 'method', 'sources', 'academy', 'practice', 'hype', 'startsmall', 'about'] } }, required: ['section'] } },
     { name: 'set_theme', description: 'Switch the color theme.', input_schema: { type: 'object', properties: { theme: { type: 'string', enum: ['light', 'dark', 'system'] } }, required: ['theme'] } },
   ];
   function runTool(name, input) {
@@ -1001,10 +1039,16 @@ Rules:
 - Only use symbols that appear in "stocks". If a stock isn't tracked, say so.
 - Each stock has "tags": ai = AI & chip stocks, mega = mega-cap giants, social = trending on Reddit/Stocktwits, etf = funds. "picks" lists today's 3 ideas.
 - For group requests ("all the AI giants", "big tech", "today's picks", "the trending ones"), choose every matching symbol from "stocks" and pass them all in ONE add_to_watchlist or remove_from_watchlist call. Then say which ones you added.
+- Visitors often misspell words, tickers and company names ("nvidea", "amazn", "teh AI stoks", "remvoe"). Work out what they most likely meant, using the "stocks" list (names and symbols), and act on that. When you corrected a name, say so in a few words, e.g. "Reading "nvidea" as NVIDIA (NVDA)." Ask only if two different readings are equally likely.
+- Think the request through before acting: what the visitor wants, which symbols match, and which tools to call.
 - Never tell someone to buy or sell. You may explain the data, the picks' reasoning and risks. If asked for advice, note that this is not investment advice and they should consider their own goals or a licensed advisor.
 - Prices are a snapshot from ${snapStr}${live.on ? ' with live quotes on' : ''}; mention that when quoting prices.
 Site data (JSON): ${siteContext()}`;
 
+  // the AI thinks before it answers. Claude: adaptive thinking, else a small fixed budget, else off.
+  const THINK = [{ type: 'adaptive' }, { type: 'enabled', budget_tokens: 1500 }, null];
+  ai.think = 0; ai.gThink = true;
+  const stripThinking = () => ai.history.forEach(m => { if (Array.isArray(m.content)) m.content = m.content.filter(b => b.type !== 'thinking' && b.type !== 'redacted_thinking'); });
   async function askAI(text) { return providerOf(ai.key) === 'gemini' ? askGemini(text) : askClaude(text); }
 
   async function askClaude(text) {
@@ -1012,18 +1056,23 @@ Site data (JSON): ${siteContext()}`;
     if (ai.history.length > 16) ai.history = ai.history.slice(-16);
     while (ai.history.length && (ai.history[0].role !== 'user' || typeof ai.history[0].content !== 'string')) ai.history.shift();
     for (let step = 0; step < 6; step++) {
+      const think = THINK[ai.think];
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-api-key': ai.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model: AI_MODELS.claude, max_tokens: 700, system: SYSTEM(), tools: TOOLS, messages: ai.history }),
+        body: JSON.stringify({ model: AI_MODELS.claude, max_tokens: think ? 4000 : 700, system: SYSTEM(), tools: TOOLS, messages: ai.history, ...(think ? { thinking: think } : {}) }),
       });
       const j = await r.json().catch(() => ({}));
+      if (!r.ok && r.status === 400 && think && /think|budget|adaptive/i.test((j.error && j.error.message) || '')) {
+        ai.think++; if (!THINK[ai.think]) stripThinking(); step--; continue;   // this model wants a different thinking setting
+      }
       if (!r.ok) {
         ai.history.pop();
         const msg = (j.error && j.error.message) || `HTTP ${r.status}`;
         throw new Error(r.status === 401 ? 'Your API key was rejected. Check it under "AI settings".' : r.status === 429 ? 'Rate limited by Anthropic. Try again in a moment.' : msg);
       }
       ai.history.push({ role: 'assistant', content: j.content });
+      j.content.filter(b => b.type === 'thinking' && b.thinking && b.thinking.trim()).forEach(b => logThought(b.thinking));
       const calls = j.content.filter(b => b.type === 'tool_use');
       j.content.filter(b => b.type === 'text' && b.text.trim()).forEach(b => logLine('ai', b.text));
       if (!calls.length) return;
@@ -1051,9 +1100,11 @@ Site data (JSON): ${siteContext()}`;
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${AI_MODELS.gemini}:generateContent`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': ai.key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM() }] }, contents: H, tools: G_TOOLS, generationConfig: { maxOutputTokens: 2048 } }),
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM() }] }, contents: H, tools: G_TOOLS,
+          generationConfig: { maxOutputTokens: 6000, ...(ai.gThink ? { thinkingConfig: { includeThoughts: true } } : {}) } }),
       });
       const j = await r.json().catch(() => ({}));
+      if (!r.ok && r.status === 400 && ai.gThink && /think/i.test((j.error && j.error.message) || '')) { ai.gThink = false; step--; continue; }
       if (!r.ok) {
         H.pop();
         const msg = (j.error && j.error.message) || `HTTP ${r.status}`;
@@ -1064,6 +1115,7 @@ Site data (JSON): ${siteContext()}`;
       const cand = (j.candidates || [])[0], content = cand && cand.content;
       if (!content || !content.parts) { logLine('err', cand && cand.finishReason ? `Gemini stopped (${cand.finishReason}). Try rephrasing.` : 'Gemini returned an empty answer. Try again.'); return; }
       H.push({ role: 'model', parts: content.parts });
+      content.parts.filter(p => p.thought && p.text && p.text.trim()).forEach(p => logThought(p.text));
       content.parts.filter(p => p.text && !p.thought && p.text.trim()).forEach(p => logLine('ai', p.text));
       const calls = content.parts.filter(p => p.functionCall);
       if (!calls.length) return;
@@ -1081,9 +1133,14 @@ Site data (JSON): ${siteContext()}`;
     d.innerHTML = kind === 'act' ? '<span class="cmd-ok">✓</span> ' + esc(text) : esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
     cmdLog.appendChild(d); cmdLog.scrollTop = cmdLog.scrollHeight;
   }
+  function logThought(text) {
+    const d = document.createElement('details'); d.className = 'cmd-line think';
+    d.innerHTML = '<summary>How the AI thought about it</summary><div>' + esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>') + '</div>';
+    cmdLog.appendChild(d); cmdLog.scrollTop = cmdLog.scrollHeight;
+  }
   function renderAIState() {
     const pv = providerOf(ai.key);
-    $('#aiState').innerHTML = ai.key ? `<span class="ai-on">● Ask AI on</span> · ${AI_NAMES[pv] || 'AI'}, using your API key` : 'Ask AI is off: built-in commands only.';
+    $('#aiState').innerHTML = ai.key ? `<span class="ai-on">● Ask AI on</span> · ${AI_NAMES[pv] || 'AI'}, thinks before it answers and reads through typos · using your API key` : 'Ask AI is off: built-in commands only.';
     $('#aiToggle').textContent = ai.key ? 'AI settings' : 'Connect AI';
   }
   function renderSuggest(filter = '') {
@@ -1094,11 +1151,16 @@ Site data (JSON): ${siteContext()}`;
   async function submit(text) {
     text = text.trim(); if (!text || ai.busy) return;
     cmdIn.value = ''; renderSuggest(); logLine('me', text);
-    const out = runBuiltin(text);
+    let out = runBuiltin(text), fixed = null;
+    if (out == null) { const c = autocorrect(text); if (c !== text && (out = runBuiltin(c)) != null) fixed = c; }
+    if (fixed) logLine('sys', `Read that as "${fixed}".`);
     if (out != null) { logLine(/^(Added|Removed|Cleared|Showing|Watchlist filter|Jumped|Theme|Opened)/.test(out) ? 'act' : out.startsWith('Try:') ? 'sys' : 'ai', out); return; }
     if (!ai.key) { logLine('sys', `I didn't recognise that command. ${HELP} To ask questions in your own words, click "Connect AI".`); return; }
     ai.busy = true; cmdDlg.classList.add('busy');
+    const wait = document.createElement('div'); wait.className = 'cmd-line sys cmd-thinking'; wait.setAttribute('role', 'status'); wait.textContent = 'Thinking…';
+    cmdLog.appendChild(wait); cmdLog.scrollTop = cmdLog.scrollHeight;
     try { await askAI(text); } catch (e) { logLine('err', e.message || 'Something went wrong talking to the AI.'); }
+    wait.remove();
     ai.busy = false; cmdDlg.classList.remove('busy'); cmdIn.focus();
   }
   function openCmd(prefill) {

@@ -1052,6 +1052,8 @@ def build(mode: str, http: Http, cfg: dict, old: dict, now: datetime, history_di
         industry = (profiles.get(s) or {}).get("industry") or next((f[1] for f in prev.get("facts", []) if f[0] == "Industry"), None)
         if s in fund_syms or industry == "ETF / fund":
             tags.append("etf")
+        if not q and prev.get("px") is None and s not in pick_syms:
+            continue  # never priced (e.g. a delisted ticker like EA after its buyout): leave it off the page
         row = {"sym": s, "name": name, "px": r2(q["c"]) if q else prev.get("px"),
                "pct": r2(q.get("dp")) if q else None, "chg": r2(q.get("d")) if q else None,
                "tags": tags, "src": "finnhub"}

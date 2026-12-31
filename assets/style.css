@@ -348,6 +348,12 @@ dialog.cmd[open] { display: flex; animation: wc-in .18s ease-out; }
 .cmd-line.ai { align-self: flex-start; background: var(--bg); border: 1px solid var(--line); }
 .cmd-line.act { align-self: flex-start; background: var(--accent-softer); border: 1px solid var(--accent-line); }
 .cmd-line.sys { align-self: flex-start; color: var(--ink-2); font-size: .88rem; padding-left: 0; }
+.cmd-line.think { align-self: flex-start; color: var(--ink-2); font-size: .85rem; border-left: 2px solid var(--line); border-radius: 0; padding: .2rem .7rem; }
+.cmd-line.think summary { cursor: pointer; }
+.cmd-line.think div { margin-top: .35rem; white-space: normal; }
+.cmd-thinking { animation: pmPulse 1.2s ease-in-out infinite; }
+@keyframes pmPulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .cmd-thinking { animation: none; } }
 .cmd-line.err { align-self: flex-start; color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent); }
 .cmd-ok { color: var(--ok); font-weight: 700; }
 .cmd-form { display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem; border-top: 1px solid var(--line); }
