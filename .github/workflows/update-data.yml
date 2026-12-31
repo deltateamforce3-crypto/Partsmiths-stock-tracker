@@ -46,7 +46,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25   # the 3 PM full update researches ~110 stocks (about 3 Finnhub calls each)
     steps:
       - uses: actions/checkout@v4
 

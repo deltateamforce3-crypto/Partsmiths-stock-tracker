@@ -103,7 +103,7 @@
   renderRibbon();
 
   // watchlist
-  const filters = [['all', 'All'], ['mine', 'My watchlist'], ['pick', 'Picks'], ['ai', 'AI & chips'], ['mega', 'Mega-cap'], ['social', 'Trending'], ['quantum', 'Quantum'], ['space', 'Space'], ['etf', 'ETFs']];
+  const filters = [['all', 'All'], ['mine', 'My watchlist'], ['pick', 'Picks'], ['ai', 'AI & chips'], ['mega', 'Mega-cap'], ['social', 'Trending'], ['apps', 'Apps & games'], ['ipo', 'Recent IPOs'], ['quantum', 'Quantum'], ['space', 'Space'], ['etf', 'ETFs']];
   let filt = 'all', q = '', sel = pickSyms[0];
   try { if (localStorage.getItem('pm-filter') === 'mine') filt = 'mine'; } catch (e) {}
   function renderChips() {
